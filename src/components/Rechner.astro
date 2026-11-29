@@ -14,6 +14,14 @@ import { site } from '../data/site.js';
         <summary><span class="kb-n">1</span> Material und Maße</summary>
         <div class="kb-step-body">
       <div class="kb-field">
+        <span class="kb-label">Art der Anfrage</span>
+        <div class="kb-seg" role="radiogroup" aria-label="Art der Anfrage" id="kb-modus">
+          <label><input type="radio" name="modus" value="einzel" checked><span>Einzelne Position</span></label>
+          <label><input type="radio" name="modus" value="mehrere"><span>Mehrere Bohrungen</span></label>
+        </div>
+      </div>
+
+      <div class="kb-field">
         <span class="kb-label">Material</span>
         <div class="kb-seg" role="radiogroup" aria-label="Material">
           <label><input type="radio" name="material" value="beton" checked><span>Beton / Stahlbeton</span></label>
@@ -21,6 +29,7 @@ import { site } from '../data/site.js';
         <small class="kb-hint">Für Mauerwerk erstellen wir ein individuelles Angebot.</small>
       </div>
 
+      <div id="kb-single">
       <div class="kb-field">
         <label class="kb-label" for="kb-dia-n">Durchmesser <small>mm</small></label>
         <div class="kb-pair">
@@ -43,6 +52,13 @@ import { site } from '../data/site.js';
           <input type="range" id="kb-count" min="1" max="50" step="1" value="1" aria-label="Anzahl Regler">
           <input type="number" id="kb-count-n" min="1" max="200" step="1" value="1" inputmode="numeric">
         </div>
+      </div>
+      </div>
+
+      <div id="kb-multi" hidden>
+        <div class="kb-rows" id="kb-rows"></div>
+        <button type="button" class="kb-add" id="kb-add">+ Position hinzufügen</button>
+        <small class="kb-hint">Jede Position: Durchmesser, Bohrtiefe und Anzahl. Material, Bohrrichtung, Einsatzzeit und Zusatzleistungen gelten für alle Positionen, die Anfahrt wird nur einmal berechnet.</small>
       </div>
 
         </div>
@@ -185,6 +201,34 @@ import { site } from '../data/site.js';
     .kb-cols,.kb-toggles{grid-template-columns:1fr}
     .kb-pair{grid-template-columns:1fr 80px}
   }
+
+  /* Mehrere Bohrungen */
+  .kb-rows{display:grid;gap:.6rem;margin:0 0 .7rem}
+  .kb-row{border:1.5px solid #dde1e5;border-radius:12px;padding:.6rem .7rem .7rem;background:#fafbfc}
+  .kb-row:focus-within{border-color:var(--kb-accent);background:#fff}
+  .kb-row-head{display:flex;align-items:center;gap:.5rem;margin-bottom:.45rem}
+  .kb-row-n{font-weight:800;font-size:.9rem;white-space:nowrap}
+  .kb-row-sum{margin-left:auto;min-width:0;font-size:.8rem;color:#5b646c;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .kb-row-sum b{color:var(--kb-text)}
+  .kb-ib{display:inline-grid;place-items:center;flex:none;width:44px;height:44px;margin:-6px 0;padding:0;border:0;border-radius:10px;background:transparent;color:#5b646c;cursor:pointer}
+  .kb-ib:hover{background:#eef0f2;color:var(--kb-accent-d)}
+  .kb-ib:focus-visible{outline:3px solid rgba(28,126,214,.5)}
+  .kb-ib svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .kb-row-grid{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:.5rem;align-items:end}
+  .kb-row-grid label{display:grid;gap:.2rem;font-size:.74rem;font-weight:700;color:#46505a;min-width:0}
+  .kb-rechner .kb-row-grid input[type=number]{padding:.4rem .3rem}
+  .kb-ctl{display:grid;grid-template-columns:40px minmax(0,1fr) 40px;gap:2px;align-items:center}
+  .kb-ctl button{height:44px;border:1.5px solid #cfd5da;border-radius:10px;background:#fff;color:var(--kb-text);font:700 1.2rem/1 system-ui;cursor:pointer;padding:0}
+  .kb-ctl button:hover{border-color:var(--kb-accent);color:var(--kb-accent-d)}
+  .kb-ctl button:focus-visible{outline:3px solid rgba(28,126,214,.5)}
+  .kb-rechner .kb-ctl input[type=number]{-moz-appearance:textfield;appearance:textfield}
+  .kb-ctl input::-webkit-outer-spin-button,.kb-ctl input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .kb-add{display:flex;align-items:center;justify-content:center;width:100%;min-height:46px;border:2px dashed var(--kb-accent);border-radius:12px;background:#fff7f1;color:var(--kb-accent-d);font:700 .95rem system-ui;cursor:pointer}
+  .kb-add:hover{background:#ffefe3}
+  .kb-add:focus-visible{outline:3px solid rgba(28,126,214,.5)}
+  .kb-add:disabled{opacity:.5;cursor:not-allowed}
+  #kb-multi[hidden],#kb-single[hidden]{display:none}
+  @media (max-width:420px){.kb-sat{display:none}.kb-row-grid{grid-template-columns:1fr 1fr}.kb-row-grid>label:last-child{grid-column:1 / -1}}
   /* Schritte: am Desktop alle offen und als Überschrift, am Handy Akkordeon */
   .kb-step{border:0;padding:0;margin:0 0 .4rem;background:none;box-shadow:none}
   .kb-step>summary{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.02rem;padding:.2rem 0 .6rem;list-style:none;cursor:default;position:relative}
@@ -247,7 +291,9 @@ import { site } from '../data/site.js';
     count: $('kb-count'), countN: $('kb-count-n'), water: $('kb-water'), scaffold: $('kb-scaffold'),
     days: $('kb-days'), daysWrap: $('kb-days-wrap'), total: $('kb-total'), list: $('kb-break'),
     min: $('kb-min'), wa: $('kb-wa'), mail: $('kb-mail'), pdf: $('kb-pdf'),
+    single: $('kb-single'), multi: $('kb-multi'), rows: $('kb-rows'), add: $('kb-add'),
   };
+  const MAX_POS = 20;
 
   const clamp = (v, min, max, def) => {
     v = parseFloat(v);
@@ -285,24 +331,85 @@ import { site } from '../data/site.js';
     el.pdf.disabled = false;
   });
 
+  // ---- Mehrere Bohrungen: Zeilen (Material und Zuschläge gelten für alle Zeilen; weitere Felder je Zeile lassen sich hier ergänzen)
+  const modus = () => radio('modus');
+  const rows = [{ d: 82, tiefe: 24, anzahl: 1 }];
+  const ICON_DUP = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>';
+  const ICON_DEL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>';
+  const norm = (x) => ({
+    d: Math.round(clamp(x.d, regeln.minDurchmesser, regeln.maxDurchmesser, 82)),
+    tiefe: Math.round(clamp(x.tiefe, 1, regeln.maxTiefeCm, 24)),
+    anzahl: Math.round(clamp(x.anzahl, 1, 200, 1)),
+  });
+  const singleValues = () => norm({ d: el.diaN.value, tiefe: el.depthN.value, anzahl: el.countN.value });
+
+  function renderRows(focusIdx) {
+    el.rows.textContent = '';
+    rows.forEach((x, i) => {
+      const row = document.createElement('div');
+      row.className = 'kb-row'; row.dataset.i = String(i);
+      row.innerHTML = `<div class="kb-row-head"><span class="kb-row-n">Position ${i + 1}</span><span class="kb-row-sum" aria-live="off"></span>`
+        + `<button type="button" class="kb-ib" data-act="dup" aria-label="Position ${i + 1} duplizieren" title="Duplizieren">${ICON_DUP}</button>`
+        + (rows.length > 1 ? `<button type="button" class="kb-ib" data-act="del" aria-label="Position ${i + 1} entfernen" title="Entfernen">${ICON_DEL}</button>` : '')
+        + '</div><div class="kb-row-grid">'
+        + `<label>Ø mm<input type="number" class="kb-r-d" inputmode="numeric" min="${regeln.minDurchmesser}" max="${regeln.maxDurchmesser}" value="${x.d}"></label>`
+        + `<label>Tiefe cm<input type="number" class="kb-r-t" inputmode="numeric" min="1" max="${regeln.maxTiefeCm}" value="${x.tiefe}"></label>`
+        + `<label>Anzahl<span class="kb-ctl"><button type="button" data-act="dec" aria-label="Anzahl verringern">−</button><input type="number" class="kb-r-c" inputmode="numeric" min="1" max="200" value="${x.anzahl}"><button type="button" data-act="inc" aria-label="Anzahl erhöhen">+</button></span></label></div>`;
+      el.rows.append(row);
+    });
+    el.add.disabled = rows.length >= MAX_POS;
+    if (focusIdx !== undefined) { const f = el.rows.children[focusIdx]?.querySelector('.kb-r-d'); if (f) { f.focus(); f.select(); } }
+  }
+  const readRow = (row) => { const i = +row.dataset.i; rows[i] = { d: row.querySelector('.kb-r-d').value, tiefe: row.querySelector('.kb-r-t').value, anzahl: row.querySelector('.kb-r-c').value }; };
+  el.rows.addEventListener('input', (e) => { const row = e.target.closest('.kb-row'); if (row) readRow(row); });
+  el.rows.addEventListener('focusout', (e) => {
+    const row = e.target.closest('.kb-row'); if (!row || e.target.tagName !== 'INPUT') return;
+    const i = +row.dataset.i; rows[i] = norm(rows[i]);
+    row.querySelector('.kb-r-d').value = rows[i].d; row.querySelector('.kb-r-t').value = rows[i].tiefe; row.querySelector('.kb-r-c').value = rows[i].anzahl;
+    update();
+  });
+  el.rows.addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-act]'); const row = e.target.closest('.kb-row'); if (!b || !row) return;
+    const i = +row.dataset.i; const act = b.dataset.act;
+    if (act === 'inc' || act === 'dec') {
+      const c = row.querySelector('.kb-r-c'); c.value = Math.min(200, Math.max(1, (parseInt(c.value, 10) || 1) + (act === 'inc' ? 1 : -1)));
+      readRow(row); update(); return;
+    }
+    if (act === 'dup' && rows.length < MAX_POS) { rows.splice(i + 1, 0, { ...norm(rows[i]) }); renderRows(i + 1); }
+    if (act === 'del' && rows.length > 1) { rows.splice(i, 1); renderRows(Math.min(i, rows.length - 1)); }
+    update();
+  });
+  el.add.addEventListener('click', () => {
+    if (rows.length >= MAX_POS) return;
+    const prev = norm(rows[rows.length - 1]); // Durchmesser und Tiefe der letzten Zeile übernehmen, Anzahl 1
+    rows.push({ d: prev.d, tiefe: prev.tiefe, anzahl: 1 });
+    renderRows(rows.length - 1); update();
+    el.rows.lastElementChild?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  });
+  // Wechsel Einzel <-> Mehrere: erste Zeile und Einzelfelder tauschen die Werte, nichts geht verloren
+  form.addEventListener('change', (e) => {
+    if (!e.target.matches('input[name="modus"]')) return;
+    const multi = modus() === 'mehrere';
+    if (multi) { rows[0] = singleValues(); renderRows(); }
+    else {
+      const f = norm(rows[0]);
+      el.diaN.value = el.dia.value = f.d; el.depthN.value = el.depth.value = f.tiefe; el.countN.value = f.anzahl; el.count.value = Math.min(f.anzahl, +el.count.max);
+    }
+    el.single.hidden = multi; el.multi.hidden = !multi;
+  });
+
   function update() {
     pairs.forEach(([r]) => paint(r));
-    const d = Math.round(clamp(el.diaN.value, regeln.minDurchmesser, regeln.maxDurchmesser, 82));
-    const tiefe = Math.round(clamp(el.depthN.value, 1, regeln.maxTiefeCm, 24));
-    const anzahl = Math.round(clamp(el.countN.value, 1, 200, 1));
+    const multi = modus() === 'mehrere';
     const tage = Math.round(clamp(el.days.value, 1, 30, 1));
     el.daysWrap.hidden = !(el.water.checked || el.scaffold.checked);
+    const pos = multi ? rows.map(norm) : [singleValues()];
+    const [{ d, tiefe, anzahl }] = pos;
+    const opt = { tage, material: radio('material'), richtung: radio('richtung'), zeit: radio('zeit'), wasser: el.water.checked, geruest: el.scaffold.checked };
+    const r = berechne({ ...(multi ? { positionen: pos } : { d, tiefe, anzahl }), ...opt });
 
-    const r = berechne({
-      d, tiefe, anzahl, tage,
-      material: radio('material'),
-      richtung: radio('richtung'),
-      zeit: radio('zeit'),
-      wasser: el.water.checked,
-      geruest: el.scaffold.checked,
-    });
-
-    last = { eingabe: { d, tiefe, anzahl, tage, material: radio('material'), richtung: radio('richtung'), zeit: radio('zeit'), wasser: el.water.checked, geruest: el.scaffold.checked }, ergebnis: r };
+    last = { eingabe: { d, tiefe, anzahl, ...(multi && pos.length > 1 ? { positionen: pos } : {}), ...opt }, ergebnis: r };
+    if (multi) [...el.rows.children].forEach((row, i) => { const z = r.positionen[i]; const o = row.querySelector('.kb-row-sum'); if (z && o) o.innerHTML = `<span class="kb-sat">${eur(z.satz)}/cm · </span><b>${eur(z.v)}</b>`; });
     el.total.textContent = 'ca. ' + eur(r.total);
     el.list.textContent = '';
     r.posten.forEach((p) => {
@@ -316,7 +423,16 @@ import { site } from '../data/site.js';
     });
     el.min.hidden = !r.mindestpreisGreift;
 
-    const text = r.posten.map((p) => p.t).join('; ');
+    let text;
+    if (multi && pos.length > 1) {
+      const rl = { normal: '', ueberkopf: 'Bohrrichtung: Überkopf', schraeg: 'Bohrrichtung: Schräg' }[opt.richtung];
+      const zl = { tag: '', nacht: 'Einsatzzeit: nachts (23–6 Uhr)', wochenende: 'Einsatzzeit: Samstag, Sonntag oder Feiertag' }[opt.zeit];
+      const zu = [opt.wasser ? `Wassersauger (${tage} Tag${tage > 1 ? 'e' : ''})` : '', opt.geruest ? `Gerüststellung (${tage} Tag${tage > 1 ? 'e' : ''})` : ''].filter(Boolean).join(', ');
+      text = 'Positionen (Beton/Stahlbeton):\n' + pos.map((x, i) => `${i + 1}) ${x.anzahl}× Ø ${x.d} mm, ${x.tiefe} cm`).join('\n')
+        + [rl, zl, zu ? 'Zusatzleistungen: ' + zu : ''].filter(Boolean).map((l) => '\n' + l).join('');
+    } else {
+      text = r.posten.map((p) => p.t).join('; ');
+    }
     const msg = 'Hallo, ich interessiere mich für eine Kernbohrung:\n' + text +
       '\nRichtpreis laut Rechner: ca. ' + eur(r.total) +
       '\nObjekt-PLZ/Ort: \nGern sende ich ein Foto der Baustelle.';
