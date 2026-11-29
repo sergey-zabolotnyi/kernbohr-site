@@ -130,6 +130,7 @@ const url = import.meta.env.PUBLIC_CHAT_URL;
     #kb-chat.kc-kb .kc-panel{top:calc(var(--kc-top,0px) + 6px);bottom:auto;height:calc(var(--kc-vh,100dvh) - 12px);max-height:none}
     #kb-chat.kc-kb .kc-log{min-height:0}
     #kb-chat.kc-kb .kc-chips{display:none}
+    body:has(#kb-chat.kc-kb) .sticky{display:none}
     #kb-chat.kc-kb .kc-panel header{padding:.45rem .8rem}
     #kb-chat.kc-kb .kc-panel header small{display:none}
     #kb-chat.kc-kb .kc-form{flex:none;padding:.5rem .6rem}
@@ -498,11 +499,14 @@ const url = import.meta.env.PUBLIC_CHAT_URL;
     // Auf dem Handy: Fenster über der Tastatur halten (visualViewport)
     const vv = window.visualViewport;
     if (vv) {
+      // iOS Safari legt über die Tastatur eine Adress-Pille und die Formularleiste (Pfeile/Haken); dafür Platz lassen
+      const ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      const extra = ios ? 112 : 0;
       const fit = () => {
         const kb = Math.round(window.innerHeight - vv.height - vv.offsetTop);
         const open = !panel.hidden && window.matchMedia('(max-width:768px)').matches && (kb > 80 || window.innerHeight - vv.height > 80);
         root.classList.toggle('kc-kb', open);
-        if (open) { root.style.setProperty('--kc-top', Math.round(vv.offsetTop) + 'px'); root.style.setProperty('--kc-vh', Math.round(vv.height) + 'px'); }
+        if (open) { root.style.setProperty('--kc-top', Math.round(vv.offsetTop) + 'px'); root.style.setProperty('--kc-vh', Math.round(Math.max(220, vv.height - extra)) + 'px'); }
         else { root.style.removeProperty('--kc-top'); root.style.removeProperty('--kc-vh'); }
       };
       vv.addEventListener('resize', fit); vv.addEventListener('scroll', fit);
