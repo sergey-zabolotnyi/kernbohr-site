@@ -246,7 +246,7 @@ const url = import.meta.env.PUBLIC_CHAT_URL;
     const $ = (s) => root.querySelector(s);
     const fab = $('.kc-fab'), panel = $('#kc-panel'), log = $('.kc-log'), form = $('.kc-form'), input = form.querySelector('textarea');
     const chips = $('.kc-chips'), consent = $('.kc-consent'), mic = $('.kc-mic'), sl = $('.kc-sl'), st = $('.kc-st');
-    let rec = null;
+    let rec = null, want = false, watch = null;
     const history = [];
     let formShown = false, offerPending = false, lastPrice = '', started = false;
     const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -450,23 +450,29 @@ const url = import.meta.env.PUBLIC_CHAT_URL;
       if (on) setStatus(tt().listen, 'rec');
     };
     // Aufnahme sicher beenden. Manche Browser (v. a. iOS Safari) senden kein "end"-Ereignis, deshalb wird der Zustand hier selbst zurückgesetzt
+    const resetMicUi = () => {
+      want = false; clearInterval(watch);
+      mic.classList.remove('on'); mic.setAttribute('aria-pressed', 'false');
+      input.classList.remove('kc-live'); applyLang();
+      if (st.classList.contains('rec')) setStatus('');
+    };
     function endRec(r) {
       if (!r || rec !== r) return;
       rec = null;
       try { r.abort(); } catch { /* ignorieren */ }
-      mic.classList.remove('on'); mic.setAttribute('aria-pressed', 'false');
-      input.classList.remove('kc-live'); applyLang();
-      if (st.classList.contains('rec')) setStatus('');
+      resetMicUi();
     }
     const stopMic = () => {
-      const r = rec; if (!r) return;
+      want = false;
+      const r = rec;
+      if (!r) { resetMicUi(); return; }
       try { r.stop(); } catch { /* ignorieren */ }
       setTimeout(() => endRec(r), 700);
     };
 
     async function send(text) {
       text = text.trim(); if (!text) return;
-      endRec(rec);
+      if (want) { const r0 = rec; want = false; if (r0) endRec(r0); else resetMicUi(); }
       input.value = ''; autosize(); input.classList.remove('kc-live'); setStatus('');
       const dl = detectLang(text);
       if (dl && dl !== lang) { lang = dl; applyLang(); }
@@ -519,40 +525,54 @@ const url = import.meta.env.PUBLIC_CHAT_URL;
       mic.hidden = false; sl.hidden = false;
       sl.addEventListener('change', () => { stopMic(); lang = sl.value; applyLang(); });
       const touch = window.matchMedia('(pointer:coarse)').matches;
+      const IDLE_MS = 15000, MAX_MS = 180000; // so lange darf man nachdenken, bevor die Aufnahme von selbst endet
       mic.addEventListener('click', () => {
-        if (rec) { stopMic(); return; }
-        let r;
-        try { r = new SR(); } catch { setStatus(tt().eMic, 'err'); return; }
-        let base = input.value; if (base && !/\s$/.test(base)) base += ' ';
-        let heard = false;
-        r.lang = SPEECH[lang] || 'de-DE'; r.interimResults = true; r.maxAlternatives = 1; r.continuous = false;
-        r.onresult = (e) => {
-          if (rec !== r) return;
-          heard = true; let fin = '', tmp = '';
-          for (let i = 0; i < e.results.length; i++) { const x = e.results[i][0].transcript; if (e.results[i].isFinal) fin += x; else tmp += x; }
-          input.value = (base + fin + tmp).slice(0, input.maxLength > 0 ? input.maxLength : undefined);
-          input.classList.toggle('kc-live', !!tmp); autosize(); input.scrollTop = input.scrollHeight;
-          // Ergebnis ist endgültig: Sitzung beenden, auch wenn der Browser kein "end" meldet
-          if (fin && !tmp) setTimeout(() => endRec(r), 700);
+        if (want || rec) { stopMic(); return; }
+        want = true;
+        const t0 = Date.now(); let lastAct = t0;
+        // Eine Aufnahme-Sitzung; endet der Browser sie (Sprechpause), startet sofort die nächste, bis der Nutzer stoppt
+        const spawn = () => {
+          if (!want) return;
+          let r;
+          try { r = new SR(); } catch { setStatus(tt().eMic, 'err'); resetMicUi(); return; }
+          let base = input.value; if (base && !/\s$/.test(base)) base += ' ';
+          let heard = false, finalAt = 0, interim = false;
+          r.lang = SPEECH[lang] || 'de-DE'; r.interimResults = true; r.maxAlternatives = 1; r.continuous = true;
+          const again = () => { if (rec !== r) return; rec = null; try { r.abort(); } catch { /* ignorieren */ } setTimeout(spawn, 180); };
+          r.onresult = (e) => {
+            if (rec !== r) return;
+            heard = true; lastAct = Date.now(); let fin = '', tmp = '';
+            for (let i = 0; i < e.results.length; i++) { const x = e.results[i][0].transcript; if (e.results[i].isFinal) fin += x; else tmp += x; }
+            interim = !!tmp; finalAt = fin && !tmp ? Date.now() : 0;
+            input.value = (base + fin + tmp).slice(0, input.maxLength > 0 ? input.maxLength : undefined);
+            input.classList.toggle('kc-live', !!tmp); autosize(); input.scrollTop = input.scrollHeight;
+          };
+          r.onerror = (e) => {
+            if (rec !== r) return;
+            const c = e.error;
+            if (c === 'aborted' || c === 'no-speech') return; // Pause: onend startet neu
+            setStatus(c === 'not-allowed' || c === 'service-not-allowed' ? tt().eDenied : c === 'audio-capture' ? tt().eNoMic : tt().eMic, 'err');
+            endRec(r);
+          };
+          r.onend = () => {
+            if (rec !== r) return;
+            if (want) { again(); return; }
+            endRec(r); if (!touch) input.focus();
+          };
+          rec = r;
+          try { r.start(); mic.classList.add('on'); mic.setAttribute('aria-pressed', 'true'); applyLang(); }
+          catch { rec = null; mic.classList.remove('on'); setStatus(tt().eMic, 'err'); want = false; return; }
+          // Wächter: kein "end" vom Browser nach endgültigem Ergebnis -> neu starten; zu lange Stille -> beenden
+          clearInterval(watch);
+          watch = setInterval(() => {
+            if (!want || rec !== r) return;
+            const now = Date.now();
+            if (now - lastAct > IDLE_MS && now - t0 > IDLE_MS) { if (!heard && !input.value) setStatus(tt().eNoSpeech, 'err'); stopMic(); return; }
+            if (now - t0 > MAX_MS) { stopMic(); return; }
+            if (finalAt && !interim && now - finalAt > 2500) { finalAt = 0; again(); }
+          }, 500);
         };
-        r.onerror = (e) => {
-          if (rec !== r) return;
-          const c = e.error;
-          if (c === 'aborted') return;
-          setStatus(c === 'not-allowed' || c === 'service-not-allowed' ? tt().eDenied : c === 'audio-capture' ? tt().eNoMic : c === 'no-speech' ? tt().eNoSpeech : tt().eMic, 'err');
-          endRec(r);
-        };
-        r.onend = () => {
-          if (rec !== r) return;
-          if (!heard && st.classList.contains('rec')) setStatus(tt().eNoSpeech, 'err');
-          endRec(r);
-          if (!touch) input.focus();
-        };
-        // Sicherheitsnetz: nach 60 s ohne Ende automatisch zurücksetzen
-        setTimeout(() => endRec(r), 60000);
-        rec = r;
-        try { r.start(); mic.classList.add('on'); mic.setAttribute('aria-pressed', 'true'); applyLang(); }
-        catch { rec = null; mic.classList.remove('on'); setStatus(tt().eMic, 'err'); }
+        spawn();
       });
     }
   }
