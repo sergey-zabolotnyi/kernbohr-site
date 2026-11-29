@@ -68,19 +68,24 @@ export function satz(durchmesser) {
 }
 
 // Gemeinsame Rechenlogik (Rechner und Beispiele auf /preise/ nutzen dasselbe).
-export function berechne({ d, tiefe, anzahl = 1, richtung = 'normal', zeit = 'tag', wasser = false, geruest = false, tage = 1 }) {
-  const s = satz(d);
-  const bohr = s * tiefe * anzahl;
+// Eine Position: d, tiefe, anzahl. Mehrere Positionen: positionen = [{ d, tiefe, anzahl }, ...] (gleiches Material, gleiche Zuschläge).
+// Zuschläge (Richtung, Einsatzzeit) gelten auf die Summe der Bohrpreise, Pilotbohrung je Bohrung, Anfahrt und Mindestauftragswert je Auftrag einmal.
+export function berechne({ d, tiefe, anzahl = 1, positionen, richtung = 'normal', zeit = 'tag', wasser = false, geruest = false, tage = 1 }) {
+  const pos = (Array.isArray(positionen) && positionen.length ? positionen : [{ d, tiefe, anzahl }]).map((x) => ({ d: x.d, tiefe: x.tiefe, anzahl: x.anzahl || 1 }));
+  const multi = pos.length > 1;
+  const zeilen = pos.map((x) => { const s = satz(x.d); return { ...x, satz: s, v: s * x.tiefe * x.anzahl }; });
+  const bohr = zeilen.reduce((a, x) => a + x.v, 0);
+  const bohrungen = zeilen.reduce((a, x) => a + x.anzahl, 0);
   const zuschlag = richtung === 'ueberkopf' ? bohr * regeln.zuschlagUeberkopf : richtung === 'schraeg' ? bohr * regeln.zuschlagSchraeg : 0;
   const zz = zeit === 'nacht' ? regeln.zuschlagNacht : zeit === 'wochenende' ? regeln.zuschlagWochenende : 0;
-  const posten = [{ t: `${anzahl}× Ø ${d} mm, ${tiefe} cm, Beton/Stahlbeton (${eur(s)}/cm)`, v: bohr }];
+  const posten = zeilen.map((x, i) => ({ t: `${multi ? `Pos. ${i + 1}: ` : ''}${x.anzahl}× Ø ${x.d} mm, ${x.tiefe} cm, Beton/Stahlbeton (${eur(x.satz)}/cm)`, v: x.v }));
   if (zuschlag) posten.push({ t: richtung === 'ueberkopf' ? 'Zuschlag Überkopf (+50 %)' : 'Zuschlag Schrägbohrung (+50 %)', v: zuschlag });
   if (zz) posten.push({ t: zeit === 'nacht' ? 'Zuschlag Nachteinsatz (+75 %)' : 'Zuschlag Wochenende/Feiertag (+100 %)', v: bohr * zz });
-  posten.push({ t: `Pilotbohrung (${anzahl}× ${eur(regeln.pilotbohrung)})`, v: regeln.pilotbohrung * anzahl });
+  posten.push({ t: `Pilotbohrung (${bohrungen}× ${eur(regeln.pilotbohrung)})`, v: regeln.pilotbohrung * bohrungen });
   if (wasser) posten.push({ t: `Wassersauger mit Bediener (${tage} Tag${tage > 1 ? 'e' : ''})`, v: regeln.wassersaugerTag * tage });
   if (geruest) posten.push({ t: `Gerüststellung (${tage} Tag${tage > 1 ? 'e' : ''})`, v: regeln.gerueststellungTag * tage });
   posten.push({ t: 'Anfahrt / Baustelleneinrichtung', v: regeln.anfahrt });
   const summe = posten.reduce((a, p) => a + p.v, 0);
   const total = Math.max(summe, regeln.mindestpreis);
-  return { posten, summe, total, mindestpreisGreift: summe < regeln.mindestpreis };
+  return { posten, summe, total, mindestpreisGreift: summe < regeln.mindestpreis, positionen: zeilen, bohrungen };
 }
