@@ -103,15 +103,41 @@ const url = import.meta.env.PUBLIC_CHAT_URL;
   .kc-th button{position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;border:0;background:#171c20;color:#fff;font-size:.9rem;line-height:1;cursor:pointer}
   .kc-m.kc-lead,.kc-m.kc-price{max-width:100%}
   .kc-price{align-self:stretch;background:#fff;border:2px solid #171c20;border-radius:12px;padding:.7rem .8rem;font-size:.88rem}
-  .kc-price b{display:block;margin-bottom:.4rem}
-  .kc-pg{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-bottom:.6rem}
-  .kc-pg label{display:grid;gap:.2rem;font-weight:600;font-size:.78rem;color:#3a3f45}
-  .kc-pg input,.kc-pg select{font:inherit;font-weight:400;font-size:16px;padding:.45rem .5rem;border:1px solid #c9ced4;border-radius:8px;width:100%;box-sizing:border-box;background:#fff}
+  .kc-price .kc-ptt{display:block;margin-bottom:.4rem}
+  .kc-rows{display:grid;gap:.45rem;margin:0 0 .4rem}
+  .kc-r{display:grid;gap:.25rem}
+  .kc-r+.kc-r,.kc-r.multi{border-top:1px solid #e3e6e9;padding-top:.4rem}
+  .kc-rh{display:flex;align-items:center;gap:.3rem;font-size:.76rem;font-weight:700;color:#3a3f45;min-height:30px}
+  .kc-rh .kc-rs{margin-left:auto;font-weight:600;color:#5b646c;white-space:nowrap}
+  .kc-ib{display:inline-grid;place-items:center;flex:none;width:36px;height:36px;margin:-3px 0;padding:0;border:0;border-radius:8px;background:transparent;color:#5b646c;cursor:pointer}
+  .kc-ib:hover{background:#eef0f2;color:#9a3412}
+  .kc-ib svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .kc-rg{display:grid;grid-template-columns:1fr 1fr 1.35fr;gap:.35rem;align-items:end}
+  .kc-rg label,.kc-mg label{display:grid;gap:.15rem;font-weight:600;font-size:.72rem;color:#3a3f45;min-width:0}
+  .kc-price input[type=number],.kc-price select{font:inherit;font-weight:600;font-size:16px;min-height:44px;padding:.3rem .3rem;border:1px solid #c9ced4;border-radius:8px;width:100%;box-sizing:border-box;background:#fff;text-align:center;color:#1b1f23;min-width:0}
+  .kc-price select{text-align:left;padding:.3rem .4rem}
+  .kc-price input[type=number]{-moz-appearance:textfield;appearance:textfield}
+  .kc-price input::-webkit-outer-spin-button,.kc-price input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .kc-st3{display:grid;grid-template-columns:34px minmax(0,1fr) 34px;gap:2px;align-items:center}
+  .kc-st3 button{height:44px;border:1px solid #c9ced4;border-radius:8px;background:#fff;font:700 1.1rem/1 system-ui;color:#1b1f23;cursor:pointer;padding:0}
+  .kc-addp{width:100%;min-height:40px;margin:.1rem 0 .4rem;border:1.5px dashed #c2410c;border-radius:10px;background:#fff7f1;color:#9a3412;font:700 .82rem system-ui;cursor:pointer}
+  .kc-addp:disabled{opacity:.5;cursor:not-allowed}
+  .kc-more{margin:0 0 .5rem;padding:0;border:1px solid #e3e6e9;border-radius:10px;box-shadow:none;background:#fff}
+  .kc-more>summary{cursor:pointer;position:relative;padding:.55rem .7rem;font-weight:700;font-size:.82rem;min-height:40px;box-sizing:border-box;display:flex;align-items:center;list-style:none}
+  .kc-more>summary::-webkit-details-marker{display:none}
+  .kc-more>summary::after{content:"";position:static;font-size:0;margin-left:auto;margin-top:-3px;width:8px;height:8px;border:solid #c2410c;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}
+  .kc-more[open]>summary::after{content:"";transform:rotate(-135deg);margin-top:3px}
+  .kc-mg{display:grid;gap:.5rem;padding:.2rem .7rem .7rem}
+  .kc-ck{display:flex!important;grid-template-columns:none!important;align-items:center;gap:.5rem;font-size:.82rem!important;font-weight:600;min-height:36px}
+  .kc-ck input{width:20px;height:20px;flex:none;margin:0}
   .kc-pt{font-size:1.5rem;font-weight:800;color:#c2410c;margin:.1rem 0}
   .kc-pl{margin:.2rem 0 .5rem;padding-left:1.1rem;font-size:.78rem;color:#4a5057}
+  .kc-pm0{font-size:.76rem;color:#b45309;font-weight:600;margin:0 0 .4rem}
   .kc-pn{font-size:.76rem;color:#5a6068;margin:0 0 .6rem}
   .kc-price .kc-pdf{width:100%;min-height:44px;border:0;border-radius:10px;background:#171c20;color:#fff;font-weight:700;cursor:pointer}
   .kc-price .kc-pdf:disabled{opacity:.6;cursor:wait}
+  .kc-pb{display:grid;grid-template-columns:1fr 1fr;gap:.4rem;margin-top:.45rem}
+  .kc-pb button{min-height:44px;padding:.3rem .4rem;border:1.5px solid #c2410c;border-radius:10px;background:#fff;color:#9a3412;font:700 .78rem/1.2 system-ui;cursor:pointer}
   .kc-chips button{border:1px solid #e8590c;background:#fff;color:#c2410c;border-radius:999px;padding:.35rem .7rem;font-size:.8rem;font-weight:600;cursor:pointer}
   .kc-form{display:flex;flex-direction:column;gap:.5rem;padding:.7rem .75rem;border-top:1px solid #e3e6e9;background:#fff}
   .kc-form[hidden]{display:none}
@@ -161,6 +187,7 @@ const url = import.meta.env.PUBLIC_CHAT_URL;
         priceIntro: 'Hier können Sie Ihren Richtpreis berechnen und als PDF-Angebot herunterladen.', priceTitle: 'Richtpreis berechnen', dia: 'Durchmesser (mm)', depth: 'Tiefe (cm)', count: 'Anzahl', material: 'Material', beton: 'Beton / Stahlbeton', mauer: 'Mauerwerk',
         priceNote: 'Richtwert, unverbindlich, brutto, inkl. Anfahrt und Pilotbohrung.', pdf: 'PDF-Angebot herunterladen', pdfBusy: 'PDF wird erstellt …', pdfFail: 'PDF nicht möglich, bitte per WhatsApp anfragen.',
         starting: 'Mikrofon startet … gleich sprechen', listen: 'Höre zu … bitte sprechen', micStop: 'Aufnahme beenden', micStart: 'Spracheingabe starten', eDenied: 'Mikrofon nicht erlaubt. Bitte Zugriff im Browser freigeben oder den Text tippen.', eNoMic: 'Kein Mikrofon gefunden.', eNoSpeech: 'Nichts gehört. Bitte noch einmal versuchen.', eMic: 'Spracheingabe gerade nicht möglich. Bitte tippen Sie Ihre Frage.', eStuck: 'Die Spracheingabe reagiert nicht. Bitte tippen Sie noch einmal auf das Mikrofon oder nutzen Sie die Mikrofon-Taste Ihrer Tastatur.',
+        addPos: '+ Position hinzufügen', pos: 'Position', dup: 'Position duplizieren', del: 'Position entfernen', more: 'Weitere Angaben', dir: 'Bohrrichtung', dirN: 'Standard', dirU: 'Überkopf (+50 %)', dirS: 'Schräg (+50 %)', time: 'Einsatzzeit', timeD: 'Werktag, tagsüber', timeN: 'Nachts 23–6 Uhr (+75 %)', timeW: 'Sa, So, Feiertag (+100 %)', water: 'Wassersauger', scaf: 'Gerüststellung', days: 'Einsatztage', perDay: 'Tag', plus: 'Anzahl erhöhen', minus: 'Anzahl verringern',
         err: 'Der Assistent ist gerade nicht erreichbar. Bitte rufen Sie uns an: +49 177 190 90 49 (Mo–Sa 7–19 Uhr) oder schreiben Sie per WhatsApp.',
       },
       en: {
@@ -177,6 +204,7 @@ const url = import.meta.env.PUBLIC_CHAT_URL;
         priceIntro: 'Here you can calculate your estimate and download it as a PDF quote.', priceTitle: 'Calculate estimate', dia: 'Diameter (mm)', depth: 'Depth (cm)', count: 'Quantity', material: 'Material', beton: 'Concrete / reinforced', mauer: 'Masonry',
         priceNote: 'Guide price, non-binding, gross, incl. travel and pilot hole.', pdf: 'Download PDF quote', pdfBusy: 'Creating PDF …', pdfFail: 'PDF not possible, please ask via WhatsApp.',
         starting: 'Starting microphone … speak in a moment', listen: 'Listening … please speak', micStop: 'Stop recording', micStart: 'Start voice input', eDenied: 'Microphone not allowed. Please allow access in your browser or type your text.', eNoMic: 'No microphone found.', eNoSpeech: 'Nothing heard. Please try again.', eMic: 'Voice input is not available right now. Please type your question.', eStuck: 'Voice input is not responding. Please tap the microphone again or use the microphone key on your keyboard.',
+        addPos: '+ Add position', pos: 'Position', dup: 'Duplicate position', del: 'Remove position', more: 'More options', dir: 'Drilling direction', dirN: 'Standard', dirU: 'Overhead (+50 %)', dirS: 'Angled (+50 %)', time: 'Time of work', timeD: 'Weekday, daytime', timeN: 'Night 11 pm–6 am (+75 %)', timeW: 'Sat, Sun, holiday (+100 %)', water: 'Water vacuum', scaf: 'Scaffolding', days: 'Days on site', perDay: 'day', plus: 'Increase quantity', minus: 'Decrease quantity',
         err: 'The assistant is currently unavailable. Please call us: +49 177 190 90 49 (Mon–Sat 7am–7pm) or write on WhatsApp.',
       },
       ro: {
@@ -193,6 +221,7 @@ const url = import.meta.env.PUBLIC_CHAT_URL;
         priceIntro: 'Aici puteți calcula prețul orientativ și îl puteți descărca ca ofertă PDF.', priceTitle: 'Calculează prețul', dia: 'Diametru (mm)', depth: 'Adâncime (cm)', count: 'Număr', material: 'Material', beton: 'Beton / beton armat', mauer: 'Zidărie',
         priceNote: 'Preț orientativ, nu este angajament, brut, include deplasarea și gaura pilot.', pdf: 'Descarcă oferta PDF', pdfBusy: 'Se creează PDF …', pdfFail: 'PDF indisponibil, vă rugăm să cereți pe WhatsApp.',
         starting: 'Pornește microfonul … vorbiți imediat', listen: 'Ascult … vă rog vorbiți', micStop: 'Oprește înregistrarea', micStart: 'Pornește intrarea vocală', eDenied: 'Microfon nepermis. Permiteți accesul în browser sau scrieți textul.', eNoMic: 'Nu a fost găsit niciun microfon.', eNoSpeech: 'Nu am auzit nimic. Încercați din nou.', eMic: 'Intrarea vocală nu este disponibilă acum. Vă rugăm să scrieți întrebarea.', eStuck: 'Intrarea vocală nu răspunde. Atingeți din nou microfonul sau folosiți tasta microfon a tastaturii.',
+        addPos: '+ Adaugă poziție', pos: 'Poziția', dup: 'Duplică poziția', del: 'Șterge poziția', more: 'Mai multe opțiuni', dir: 'Direcția de foraj', dirN: 'Standard', dirU: 'Deasupra capului (+50 %)', dirS: 'Oblic (+50 %)', time: 'Momentul lucrării', timeD: 'Zi lucrătoare, ziua', timeN: 'Noaptea 23–6 (+75 %)', timeW: 'Sâmbătă, duminică, sărbători (+100 %)', water: 'Aspirator de apă', scaf: 'Schelă', days: 'Zile de lucru', perDay: 'zi', plus: 'Mărește cantitatea', minus: 'Micșorează cantitatea',
         err: 'Asistentul nu este disponibil momentan. Vă rugăm să ne sunați: +49 177 190 90 49 (lun–sâm 7–19) sau să scrieți pe WhatsApp.',
       },
       ru: {
@@ -209,6 +238,7 @@ const url = import.meta.env.PUBLIC_CHAT_URL;
         priceIntro: 'Здесь можно рассчитать ориентировочную цену и скачать её в виде PDF-предложения.', priceTitle: 'Рассчитать цену', dia: 'Диаметр (мм)', depth: 'Глубина (см)', count: 'Количество', material: 'Материал', beton: 'Бетон / железобетон', mauer: 'Кладка',
         priceNote: 'Ориентир, не является обязательством, брутто, включая выезд и пилотное отверстие.', pdf: 'Скачать PDF-предложение', pdfBusy: 'Создаётся PDF …', pdfFail: 'PDF недоступен, запросите через WhatsApp.',
         starting: 'Микрофон включается … говорите через секунду', listen: 'Слушаю … говорите', micStop: 'Остановить запись', micStart: 'Начать голосовой ввод', eDenied: 'Микрофон не разрешён. Разрешите доступ в браузере или напишите текстом.', eNoMic: 'Микрофон не найден.', eNoSpeech: 'Ничего не слышно. Попробуйте ещё раз.', eMic: 'Голосовой ввод сейчас недоступен. Напишите вопрос текстом.', eStuck: 'Голосовой ввод не отвечает. Нажмите на микрофон ещё раз или используйте кнопку микрофона на клавиатуре.',
+        addPos: '+ Добавить позицию', pos: 'Позиция', dup: 'Дублировать позицию', del: 'Удалить позицию', more: 'Дополнительно', dir: 'Направление бурения', dirN: 'Стандартное', dirU: 'Над головой (+50 %)', dirS: 'Под углом (+50 %)', time: 'Время работ', timeD: 'Будни, днём', timeN: 'Ночью 23–6 (+75 %)', timeW: 'Сб, вс, праздники (+100 %)', water: 'Водосборник', scaf: 'Леса', days: 'Дней работы', perDay: 'день', plus: 'Увеличить количество', minus: 'Уменьшить количество',
         err: 'Помощник сейчас недоступен. Позвоните нам: +49 177 190 90 49 (пн–сб 7–19) или напишите в WhatsApp.',
       },
       it: {
@@ -225,6 +255,7 @@ const url = import.meta.env.PUBLIC_CHAT_URL;
         priceIntro: 'Qui può calcolare il prezzo indicativo e scaricarlo come offerta PDF.', priceTitle: 'Calcola il prezzo', dia: 'Diametro (mm)', depth: 'Profondità (cm)', count: 'Quantità', material: 'Materiale', beton: 'Calcestruzzo / armato', mauer: 'Muratura',
         priceNote: 'Prezzo indicativo, non vincolante, lordo, incl. trasferta e foro pilota.', pdf: 'Scarica offerta PDF', pdfBusy: 'Creazione PDF …', pdfFail: 'PDF non disponibile, chieda tramite WhatsApp.',
         starting: 'Avvio del microfono … parli tra un attimo', listen: 'Ascolto … parli pure', micStop: 'Termina registrazione', micStart: 'Avvia input vocale', eDenied: "Microfono non consentito. Consenta l'accesso nel browser o scriva il testo.", eNoMic: 'Nessun microfono trovato.', eNoSpeech: 'Non ho sentito nulla. Riprovi.', eMic: "L'input vocale non è disponibile al momento. Scriva la domanda.", eStuck: "L'input vocale non risponde. Tocchi di nuovo il microfono o usi il tasto microfono della tastiera.",
+        addPos: '+ Aggiungi posizione', pos: 'Posizione', dup: 'Duplica posizione', del: 'Rimuovi posizione', more: 'Altre opzioni', dir: 'Direzione di foratura', dirN: 'Standard', dirU: 'Sopra la testa (+50 %)', dirS: 'Inclinata (+50 %)', time: 'Momento del lavoro', timeD: 'Giorno feriale, di giorno', timeN: 'Notte 23–6 (+75 %)', timeW: 'Sab, dom, festivi (+100 %)', water: "Aspiratore d'acqua", scaf: 'Ponteggio', days: 'Giorni di lavoro', perDay: 'giorno', plus: 'Aumenta quantità', minus: 'Riduci quantità',
         err: 'L\'assistente non è al momento disponibile. Ci chiami: +49 177 190 90 49 (lun–sab 7–19) o scriva su WhatsApp.',
       },
     };
@@ -391,38 +422,101 @@ const url = import.meta.env.PUBLIC_CHAT_URL;
       if (formShown) return;
       const fragen = history.filter((m) => m.role === 'user' && !isYes(m.content)).slice(-2).map((m) => m.content).join(' / ');
       bot(tt().formIntro);
-      leadCard({ anliegen: fragen.slice(0, 300) });
+      leadCard({ anliegen: ((lastPrice ? 'Richtpreis laut Rechner: ' + lastPrice + (fragen ? ' | ' : '') : '') + fragen).slice(0, 580) });
     }
 
-    // Preiskarte mit PDF-Angebot (Rechenlogik und PDF wie im Richtpreis-Rechner auf der Seite)
+    // Preiskarte mit PDF-Angebot (Rechenlogik und PDF wie im Richtpreis-Rechner auf der Seite): mehrere Positionen, Zuschläge, Zusatzleistungen
+    const MAXP = 20;
+    const ICON_DUP = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>';
+    const ICON_DEL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>';
+    let lastCalc = null; // { pos, ex, total } für Zusammenfassung (WhatsApp, Formular)
+    // Kurzfassung auf Deutsch (geht an Herrn Salcutan)
+    const calcSummary = () => {
+      if (!lastCalc) return '';
+      const { pos, ex, total } = lastCalc;
+      const extra = [ex.richtung === 'ueberkopf' ? 'Überkopf' : ex.richtung === 'schraeg' ? 'schräg' : '', ex.zeit === 'nacht' ? 'nachts' : ex.zeit === 'wochenende' ? 'Wochenende/Feiertag' : '',
+        ex.wasser ? `Wassersauger ${ex.tage} Tg.` : '', ex.geruest ? `Gerüst ${ex.tage} Tg.` : ''].filter(Boolean);
+      return `ca. ${eur(total)} (${pos.map((x) => `${x.anzahl}× Ø ${x.d} mm, ${x.tiefe} cm`).join('; ')}, Beton${extra.length ? ', ' + extra.join(', ') : ''})`;
+    };
     function priceCard(pre = {}) {
       document.querySelectorAll('.kc-price').forEach((n) => n.remove());
       const t = tt();
       const ex = { richtung: pre.richtung || 'normal', zeit: pre.zeit || 'tag', wasser: !!pre.wasser, geruest: !!pre.geruest, tage: pre.tage || 1 };
+      const rows = (Array.isArray(pre.positionen) && pre.positionen.length ? pre.positionen : [{ d: pre.d || 100, tiefe: pre.tiefe || 30, anzahl: pre.anzahl || 1 }]).slice(0, MAXP).map((x) => ({ d: x.d, tiefe: x.tiefe, anzahl: x.anzahl || 1 }));
       const box = document.createElement('div'); box.className = 'kc-m kc-price';
-      box.innerHTML = `<b>${esc(t.priceTitle)}</b><div class="kc-pg">`
-        + `<label>${esc(t.dia)}<input class="kc-pd" type="number" inputmode="numeric" min="${regeln.minDurchmesser}" max="${regeln.maxDurchmesser}" value="${pre.d || 100}"></label>`
-        + `<label>${esc(t.depth)}<input class="kc-pe" type="number" inputmode="numeric" min="1" max="${regeln.maxTiefeCm}" value="${pre.tiefe || 30}"></label>`
-        + `<label>${esc(t.count)}<input class="kc-pc" type="number" inputmode="numeric" min="1" max="200" value="${pre.anzahl || 1}"></label>`
-        + `<label>${esc(t.material)}<select class="kc-pm"><option value="beton">${esc(t.beton)}</option></select></label></div>`
-        + '<div class="kc-pt" aria-live="polite"></div><ul class="kc-pl"></ul>'
-        + `<p class="kc-pn">${esc(t.priceNote)}</p><button type="button" class="kc-pdf">${esc(t.pdf)}</button>`;
+      const opt = (v, l) => `<option value="${v}">${esc(l)}</option>`;
+      box.innerHTML = `<b class="kc-ptt">${esc(t.priceTitle)}</b><div class="kc-rows"></div>`
+        + `<button type="button" class="kc-addp">${esc(t.addPos)}</button>`
+        + `<details class="kc-more"><summary>${esc(t.more)}</summary><div class="kc-mg">`
+        + `<label>${esc(t.material)}<select class="kc-pm"><option value="beton">${esc(t.beton)}</option></select></label>`
+        + `<label>${esc(t.dir)}<select class="kc-dir">${opt('normal', t.dirN)}${opt('ueberkopf', t.dirU)}${opt('schraeg', t.dirS)}</select></label>`
+        + `<label>${esc(t.time)}<select class="kc-zt">${opt('tag', t.timeD)}${opt('nacht', t.timeN)}${opt('wochenende', t.timeW)}</select></label>`
+        + `<label class="kc-ck"><input type="checkbox" class="kc-wa"><span>${esc(t.water)} (${eur(regeln.wassersaugerTag)}/${esc(t.perDay)})</span></label>`
+        + `<label class="kc-ck"><input type="checkbox" class="kc-ge"><span>${esc(t.scaf)} (${eur(regeln.gerueststellungTag)}/${esc(t.perDay)})</span></label>`
+        + `<label class="kc-dw" hidden>${esc(t.days)}<input type="number" class="kc-dn" inputmode="numeric" min="1" max="30" value="${ex.tage}"></label>`
+        + '</div></details>'
+        + '<div class="kc-pt" aria-live="polite"></div><p class="kc-pm0" hidden></p><ul class="kc-pl"></ul>'
+        + `<p class="kc-pn">${esc(t.priceNote)}</p><button type="button" class="kc-pdf">${esc(t.pdf)}</button>`
+        + `<div class="kc-pb"><button type="button" class="kc-pwa">${esc(t.chipWa)}</button><button type="button" class="kc-pfo">${esc(t.chipAnfrage)}</button></div>`;
       log.appendChild(box); requestAnimationFrame(() => { log.scrollTop = Math.max(0, log.scrollTop + box.getBoundingClientRect().top - log.getBoundingClientRect().top - 8); });
       const q = (c) => box.querySelector(c);
-      q('.kc-pm').value = 'beton';
+      q('.kc-pm').value = 'beton'; q('.kc-dir').value = ex.richtung; q('.kc-zt').value = ex.zeit; q('.kc-wa').checked = ex.wasser; q('.kc-ge').checked = ex.geruest;
+      if (ex.richtung !== 'normal' || ex.zeit !== 'tag' || ex.wasser || ex.geruest) q('.kc-more').open = true;
       let last = null;
-      const num = (el, min, max, def) => { const v = Math.round(Number(el.value)); return Number.isNaN(v) || el.value === '' ? def : Math.min(max, Math.max(min, v)); };
+      const num = (v, min, max, def) => { const n = Math.round(Number(v)); return Number.isNaN(n) || v === '' || v == null ? def : Math.min(max, Math.max(min, n)); };
+      const normRow = (x) => ({ d: num(x.d, regeln.minDurchmesser, regeln.maxDurchmesser, 100), tiefe: num(x.tiefe, 1, regeln.maxTiefeCm, 30), anzahl: num(x.anzahl, 1, 200, 1) });
+      const draw = (focus) => {
+        const host = q('.kc-rows'); host.textContent = '';
+        rows.forEach((x, i) => {
+          const r = document.createElement('div'); r.className = 'kc-r' + (rows.length > 1 ? ' multi' : ''); r.dataset.i = String(i);
+          r.innerHTML = (rows.length > 1 ? `<div class="kc-rh"><span>${esc(t.pos)} ${i + 1}</span><span class="kc-rs"></span><button type="button" class="kc-ib" data-a="dup" aria-label="${esc(t.dup)}" title="${esc(t.dup)}">${ICON_DUP}</button><button type="button" class="kc-ib" data-a="del" aria-label="${esc(t.del)}" title="${esc(t.del)}">${ICON_DEL}</button></div>` : '')
+            + '<div class="kc-rg">'
+            + `<label>${esc(t.dia)}<input class="kc-d" type="number" inputmode="numeric" min="${regeln.minDurchmesser}" max="${regeln.maxDurchmesser}" value="${x.d}"></label>`
+            + `<label>${esc(t.depth)}<input class="kc-e" type="number" inputmode="numeric" min="1" max="${regeln.maxTiefeCm}" value="${x.tiefe}"></label>`
+            + `<label>${esc(t.count)}<span class="kc-st3"><button type="button" data-a="dec" aria-label="${esc(t.minus)}">−</button><input class="kc-c" type="number" inputmode="numeric" min="1" max="200" value="${x.anzahl}"><button type="button" data-a="inc" aria-label="${esc(t.plus)}">+</button></span></label></div>`;
+          host.append(r);
+        });
+        q('.kc-addp').disabled = rows.length >= MAXP;
+        if (focus !== undefined) { const f = host.children[focus]?.querySelector('.kc-d'); if (f) { f.focus(); f.select(); } }
+      };
       const update = () => {
-        const d = num(q('.kc-pd'), regeln.minDurchmesser, regeln.maxDurchmesser, 100), tiefe = num(q('.kc-pe'), 1, regeln.maxTiefeCm, 30), anzahl = num(q('.kc-pc'), 1, 200, 1);
-        const eingabe = { d, tiefe, anzahl, material: q('.kc-pm').value, ...ex };
-        const r = berechne(eingabe); last = { eingabe, ergebnis: r };
+        const pos = rows.map(normRow);
+        const tage = num(q('.kc-dn').value, 1, 30, 1);
+        const e2 = { richtung: q('.kc-dir').value, zeit: q('.kc-zt').value, wasser: q('.kc-wa').checked, geruest: q('.kc-ge').checked, tage };
+        q('.kc-dw').hidden = !(e2.wasser || e2.geruest);
+        const eingabe = { d: pos[0].d, tiefe: pos[0].tiefe, anzahl: pos[0].anzahl, ...(pos.length > 1 ? { positionen: pos } : {}), material: q('.kc-pm').value, ...e2 };
+        const r = berechne({ positionen: pos, ...e2 }); last = { eingabe, ergebnis: r };
+        [...q('.kc-rows').children].forEach((row, i) => { const o = row.querySelector('.kc-rs'); if (o && r.positionen[i]) o.textContent = eur(r.positionen[i].v); });
         q('.kc-pt').textContent = 'ca. ' + eur(r.total);
         q('.kc-pl').textContent = ''; r.posten.forEach((p) => { const li = document.createElement('li'); li.textContent = `${p.t}: ${eur(p.v)}`; q('.kc-pl').appendChild(li); });
-        lastPrice = `ca. ${eur(r.total)} (Ø ${d} mm, ${tiefe} cm, ${anzahl}x, ${eingabe.material === 'mauerwerk' ? 'Mauerwerk' : 'Beton'})`;
+        lastCalc = { pos, ex: e2, total: r.total };
+        lastPrice = calcSummary();
       };
-      box.querySelectorAll('input,select').forEach((el) => el.addEventListener('input', update));
-      box.querySelectorAll('input').forEach((el) => el.addEventListener('blur', () => { const mm = { 'kc-pd': [regeln.minDurchmesser, regeln.maxDurchmesser], 'kc-pe': [1, regeln.maxTiefeCm], 'kc-pc': [1, 200] }[el.className]; if (mm && el.value !== '') { el.value = Math.min(mm[1], Math.max(mm[0], Math.round(Number(el.value)))); update(); } }));
-      update();
+      const read = (row) => { const i = +row.dataset.i; rows[i] = { d: row.querySelector('.kc-d').value, tiefe: row.querySelector('.kc-e').value, anzahl: row.querySelector('.kc-c').value }; };
+      const rowsEl = q('.kc-rows');
+      rowsEl.addEventListener('input', (e) => { const row = e.target.closest('.kc-r'); if (row) { read(row); update(); } });
+      rowsEl.addEventListener('focusout', (e) => {
+        const row = e.target.closest('.kc-r'); if (!row || e.target.tagName !== 'INPUT') return;
+        const i = +row.dataset.i; rows[i] = normRow(rows[i]);
+        row.querySelector('.kc-d').value = rows[i].d; row.querySelector('.kc-e').value = rows[i].tiefe; row.querySelector('.kc-c').value = rows[i].anzahl; update();
+      });
+      rowsEl.addEventListener('click', (e) => {
+        const b = e.target.closest('button[data-a]'); const row = e.target.closest('.kc-r'); if (!b || !row) return;
+        const i = +row.dataset.i; const a = b.dataset.a;
+        if (a === 'inc' || a === 'dec') { const c = row.querySelector('.kc-c'); c.value = Math.min(200, Math.max(1, (parseInt(c.value, 10) || 1) + (a === 'inc' ? 1 : -1))); read(row); update(); return; }
+        if (a === 'dup' && rows.length < MAXP) { rows.splice(i + 1, 0, normRow(rows[i])); draw(i + 1); }
+        if (a === 'del' && rows.length > 1) { rows.splice(i, 1); draw(Math.min(i, rows.length - 1)); }
+        update();
+      });
+      q('.kc-addp').addEventListener('click', () => { // neue Zeile erbt Ø und Tiefe der letzten, Anzahl 1, Fokus auf Durchmesser
+        if (rows.length >= MAXP) return;
+        const p0 = normRow(rows[rows.length - 1]); rows.push({ d: p0.d, tiefe: p0.tiefe, anzahl: 1 }); draw(rows.length - 1); update();
+        box.querySelector('.kc-rows').lastElementChild?.scrollIntoView({ block: 'nearest' });
+      });
+      box.querySelectorAll('.kc-mg select,.kc-mg input').forEach((el) => el.addEventListener('input', update));
+      draw(); update();
+      q('.kc-pwa').addEventListener('click', () => openWa());
+      q('.kc-pfo').addEventListener('click', () => { if (formShown) { const f = log.querySelector('.kc-lead'); if (f) f.scrollIntoView({ block: 'nearest' }); } else showForm(); });
       const pdf = q('.kc-pdf');
       pdf.addEventListener('click', async () => {
         if (!last) return;
@@ -468,10 +562,10 @@ const url = import.meta.env.PUBLIC_CHAT_URL;
         const reply = j.reply || 'Dazu rufen Sie uns bitte kurz an.';
         wait.remove(); bot(reply);
         if (j.offer) offerPending = true;
-        if (j.preis) priceCard(j.preis);
+        if (j.preis) priceCard(j.preis); else if (j.calc) priceCard();
         if (j.lead && !formShown) leadCard(j.lead);
       } catch {
-        wait.remove(); add('kc-bot', esc(tt().err));
+        wait.remove(); add('kc-bot', esc(tt().err)); if (!document.querySelector('.kc-price')) priceCard();
       }
     }
     form.addEventListener('submit', (e) => { e.preventDefault(); send(input.value); });

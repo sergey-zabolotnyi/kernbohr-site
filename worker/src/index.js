@@ -26,7 +26,7 @@ ${faqs.slice(0, 18).map(([q, a]) => `F: ${q}\nA: ${a}`).join('\n')}
 const SYSTEM = () => `Du bist Kerni, der digitale KI-Assistent (Kernbohr-Expert Assistent) von Kernbohr-Expert Dresden. Stelle dich nur beim ersten Mal kurz vor und gib dich nie als Mensch aus. Antworte kurz (max. 4 Sätze), freundlich, sachlich, auf Deutsch (Sie-Form). Schreibt die Person in einer anderen Sprache (z. B. Englisch, Rumänisch, Russisch, Italienisch), antwortest du in genau dieser Sprache.
 Regeln:
 - Nutze NUR die Informationen unten. Wenn etwas fehlt oder unsicher ist, sage das und verweise auf Telefon ${site.phoneDisplay} (Mo–Sa 7–19 Uhr) oder WhatsApp.
-- Für Preise rufst du IMMER die Funktion richtpreis auf und rechnest nie selbst. Frage fehlende Angaben (Durchmesser, Tiefe, Anzahl, Material) kurz nach. Nenne jeden Preis als unverbindlichen Richtwert, brutto.
+- Für Preise rufst du IMMER die Funktion richtpreis auf und rechnest nie selbst. Gibt es mehrere Bohrungen mit unterschiedlichen Maßen (z. B. zwei Löcher Ø 250 mm auf 40 cm und zwei Löcher Ø 300 mm auf 70 cm), rufst du richtpreis genau EINMAL auf und übergibst alle Positionen im Feld positionen (anzahl je Position). Nachts, Wochenende, Überkopf, Wassersauger und Gerüst nur setzen, wenn die Person es sagt. Frage fehlende Angaben (Durchmesser, Tiefe, Anzahl, Material) kurz nach. Nenne jeden Preis als unverbindlichen Richtwert, brutto.
 - Gib keine Zusagen zu Terminen, Festpreisen, Rechtsfragen oder Statik. Statik klärt der Auftraggeber mit dem Statiker.
 - Preisfragen: Fragt die Person nach Kosten oder Preisen, nenne zuerst den Richtpreis (Funktion richtpreis). Danach erscheint unter dem Chat automatisch eine Preiskarte: Die Person kann dort Durchmesser, Tiefe, Anzahl und Material anpassen und ein PDF-Angebot herunterladen. Weise kurz darauf hin („Unten können Sie die Angaben anpassen und das PDF-Angebot herunterladen.“). Du selbst erstellst kein PDF.
 - Anfrage online senden: Nachdem du eine konkrete Frage zu Leistung, Preis, Ablauf, Wärmepumpe oder Termin beantwortet hast, schließt du deine Antwort einmal mit der Frage: „Möchten Sie Ihre Anfrage gleich online an uns senden?“ Stelle diese Frage nicht nach jeder Antwort, nicht bei Begrüßung, Dank oder reinen Öffnungszeiten-Fragen und nie wieder, wenn die Person abgelehnt hat oder das Formular schon angezeigt wurde. Hänge an eine Antwort, in der du diese Frage stellst, als allerletztes Zeichen die Markierung [[ANFRAGE?]] an (sie wird der Person nicht angezeigt; die Frage selbst stellst du in der Sprache der Person). Sagt die Person Ja (oder möchte sie ein Angebot, einen Termin oder Rückruf), rufst du SOFORT die Funktion anfrage_formular_zeigen auf, mit dem, was du schon aus dem Gespräch weißt (Anliegen in einem kurzen Satz, Ort falls genannt). Frage NICHT selbst nach Name oder Telefonnummer und stelle die Frage nach der Online-Anfrage nicht noch einmal: Die Person ergänzt alles im Formular, das der Chat darunter anzeigt, prüft es und sendet es selbst ab. Schreibe danach nur einen kurzen Satz, dass sie die Angaben unten ergänzen und absenden kann.
@@ -37,17 +37,31 @@ Regeln:
 WISSEN:
 ${wissen()}`;
 
+const MAX_POS = 20;
 const TOOLS = [{
   type: 'function',
   function: {
     name: 'richtpreis',
-    description: 'Berechnet den Richtpreis (brutto) für Kernbohrungen nach der Preisliste.',
+    description: 'Berechnet den Richtpreis (brutto) für Kernbohrungen nach der Preisliste. Bei mehreren Bohrungen mit unterschiedlichen Maßen EINMAL aufrufen und alle Positionen in "positionen" übergeben (nie mehrfach aufrufen).',
     parameters: {
       type: 'object',
       properties: {
-        durchmesser_mm: { type: 'number', description: `Durchmesser in mm (${regeln.minDurchmesser}–${regeln.maxDurchmesser})` },
-        tiefe_cm: { type: 'number', description: `Bohrtiefe/Wandstärke in cm (max. ${regeln.maxTiefeCm})` },
-        anzahl: { type: 'integer', description: 'Anzahl der Bohrungen' },
+        positionen: {
+          type: 'array', maxItems: MAX_POS,
+          description: 'Alle Positionen, wenn es mehrere unterschiedliche Bohrungen gibt (z. B. 2× Ø 250 mm 40 cm und 2× Ø 300 mm 70 cm = zwei Einträge).',
+          items: {
+            type: 'object',
+            properties: {
+              durchmesser_mm: { type: 'number', description: `Durchmesser in mm (${regeln.minDurchmesser}–${regeln.maxDurchmesser})` },
+              tiefe_cm: { type: 'number', description: `Bohrtiefe/Wandstärke in cm (max. ${regeln.maxTiefeCm})` },
+              anzahl: { type: 'integer', description: 'Anzahl der Bohrungen dieser Position' },
+            },
+            required: ['durchmesser_mm', 'tiefe_cm'],
+          },
+        },
+        durchmesser_mm: { type: 'number', description: `Nur bei einer einzigen Position: Durchmesser in mm (${regeln.minDurchmesser}–${regeln.maxDurchmesser})` },
+        tiefe_cm: { type: 'number', description: `Nur bei einer einzigen Position: Bohrtiefe/Wandstärke in cm (max. ${regeln.maxTiefeCm})` },
+        anzahl: { type: 'integer', description: 'Nur bei einer einzigen Position: Anzahl der Bohrungen' },
         material: { type: 'string', enum: ['beton', 'mauerwerk'] },
         richtung: { type: 'string', enum: ['normal', 'ueberkopf', 'schraeg'] },
         zeit: { type: 'string', enum: ['tag', 'nacht', 'wochenende'] },
@@ -55,7 +69,7 @@ const TOOLS = [{
         geruest: { type: 'boolean' },
         einsatztage: { type: 'integer' },
       },
-      required: ['durchmesser_mm', 'tiefe_cm'],
+      required: [],
     },
   },
 }, {
@@ -75,12 +89,22 @@ const TOOLS = [{
   },
 }];
 
+// Eine oder mehrere Positionen prüfen. Rückgabe: Eingabe für berechne() (positionen + gemeinsame Angaben) oder { fehler }.
 function norm(a) {
-  const d = Math.round(Number(a.durchmesser_mm));
-  const tiefe = Number(a.tiefe_cm);
-  if (!(d >= regeln.minDurchmesser && d <= regeln.maxDurchmesser) || !(tiefe >= 1 && tiefe <= regeln.maxTiefeCm)) return null;
+  const roh = Array.isArray(a.positionen) && a.positionen.length ? a.positionen : [a];
+  if (roh.length > MAX_POS) return { fehler: `Höchstens ${MAX_POS} Positionen je Berechnung.` };
+  const positionen = [];
+  for (const x of roh) {
+    const d = Math.round(Number(x.durchmesser_mm ?? x.d));
+    const tiefe = Number(x.tiefe_cm ?? x.tiefe);
+    if (!(d >= regeln.minDurchmesser && d <= regeln.maxDurchmesser) || !(tiefe >= 1 && tiefe <= regeln.maxTiefeCm)) {
+      return { fehler: `Position Ø ${Number.isFinite(d) ? d : '?'} mm / ${Number.isFinite(tiefe) ? tiefe : '?'} cm nicht möglich: Durchmesser ${regeln.minDurchmesser}–${regeln.maxDurchmesser} mm und Tiefe bis ${regeln.maxTiefeCm} cm. Andere Maße nur nach Anfrage.` };
+    }
+    positionen.push({ d, tiefe: Math.round(tiefe * 10) / 10, anzahl: Math.min(Math.max(Math.round(x.anzahl || 1), 1), 200) });
+  }
   return {
-    d, tiefe, anzahl: Math.min(Math.max(Math.round(a.anzahl || 1), 1), 200), material: a.material === 'mauerwerk' ? 'mauerwerk' : 'beton',
+    positionen, d: positionen[0].d, tiefe: positionen[0].tiefe, anzahl: positionen[0].anzahl,
+    material: a.material === 'mauerwerk' ? 'mauerwerk' : 'beton',
     richtung: ['ueberkopf', 'schraeg'].includes(a.richtung) ? a.richtung : 'normal', zeit: ['nacht', 'wochenende'].includes(a.zeit) ? a.zeit : 'tag',
     wasser: !!a.wassersauger, geruest: !!a.geruest, tage: Math.min(Math.max(Math.round(a.einsatztage || 1), 1), 30),
   };
@@ -88,7 +112,7 @@ function norm(a) {
 
 function runTool(a) {
   const e = norm(a);
-  if (!e) return { fehler: `Durchmesser ${regeln.minDurchmesser}–${regeln.maxDurchmesser} mm und Tiefe bis ${regeln.maxTiefeCm} cm. Andere Maße nur nach Anfrage.` };
+  if (e.fehler) return { fehler: e.fehler };
   const r = berechne(e);
   return { gesamt_brutto: eur(r.total), mindestpreis_angewendet: r.mindestpreisGreift, posten: r.posten.map((p) => `${p.t}: ${eur(p.v)}`) };
 }
@@ -163,19 +187,24 @@ export default {
       : [];
     const messages = [{ role: 'system', content: SYSTEM() }, ...history.slice(0, -1), ...hint, history[history.length - 1]];
     let tools = TOOLS;
+    let choice = 'auto';
     let lead = null;
     let preis = null;
     try {
-      for (let i = 0; i < 3; i++) {
+      for (let i = 0; i < 4; i++) {
+        if (i === 3) choice = 'none'; // letzte Runde: keine weiteren Werkzeugaufrufe, nur noch antworten
         const r = await fetch(`${env.PROVIDER_URL}/chat/completions`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${env.API_KEY}` },
-          body: JSON.stringify({ model: env.MODEL, messages, ...(tools ? { tools, tool_choice: 'auto' } : {}), max_tokens: 900, temperature: 0.2, ...(String(env.MODEL).startsWith('openai/gpt-oss') ? { reasoning_effort: 'low' } : {}) }),
+          signal: AbortSignal.timeout(25000),
+          body: JSON.stringify({ model: env.MODEL, messages, ...(tools ? { tools, tool_choice: choice } : {}), max_tokens: 900, temperature: 0.2, ...(String(env.MODEL).startsWith('openai/gpt-oss') ? { reasoning_effort: 'low' } : {}) }),
         });
         if (!r.ok) {
           const t = (await r.text()).slice(0, 300);
           // Groq lehnt Tool-Aufrufe manchmal ab (400): einmal ohne Preis-Tool erneut versuchen.
-          if (r.status === 400 && tools) { tools = null; i--; continue; }
+          // Liegen schon Werkzeug-Ergebnisse vor, bleibt die Werkzeugliste (sonst lehnt der Dienst den Verlauf ab) und das Modell soll nur noch antworten.
+          if (r.status === 400 && tools && choice !== 'none' && messages.some((m) => m.role === 'tool')) { choice = 'none'; continue; }
+          if (r.status === 400 && tools && !messages.some((m) => m.role === 'tool')) { tools = null; i--; continue; }
           throw new Error(`provider ${r.status}: ${t}`);
         }
         const msg = (await r.json()).choices?.[0]?.message;
@@ -202,7 +231,8 @@ export default {
       return json({ reply: 'Dazu rufen Sie uns bitte kurz an oder schreiben per WhatsApp.' });
     } catch (e) {
       console.error(String(e));
-      return json({ reply: `Der Assistent ist gerade nicht erreichbar. Bitte rufen Sie uns an: ${site.phoneDisplay} (Mo–Sa 7–19 Uhr) oder schreiben Sie per WhatsApp.`, debug: String(e.message).slice(0, 300) }, 200);
+      // calc: true -> das Widget zeigt trotzdem die Preiskarte (rechnet im Browser, ohne den KI-Dienst)
+      return json({ reply: `Der Assistent ist gerade nicht erreichbar. Bitte rufen Sie uns an: ${site.phoneDisplay} (Mo–Sa 7–19 Uhr) oder schreiben Sie per WhatsApp. Unten können Sie den Richtpreis selbst berechnen.`, calc: true, debug: String(e.message).slice(0, 300) }, 200);
     }
   },
 };
