@@ -10,6 +10,7 @@ export const site = {
   phoneTel: '+491771909049',
   whatsapp: '491771909049',            // PRÜFEN: ist diese Nummer bei WhatsApp aktiv?
   email: 'info@kernbohr-expert.de',
+  emailZweit: 'info.kernbohrexpert@gmail.com', // Inhaber: zweite Adresse, nur im Footer sichtbar (nicht in Schema, llms.txt, Impressum)
   street: 'Burkersdorfer Weg 19',
   zip: '01189',
   city: 'Dresden',
