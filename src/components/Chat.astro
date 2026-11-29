@@ -523,7 +523,7 @@ const url = import.meta.env.PUBLIC_CHAT_URL;
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (SR) {
       mic.hidden = false; sl.hidden = false;
-      sl.addEventListener('change', () => { stopMic(); lang = sl.value; applyLang(); });
+      sl.addEventListener('change', () => { lang = sl.value; stopMic(); applyLang(); });
       const touch = window.matchMedia('(pointer:coarse)').matches;
       const IDLE_MS = 15000, MAX_MS = 180000; // so lange darf man nachdenken, bevor die Aufnahme von selbst endet
       mic.addEventListener('click', () => {
