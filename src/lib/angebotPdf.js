@@ -83,10 +83,11 @@ export async function erstelleAngebotPdf({ eingabe, ergebnis }) {
   doc.line(M, y, W - M, y);
   y += 6;
   const e = eingabe;
+  const mehrere = Array.isArray(e.positionen) && e.positionen.length > 1;
   const zeilen = [
-    ['Bohrdurchmesser', `Ø ${e.d} mm`],
-    ['Bohrtiefe / Wandstärke', `${e.tiefe} cm`],
-    ['Anzahl der Bohrungen', String(e.anzahl)],
+    ...(mehrere
+      ? [['Positionen', `${e.positionen.length} Positionen, ${e.positionen.reduce((n, x) => n + x.anzahl, 0)} Bohrungen (Einzelaufstellung siehe Kalkulation)`]]
+      : [['Bohrdurchmesser', `Ø ${e.d} mm`], ['Bohrtiefe / Wandstärke', `${e.tiefe} cm`], ['Anzahl der Bohrungen', String(e.anzahl)]]),
     ['Material', labels.material[e.material] || e.material],
     ['Bohrrichtung', labels.richtung[e.richtung] || e.richtung],
     ['Einsatzzeit', labels.zeit[e.zeit] || e.zeit],
@@ -94,7 +95,16 @@ export async function erstelleAngebotPdf({ eingabe, ergebnis }) {
   if (e.wasser) zeilen.push(['Wassersauger mit Bediener', `${e.tage} Tag${e.tage > 1 ? 'e' : ''}`]);
   if (e.geruest) zeilen.push(['Gerüststellung', `${e.tage} Tag${e.tage > 1 ? 'e' : ''}`]);
   doc.setFontSize(10.5);
+  // Bei vielen Positionen läuft der Inhalt auf eine zweite Seite
+  const drawFooter = () => {
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(7.8);
+    doc.setTextColor(...GRAY);
+    doc.text(`Kernbohr-Expert · Inhaber ${site.owner} · ${site.street}, ${site.zip} ${site.city} · USt-IdNr. ${site.vatId} · ${site.email}`, W / 2, 288, { align: 'center' });
+  };
+  const ensure = (h) => { if (y + h > 276) { drawFooter(); doc.addPage(); y = 20; doc.setDrawColor(...ORANGE); doc.setLineWidth(0.4); } };
   zeilen.forEach(([k, v], i) => {
+    ensure(8);
     if (i % 2 === 0) {
       doc.setFillColor(...LIGHT);
       doc.rect(M, y - 4.6, W - 2 * M, 6.6, 'F');
@@ -109,6 +119,7 @@ export async function erstelleAngebotPdf({ eingabe, ergebnis }) {
   });
 
   // Kalkulation
+  ensure(34);
   y += 5;
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(12);
@@ -120,6 +131,9 @@ export async function erstelleAngebotPdf({ eingabe, ergebnis }) {
   doc.setFontSize(10.5);
   ergebnis.posten.forEach((p) => {
     const lines = doc.splitTextToSize(clean(p.t), 130);
+    ensure(lines.length * 5 + 4);
+    doc.setDrawColor(225, 228, 231);
+    doc.setLineWidth(0.2);
     doc.setFont('helvetica', 'normal');
     doc.setTextColor(...DARK);
     doc.text(lines, M + 2, y);
@@ -139,6 +153,7 @@ export async function erstelleAngebotPdf({ eingabe, ergebnis }) {
   }
 
   // Summe
+  ensure(20);
   y += 1;
   doc.setFillColor(...DARK);
   doc.roundedRect(M, y, W - 2 * M, 16, 2, 2, 'F');
@@ -153,6 +168,7 @@ export async function erstelleAngebotPdf({ eingabe, ergebnis }) {
   y += 24;
 
   // Hinweise
+  ensure(60);
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(10);
   doc.setTextColor(...DARK);
@@ -173,7 +189,8 @@ export async function erstelleAngebotPdf({ eingabe, ergebnis }) {
   });
 
   // Werbeblock mit QR-Codes
-  const by = 232;
+  let by = 232;
+  if (y > by - 2) { if (y + 4 + 42 <= 285) by = y + 4; else { drawFooter(); doc.addPage(); by = 20; } }
   doc.setFillColor(...LIGHT);
   doc.roundedRect(M, by, W - 2 * M, 42, 2.5, 2.5, 'F');
   doc.setFillColor(...ORANGE);
@@ -203,9 +220,7 @@ export async function erstelleAngebotPdf({ eingabe, ergebnis }) {
   doc.text('QR scannen', 162, by + 37, { align: 'center' });
 
   // Fußzeile
-  doc.setFontSize(7.8);
-  doc.setTextColor(...GRAY);
-  doc.text(`Kernbohr-Expert · Inhaber ${site.owner} · ${site.street}, ${site.zip} ${site.city} · USt-IdNr. ${site.vatId} · ${site.email}`, W / 2, 288, { align: 'center' });
+  drawFooter();
 
   doc.save(`Kernbohr-Expert-Richtpreis-${nr}.pdf`);
 }
