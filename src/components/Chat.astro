@@ -127,9 +127,13 @@ const url = import.meta.env.PUBLIC_CHAT_URL;
     .kc-panel{position:fixed;right:8px;left:8px;width:auto;bottom:calc(60px + env(safe-area-inset-bottom));height:auto;max-height:calc(100vh - 144px - env(safe-area-inset-bottom));max-height:calc(100dvh - 144px - env(safe-area-inset-bottom))}
     .kc-log{min-height:min(220px,34dvh)}
     /* Tastatur offen: Fenster oberhalb der Tastatur, über der festen Aktionsleiste */
-    #kb-chat.kc-kb .kc-panel{bottom:calc(var(--kc-kb,0px) + 8px);max-height:calc(var(--kc-vh,100dvh) - 16px)}
-    #kb-chat.kc-kb .kc-log{min-height:60px}
+    #kb-chat.kc-kb .kc-panel{top:calc(var(--kc-top,0px) + 6px);bottom:auto;height:calc(var(--kc-vh,100dvh) - 12px);max-height:none}
+    #kb-chat.kc-kb .kc-log{min-height:0}
     #kb-chat.kc-kb .kc-chips{display:none}
+    #kb-chat.kc-kb .kc-panel header{padding:.45rem .8rem}
+    #kb-chat.kc-kb .kc-panel header small{display:none}
+    #kb-chat.kc-kb .kc-form{flex:none;padding:.5rem .6rem}
+    #kb-chat.kc-kb .kc-form textarea{min-height:44px;max-height:6rem;padding:.55rem .75rem}
   }
 </style>
 
@@ -444,11 +448,24 @@ const url = import.meta.env.PUBLIC_CHAT_URL;
       mic.setAttribute('aria-label', lbl); mic.title = lbl;
       if (on) setStatus(tt().listen, 'rec');
     };
-    const stopMic = () => { if (rec) { try { rec.stop(); } catch { /* ignorieren */ } } };
+    // Aufnahme sicher beenden. Manche Browser (v. a. iOS Safari) senden kein "end"-Ereignis, deshalb wird der Zustand hier selbst zurückgesetzt
+    function endRec(r) {
+      if (!r || rec !== r) return;
+      rec = null;
+      try { r.abort(); } catch { /* ignorieren */ }
+      mic.classList.remove('on'); mic.setAttribute('aria-pressed', 'false');
+      input.classList.remove('kc-live'); applyLang();
+      if (st.classList.contains('rec')) setStatus('');
+    }
+    const stopMic = () => {
+      const r = rec; if (!r) return;
+      try { r.stop(); } catch { /* ignorieren */ }
+      setTimeout(() => endRec(r), 700);
+    };
 
     async function send(text) {
       text = text.trim(); if (!text) return;
-      if (rec) { try { rec.abort(); } catch { /* ignorieren */ } }
+      endRec(rec);
       input.value = ''; autosize(); input.classList.remove('kc-live'); setStatus('');
       const dl = detectLang(text);
       if (dl && dl !== lang) { lang = dl; applyLang(); }
@@ -482,13 +499,14 @@ const url = import.meta.env.PUBLIC_CHAT_URL;
     const vv = window.visualViewport;
     if (vv) {
       const fit = () => {
-        const kb = Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop));
-        const open = !panel.hidden && kb > 80 && window.matchMedia('(max-width:768px)').matches;
+        const kb = Math.round(window.innerHeight - vv.height - vv.offsetTop);
+        const open = !panel.hidden && window.matchMedia('(max-width:768px)').matches && (kb > 80 || window.innerHeight - vv.height > 80);
         root.classList.toggle('kc-kb', open);
-        if (open) { root.style.setProperty('--kc-kb', kb + 'px'); root.style.setProperty('--kc-vh', Math.round(vv.height) + 'px'); }
-        else { root.style.removeProperty('--kc-kb'); root.style.removeProperty('--kc-vh'); }
+        if (open) { root.style.setProperty('--kc-top', Math.round(vv.offsetTop) + 'px'); root.style.setProperty('--kc-vh', Math.round(vv.height) + 'px'); }
+        else { root.style.removeProperty('--kc-top'); root.style.removeProperty('--kc-vh'); }
       };
       vv.addEventListener('resize', fit); vv.addEventListener('scroll', fit);
+      panel.addEventListener('focusin', () => setTimeout(fit, 300)); panel.addEventListener('focusout', () => setTimeout(fit, 300));
     }
 
     // Spracheingabe (Browser-Spracherkennung), nur wenn verfügbar
@@ -496,11 +514,7 @@ const url = import.meta.env.PUBLIC_CHAT_URL;
     if (SR) {
       mic.hidden = false; sl.hidden = false;
       sl.addEventListener('change', () => { stopMic(); lang = sl.value; applyLang(); });
-      const done = () => {
-        rec = null; mic.classList.remove('on'); mic.setAttribute('aria-pressed', 'false');
-        input.classList.remove('kc-live'); applyLang();
-        if (st.classList.contains('rec')) setStatus('');
-      };
+      const touch = window.matchMedia('(pointer:coarse)').matches;
       mic.addEventListener('click', () => {
         if (rec) { stopMic(); return; }
         let r;
@@ -509,17 +523,29 @@ const url = import.meta.env.PUBLIC_CHAT_URL;
         let heard = false;
         r.lang = SPEECH[lang] || 'de-DE'; r.interimResults = true; r.maxAlternatives = 1; r.continuous = false;
         r.onresult = (e) => {
+          if (rec !== r) return;
           heard = true; let fin = '', tmp = '';
           for (let i = 0; i < e.results.length; i++) { const x = e.results[i][0].transcript; if (e.results[i].isFinal) fin += x; else tmp += x; }
           input.value = (base + fin + tmp).slice(0, input.maxLength > 0 ? input.maxLength : undefined);
           input.classList.toggle('kc-live', !!tmp); autosize(); input.scrollTop = input.scrollHeight;
+          // Ergebnis ist endgültig: Sitzung beenden, auch wenn der Browser kein "end" meldet
+          if (fin && !tmp) setTimeout(() => endRec(r), 700);
         };
         r.onerror = (e) => {
+          if (rec !== r) return;
           const c = e.error;
           if (c === 'aborted') return;
           setStatus(c === 'not-allowed' || c === 'service-not-allowed' ? tt().eDenied : c === 'audio-capture' ? tt().eNoMic : c === 'no-speech' ? tt().eNoSpeech : tt().eMic, 'err');
+          endRec(r);
         };
-        r.onend = () => { if (!heard && st.classList.contains('rec')) setStatus(tt().eNoSpeech, 'err'); done(); input.focus(); };
+        r.onend = () => {
+          if (rec !== r) return;
+          if (!heard && st.classList.contains('rec')) setStatus(tt().eNoSpeech, 'err');
+          endRec(r);
+          if (!touch) input.focus();
+        };
+        // Sicherheitsnetz: nach 60 s ohne Ende automatisch zurücksetzen
+        setTimeout(() => endRec(r), 60000);
         rec = r;
         try { r.start(); mic.classList.add('on'); mic.setAttribute('aria-pressed', 'true'); applyLang(); }
         catch { rec = null; mic.classList.remove('on'); setStatus(tt().eMic, 'err'); }
