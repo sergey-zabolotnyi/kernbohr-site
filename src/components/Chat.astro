@@ -19,10 +19,13 @@ const url = import.meta.env.PUBLIC_CHAT_URL;
     <div class="kc-log" role="log" aria-live="polite" hidden></div>
     <div class="kc-chips" hidden></div>
     <form class="kc-form" hidden>
-      <input type="text" maxlength="500" placeholder="Ihre Frage …" aria-label="Ihre Frage" autocomplete="off" />
-      <select class="kc-sl" aria-label="Sprache" title="Sprache / Language" hidden><option value="de">DE</option><option value="en">EN</option><option value="ro">RO</option><option value="ru">RU</option><option value="it">IT</option></select>
-      <button type="button" class="kc-mic" aria-label="Spracheingabe" title="Spracheingabe" hidden>🎤</button>
-      <button type="submit" aria-label="Senden">➤</button>
+      <div class="kc-st" role="status" aria-live="polite" hidden></div>
+      <textarea rows="1" maxlength="500" placeholder="Ihre Frage …" aria-label="Ihre Frage" autocomplete="off" enterkeyhint="send"></textarea>
+      <div class="kc-bar">
+        <select class="kc-sl" aria-label="Sprache" title="Sprache / Language" hidden><option value="de">DE</option><option value="en">EN</option><option value="ro">RO</option><option value="ru">RU</option><option value="it">IT</option></select>
+        <button type="button" class="kc-mic" aria-label="Spracheingabe" aria-pressed="false" title="Spracheingabe" hidden><svg class="kc-i-mic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3.5 3.5 0 0 0 3.5-3.5V6a3.5 3.5 0 0 0-7 0v5.5A3.5 3.5 0 0 0 12 15z"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="kc-i-stop" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2.5"/></svg></button>
+        <button type="submit" class="kc-snd" aria-label="Senden" title="Senden"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.4 20.4 21 12 3.4 3.6l.1 6.5L15 12 3.5 13.9z"/></svg></button>
+      </div>
     </form>
   </section>
 </div>
@@ -32,7 +35,7 @@ const url = import.meta.env.PUBLIC_CHAT_URL;
   #kb-chat{position:fixed;right:14px;bottom:72px;z-index:60;font:15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
   .kc-fab{display:flex;align-items:center;gap:.45rem;padding:.7rem 1rem;border:0;border-radius:999px;background:#171c20;color:#fff;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.35);cursor:pointer;border:2px solid #e8590c;min-height:48px}
   .kc-fab:hover{background:#232b32}
-  .kc-panel{position:absolute;right:0;bottom:60px;width:min(380px,calc(100vw - 28px));height:auto;max-height:min(680px,calc(100vh - 120px));max-height:min(680px,calc(100dvh - 120px));padding:0;margin:0;display:flex;flex-direction:column;background:#fff;color:#1b1f23;border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.35);overflow:hidden;animation:kc-in .2s ease-out}
+  .kc-panel{position:absolute;right:0;bottom:60px;width:min(400px,calc(100vw - 28px));height:auto;max-height:min(680px,calc(100vh - 120px));max-height:min(680px,calc(100dvh - 120px));padding:0;margin:0;display:flex;flex-direction:column;background:#fff;color:#1b1f23;border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.35);overflow:hidden;animation:kc-in .2s ease-out}
   .kc-panel[hidden]{display:none}
   @keyframes kc-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
   .kc-panel header{display:flex;justify-content:space-between;align-items:center;padding:.8rem 1rem;background:#171c20;color:#fff;border-bottom:3px solid #e8590c}
@@ -71,10 +74,25 @@ const url = import.meta.env.PUBLIC_CHAT_URL;
   .kc-lead .kc-send:disabled{opacity:.5;cursor:not-allowed}
   .kc-lead .kc-hp{position:absolute;left:-9999px;opacity:0;height:0;width:0}
   .kc-chips{display:flex;gap:.4rem;padding:.5rem .8rem;flex-wrap:wrap;background:#f4f6f8}
-  .kc-mic{flex:0 0 44px;width:44px;border:1.5px solid #cfd5da;border-radius:10px;background:#fff;font-size:1.05rem;cursor:pointer}
-  .kc-mic.on{background:#fee2e2;border-color:#b42318}
+  .kc-mic{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:0 0 44px;width:44px;height:44px;padding:0;border:1.5px solid #cfd5da;border-radius:50%;background:#fff;color:#3a3f45;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+  .kc-mic svg{width:22px;height:22px;fill:currentColor}
+  .kc-mic .kc-i-stop,.kc-mic.on .kc-i-mic{display:none}
+  .kc-mic.on .kc-i-stop{display:block}
+  .kc-mic:hover{border-color:#e8590c;color:#c2410c}
+  .kc-mic.on{background:#b42318;border-color:#b42318;color:#fff}
+  .kc-mic.on::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid rgba(180,35,24,.55);animation:kc-pulse 1.3s ease-out infinite}
+  @keyframes kc-pulse{from{transform:scale(.9);opacity:1}to{transform:scale(1.25);opacity:0}}
+  @media (prefers-reduced-motion:reduce){.kc-mic.on::after{animation:none}.kc-panel{animation:none}}
   .kc-mic[hidden],.kc-sl[hidden]{display:none}
-  .kc-sl{flex:0 0 auto;width:58px;max-width:58px;min-height:44px;border:1.5px solid #cfd5da;border-radius:10px;background:#fff;font:700 13px/1 system-ui,sans-serif;padding:0 .2rem;cursor:pointer}
+  .kc-sl{flex:0 0 auto;width:62px;height:44px;border:1.5px solid #cfd5da;border-radius:999px;background:#fff;color:#3a3f45;font:700 13px/1 system-ui,sans-serif;padding:0 .5rem;cursor:pointer;text-align:center;text-align-last:center}
+  .kc-st{display:flex;align-items:center;gap:.5rem;font-size:.82rem;font-weight:600;color:#3a3f45;padding:0 .15rem}
+  .kc-st[hidden]{display:none}
+  .kc-st::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:#b42318}
+  .kc-st.rec::before{animation:kc-blink 1s ease-in-out infinite}
+  .kc-st.rec{color:#b42318}
+  .kc-st.err{color:#b42318;font-weight:500}
+  @keyframes kc-blink{50%{opacity:.25}}
+  @media (prefers-reduced-motion:reduce){.kc-st.rec::before{animation:none}}
   .kc-ph{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin:.2rem 0 .6rem}
   .kc-ph label.kc-add{display:inline-block;border:1.5px dashed #c2410c;color:#c2410c;border-radius:8px;padding:.45rem .7rem;font-weight:600;font-size:.82rem;cursor:pointer}
   .kc-ph input[type=file]{position:absolute;left:-9999px;opacity:0;width:1px;height:1px}
@@ -93,15 +111,25 @@ const url = import.meta.env.PUBLIC_CHAT_URL;
   .kc-price .kc-pdf{width:100%;min-height:44px;border:0;border-radius:10px;background:#171c20;color:#fff;font-weight:700;cursor:pointer}
   .kc-price .kc-pdf:disabled{opacity:.6;cursor:wait}
   .kc-chips button{border:1px solid #e8590c;background:#fff;color:#c2410c;border-radius:999px;padding:.35rem .7rem;font-size:.8rem;font-weight:600;cursor:pointer}
-  .kc-form{display:flex;gap:.4rem;padding:.6rem;border-top:1px solid #e3e6e9;background:#fff}
-  .kc-form input{flex:1 1 0;min-width:0;min-height:44px;border:1.5px solid #cfd5da;border-radius:10px;padding:0 .7rem;font:inherit}
-  .kc-form input:focus{outline:0;border-color:#e8590c;box-shadow:0 0 0 3px rgba(232,89,12,.2)}
-  .kc-form button{flex:0 0 48px;width:48px;border:0;border-radius:10px;background:#e8590c;color:#fff;font-size:1.1rem;cursor:pointer}
+  .kc-form{display:flex;flex-direction:column;gap:.5rem;padding:.7rem .75rem;border-top:1px solid #e3e6e9;background:#fff}
+  .kc-form[hidden]{display:none}
+  .kc-form textarea{display:block;width:100%;box-sizing:border-box;min-height:52px;max-height:9.5rem;resize:none;overflow-y:hidden;border:1.5px solid #cfd5da;border-radius:12px;padding:.8rem .85rem;font:inherit;font-size:16px;line-height:1.4;color:#1b1f23;background:#fff}
+  .kc-form textarea:focus{outline:0;border-color:#e8590c;box-shadow:0 0 0 3px rgba(232,89,12,.2)}
+  .kc-form textarea.kc-live{border-color:#b42318;box-shadow:0 0 0 3px rgba(180,35,24,.15);color:#5b6168}
+  .kc-bar{display:flex;align-items:center;gap:.5rem}
+  .kc-snd{display:inline-flex;align-items:center;justify-content:center;margin-left:auto;flex:0 0 auto;min-width:56px;height:44px;padding:0 1rem;border:0;border-radius:999px;background:#e8590c;color:#fff;cursor:pointer}
+  .kc-snd:hover{background:#c2410c}
+  .kc-snd svg{width:20px;height:20px;fill:currentColor}
   @media (min-width:769px){#kb-chat{bottom:20px}}
   @media (max-width:768px){
     #kb-chat{bottom:calc(66px + env(safe-area-inset-bottom))}
     .kc-panel:has(.kc-lead) .kc-chips,.kc-panel:has(.kc-price) .kc-chips{display:none}
     .kc-panel{position:fixed;right:8px;left:8px;width:auto;bottom:calc(60px + env(safe-area-inset-bottom));height:auto;max-height:calc(100vh - 144px - env(safe-area-inset-bottom));max-height:calc(100dvh - 144px - env(safe-area-inset-bottom))}
+    .kc-log{min-height:min(220px,34dvh)}
+    /* Tastatur offen: Fenster oberhalb der Tastatur, über der festen Aktionsleiste */
+    #kb-chat.kc-kb .kc-panel{bottom:calc(var(--kc-kb,0px) + 8px);max-height:calc(var(--kc-vh,100dvh) - 16px)}
+    #kb-chat.kc-kb .kc-log{min-height:60px}
+    #kb-chat.kc-kb .kc-chips{display:none}
   }
 </style>
 
@@ -125,6 +153,7 @@ const url = import.meta.env.PUBLIC_CHAT_URL;
         thanks: 'Danke, Ihre Anfrage wurde weitergeleitet.', today: 'Wir melden uns in der Regel noch heute bis 19 Uhr.', next: 'Wir melden uns in der Regel am nächsten Werktag ab 7 Uhr.', wa: 'Weitere Fotos können Sie gern per WhatsApp senden.',
         priceIntro: 'Hier können Sie Ihren Richtpreis berechnen und als PDF-Angebot herunterladen.', priceTitle: 'Richtpreis berechnen', dia: 'Durchmesser (mm)', depth: 'Tiefe (cm)', count: 'Anzahl', material: 'Material', beton: 'Beton / Stahlbeton', mauer: 'Mauerwerk',
         priceNote: 'Richtwert, unverbindlich, brutto, inkl. Anfahrt und Pilotbohrung.', pdf: 'PDF-Angebot herunterladen', pdfBusy: 'PDF wird erstellt …', pdfFail: 'PDF nicht möglich, bitte per WhatsApp anfragen.',
+        listen: 'Höre zu … bitte sprechen', micStop: 'Aufnahme beenden', micStart: 'Spracheingabe starten', eDenied: 'Mikrofon nicht erlaubt. Bitte Zugriff im Browser freigeben oder den Text tippen.', eNoMic: 'Kein Mikrofon gefunden.', eNoSpeech: 'Nichts gehört. Bitte noch einmal versuchen.', eMic: 'Spracheingabe gerade nicht möglich. Bitte tippen Sie Ihre Frage.',
         err: 'Der Assistent ist gerade nicht erreichbar. Bitte rufen Sie uns an: +49 177 190 90 49 (Mo–Sa 7–19 Uhr) oder schreiben Sie per WhatsApp.',
       },
       en: {
@@ -140,6 +169,7 @@ const url = import.meta.env.PUBLIC_CHAT_URL;
         thanks: 'Thank you, your request has been forwarded.', today: 'We usually get back to you today until 7 pm.', next: 'We usually get back to you on the next working day from 7 am.', wa: 'You are welcome to send more photos via WhatsApp.',
         priceIntro: 'Here you can calculate your estimate and download it as a PDF quote.', priceTitle: 'Calculate estimate', dia: 'Diameter (mm)', depth: 'Depth (cm)', count: 'Quantity', material: 'Material', beton: 'Concrete / reinforced', mauer: 'Masonry',
         priceNote: 'Guide price, non-binding, gross, incl. travel and pilot hole.', pdf: 'Download PDF quote', pdfBusy: 'Creating PDF …', pdfFail: 'PDF not possible, please ask via WhatsApp.',
+        listen: 'Listening … please speak', micStop: 'Stop recording', micStart: 'Start voice input', eDenied: 'Microphone not allowed. Please allow access in your browser or type your text.', eNoMic: 'No microphone found.', eNoSpeech: 'Nothing heard. Please try again.', eMic: 'Voice input is not available right now. Please type your question.',
         err: 'The assistant is currently unavailable. Please call us: +49 177 190 90 49 (Mon–Sat 7am–7pm) or write on WhatsApp.',
       },
       ro: {
@@ -155,6 +185,7 @@ const url = import.meta.env.PUBLIC_CHAT_URL;
         thanks: 'Mulțumim, solicitarea a fost transmisă.', today: 'De obicei vă contactăm azi, până la ora 19.', next: 'De obicei vă contactăm în următoarea zi lucrătoare, de la ora 7.', wa: 'Puteți trimite și alte fotografii pe WhatsApp.',
         priceIntro: 'Aici puteți calcula prețul orientativ și îl puteți descărca ca ofertă PDF.', priceTitle: 'Calculează prețul', dia: 'Diametru (mm)', depth: 'Adâncime (cm)', count: 'Număr', material: 'Material', beton: 'Beton / beton armat', mauer: 'Zidărie',
         priceNote: 'Preț orientativ, nu este angajament, brut, include deplasarea și gaura pilot.', pdf: 'Descarcă oferta PDF', pdfBusy: 'Se creează PDF …', pdfFail: 'PDF indisponibil, vă rugăm să cereți pe WhatsApp.',
+        listen: 'Ascult … vă rog vorbiți', micStop: 'Oprește înregistrarea', micStart: 'Pornește intrarea vocală', eDenied: 'Microfon nepermis. Permiteți accesul în browser sau scrieți textul.', eNoMic: 'Nu a fost găsit niciun microfon.', eNoSpeech: 'Nu am auzit nimic. Încercați din nou.', eMic: 'Intrarea vocală nu este disponibilă acum. Vă rugăm să scrieți întrebarea.',
         err: 'Asistentul nu este disponibil momentan. Vă rugăm să ne sunați: +49 177 190 90 49 (lun–sâm 7–19) sau să scrieți pe WhatsApp.',
       },
       ru: {
@@ -170,6 +201,7 @@ const url = import.meta.env.PUBLIC_CHAT_URL;
         thanks: 'Спасибо, ваша заявка передана.', today: 'Обычно мы связываемся сегодня до 19 часов.', next: 'Обычно мы связываемся в следующий рабочий день с 7 часов.', wa: 'Дополнительные фото можно прислать в WhatsApp.',
         priceIntro: 'Здесь можно рассчитать ориентировочную цену и скачать её в виде PDF-предложения.', priceTitle: 'Рассчитать цену', dia: 'Диаметр (мм)', depth: 'Глубина (см)', count: 'Количество', material: 'Материал', beton: 'Бетон / железобетон', mauer: 'Кладка',
         priceNote: 'Ориентир, не является обязательством, брутто, включая выезд и пилотное отверстие.', pdf: 'Скачать PDF-предложение', pdfBusy: 'Создаётся PDF …', pdfFail: 'PDF недоступен, запросите через WhatsApp.',
+        listen: 'Слушаю … говорите', micStop: 'Остановить запись', micStart: 'Начать голосовой ввод', eDenied: 'Микрофон не разрешён. Разрешите доступ в браузере или напишите текстом.', eNoMic: 'Микрофон не найден.', eNoSpeech: 'Ничего не слышно. Попробуйте ещё раз.', eMic: 'Голосовой ввод сейчас недоступен. Напишите вопрос текстом.',
         err: 'Помощник сейчас недоступен. Позвоните нам: +49 177 190 90 49 (пн–сб 7–19) или напишите в WhatsApp.',
       },
       it: {
@@ -185,6 +217,7 @@ const url = import.meta.env.PUBLIC_CHAT_URL;
         thanks: 'Grazie, la sua richiesta è stata inoltrata.', today: 'Di solito la richiamiamo oggi entro le 19.', next: 'Di solito la richiamiamo il giorno lavorativo successivo dalle 7.', wa: 'Può inviare altre foto su WhatsApp.',
         priceIntro: 'Qui può calcolare il prezzo indicativo e scaricarlo come offerta PDF.', priceTitle: 'Calcola il prezzo', dia: 'Diametro (mm)', depth: 'Profondità (cm)', count: 'Quantità', material: 'Materiale', beton: 'Calcestruzzo / armato', mauer: 'Muratura',
         priceNote: 'Prezzo indicativo, non vincolante, lordo, incl. trasferta e foro pilota.', pdf: 'Scarica offerta PDF', pdfBusy: 'Creazione PDF …', pdfFail: 'PDF non disponibile, chieda tramite WhatsApp.',
+        listen: 'Ascolto … parli pure', micStop: 'Termina registrazione', micStart: 'Avvia input vocale', eDenied: "Microfono non consentito. Consenta l'accesso nel browser o scriva il testo.", eNoMic: 'Nessun microfono trovato.', eNoSpeech: 'Non ho sentito nulla. Riprovi.', eMic: "L'input vocale non è disponibile al momento. Scriva la domanda.",
         err: 'L\'assistente non è al momento disponibile. Ci chiami: +49 177 190 90 49 (lun–sab 7–19) o scriva su WhatsApp.',
       },
     };
@@ -206,15 +239,16 @@ const url = import.meta.env.PUBLIC_CHAT_URL;
     const isYes = (t) => t.length <= 40 && JA.test(t.trim());
 
     const $ = (s) => root.querySelector(s);
-    const fab = $('.kc-fab'), panel = $('#kc-panel'), log = $('.kc-log'), form = $('.kc-form'), input = form.querySelector('input');
-    const chips = $('.kc-chips'), consent = $('.kc-consent'), mic = $('.kc-mic'), sl = $('.kc-sl');
+    const fab = $('.kc-fab'), panel = $('#kc-panel'), log = $('.kc-log'), form = $('.kc-form'), input = form.querySelector('textarea');
+    const chips = $('.kc-chips'), consent = $('.kc-consent'), mic = $('.kc-mic'), sl = $('.kc-sl'), st = $('.kc-st');
+    let rec = null;
     const history = [];
     let formShown = false, offerPending = false, lastPrice = '', started = false;
     const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     const link = (t) => esc(t.replace(/\*\*|__/g, '').replace(/[  ]/g, ' ')).replace(/https?:\/\/[^\s<]+[^\s<.,;:!?)]/g, (u) => `<a href="${u}" target="_blank" rel="noopener">${u.includes('wa.me') ? 'WhatsApp' : u.includes('#kb-rechner') ? 'Richtpreis-Rechner' : u}</a>`);
     const add = (cls, html) => { const d = document.createElement('div'); d.className = 'kc-m ' + cls; d.innerHTML = html; log.appendChild(d); log.scrollTop = log.scrollHeight; return d; };
     const bot = (text) => { add('kc-bot', link(text)); history.push({ role: 'assistant', content: text }); };
-    const toggle = (open) => { panel.hidden = !open; fab.setAttribute('aria-expanded', String(open)); if (open && !form.hidden) input.focus(); };
+    const toggle = (open) => { if (!open) stopMic(); panel.hidden = !open; fab.setAttribute('aria-expanded', String(open)); if (open && !form.hidden) input.focus(); };
     fab.addEventListener('click', () => toggle(panel.hidden));
     document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('[data-open-chat]')) { e.preventDefault(); toggle(true); } });
     $('.kc-x').addEventListener('click', () => { toggle(false); fab.focus(); });
@@ -395,11 +429,29 @@ const url = import.meta.env.PUBLIC_CHAT_URL;
     }
     function showPrice() { bot(tt().priceIntro); priceCard(); }
 
+    // Textfeld wächst mit dem Inhalt (bis max-height, danach Scroll) und springt nach dem Senden zurück
+    const autosize = () => {
+      input.style.height = 'auto';
+      const max = parseFloat(getComputedStyle(input).maxHeight) || 152;
+      input.style.height = Math.min(input.scrollHeight + 3, max) + 'px';
+      input.style.overflowY = input.scrollHeight + 3 > max ? 'auto' : 'hidden';
+    };
+    input.addEventListener('input', autosize);
+    const setStatus = (msg, cls) => { st.textContent = msg || ''; st.className = 'kc-st' + (cls ? ' ' + cls : ''); st.hidden = !msg; };
+    const applyLang = () => {
+      input.placeholder = tt().ph; sl.value = lang;
+      const on = !!rec; const lbl = on ? tt().micStop : tt().micStart;
+      mic.setAttribute('aria-label', lbl); mic.title = lbl;
+      if (on) setStatus(tt().listen, 'rec');
+    };
+    const stopMic = () => { if (rec) { try { rec.stop(); } catch { /* ignorieren */ } } };
+
     async function send(text) {
       text = text.trim(); if (!text) return;
-      input.value = '';
+      if (rec) { try { rec.abort(); } catch { /* ignorieren */ } }
+      input.value = ''; autosize(); input.classList.remove('kc-live'); setStatus('');
       const dl = detectLang(text);
-      if (dl && dl !== lang) { lang = dl; input.placeholder = tt().ph; sl.value = lang; }
+      if (dl && dl !== lang) { lang = dl; applyLang(); }
       const wasOffer = offerPending; offerPending = false;
       add('kc-me', esc(text)); history.push({ role: 'user', content: text });
       if (!formShown && wasOffer && isYes(text)) { showForm(); return; }
@@ -418,19 +470,59 @@ const url = import.meta.env.PUBLIC_CHAT_URL;
       }
     }
     form.addEventListener('submit', (e) => { e.preventDefault(); send(input.value); });
+    // Enter sendet, Shift+Enter macht einen Zeilenumbruch; während der Diktat-Aufnahme beendet Enter nur die Aufnahme
+    input.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' || e.shiftKey || e.isComposing) return;
+      e.preventDefault();
+      if (rec) { stopMic(); return; }
+      send(input.value);
+    });
+
+    // Auf dem Handy: Fenster über der Tastatur halten (visualViewport)
+    const vv = window.visualViewport;
+    if (vv) {
+      const fit = () => {
+        const kb = Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop));
+        const open = !panel.hidden && kb > 80 && window.matchMedia('(max-width:768px)').matches;
+        root.classList.toggle('kc-kb', open);
+        if (open) { root.style.setProperty('--kc-kb', kb + 'px'); root.style.setProperty('--kc-vh', Math.round(vv.height) + 'px'); }
+        else { root.style.removeProperty('--kc-kb'); root.style.removeProperty('--kc-vh'); }
+      };
+      vv.addEventListener('resize', fit); vv.addEventListener('scroll', fit);
+    }
 
     // Spracheingabe (Browser-Spracherkennung), nur wenn verfügbar
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (SR) {
       mic.hidden = false; sl.hidden = false;
-      sl.addEventListener('change', () => { lang = sl.value; input.placeholder = tt().ph; });
+      sl.addEventListener('change', () => { stopMic(); lang = sl.value; applyLang(); });
+      const done = () => {
+        rec = null; mic.classList.remove('on'); mic.setAttribute('aria-pressed', 'false');
+        input.classList.remove('kc-live'); applyLang();
+        if (st.classList.contains('rec')) setStatus('');
+      };
       mic.addEventListener('click', () => {
-        try {
-          const rec = new SR(); rec.lang = SPEECH[lang] || 'de-DE'; rec.interimResults = false; rec.maxAlternatives = 1;
-          rec.onresult = (e) => { input.value = (input.value + ' ' + e.results[0][0].transcript).trim(); input.focus(); };
-          rec.onend = () => mic.classList.remove('on'); rec.onerror = () => mic.classList.remove('on');
-          mic.classList.add('on'); rec.start();
-        } catch { mic.classList.remove('on'); }
+        if (rec) { stopMic(); return; }
+        let r;
+        try { r = new SR(); } catch { setStatus(tt().eMic, 'err'); return; }
+        let base = input.value; if (base && !/\s$/.test(base)) base += ' ';
+        let heard = false;
+        r.lang = SPEECH[lang] || 'de-DE'; r.interimResults = true; r.maxAlternatives = 1; r.continuous = false;
+        r.onresult = (e) => {
+          heard = true; let fin = '', tmp = '';
+          for (let i = 0; i < e.results.length; i++) { const x = e.results[i][0].transcript; if (e.results[i].isFinal) fin += x; else tmp += x; }
+          input.value = (base + fin + tmp).slice(0, input.maxLength > 0 ? input.maxLength : undefined);
+          input.classList.toggle('kc-live', !!tmp); autosize(); input.scrollTop = input.scrollHeight;
+        };
+        r.onerror = (e) => {
+          const c = e.error;
+          if (c === 'aborted') return;
+          setStatus(c === 'not-allowed' || c === 'service-not-allowed' ? tt().eDenied : c === 'audio-capture' ? tt().eNoMic : c === 'no-speech' ? tt().eNoSpeech : tt().eMic, 'err');
+        };
+        r.onend = () => { if (!heard && st.classList.contains('rec')) setStatus(tt().eNoSpeech, 'err'); done(); input.focus(); };
+        rec = r;
+        try { r.start(); mic.classList.add('on'); mic.setAttribute('aria-pressed', 'true'); applyLang(); }
+        catch { rec = null; mic.classList.remove('on'); setStatus(tt().eMic, 'err'); }
       });
     }
   }
