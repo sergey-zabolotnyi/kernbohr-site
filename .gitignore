@@ -3,3 +3,7 @@ dist/
 .astro/
 .env
 .DS_Store
+
+tools/mail-poller/state.json
+tools/mail-poller/node_modules/
+worker/node_modules/

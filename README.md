@@ -68,3 +68,17 @@ Gezählt werden: Anruf, WhatsApp, E-Mail (Klicks), Rechner genutzt, PDF-Angebot,
 - `/kernbohrung-rechner/` (Rechner als eigene Seite) und `/kernbohrung-<mm>-mm/` für 68, 82, 100, 125, 150, 200 mm. Daten: `src/data/durchmesserSeiten.js`, Preise kommen aus `preisliste.js`.
 - Längere Texte der Leistungsseiten: `src/data/serviceSections.js`. Fachangaben (Richtwerte) bitte von Ion gegenlesen lassen.
 - Sitemap: `lastmod` = letzter Git-Commit der jeweiligen Datei (benötigt Git beim Build, sonst Build-Datum).
+
+
+## E-Mail-Triage: info@ → KI → Telegram
+
+Wichtige Mails (Anfragen, Bauunternehmen, laufende Aufträge, Rechnungen, Behörden) kommen sofort per Telegram, Spam wird aussortiert. Im Zweifel gilt eine Mail als wichtig («Проверить вручную»); fällt die KI aus, kommt die Mail trotzdem als «AI-анализ недоступен». Die Mails bleiben immer im Postfach, der Dienst liest nur mit.
+
+**Telegram (einmalig).** Bot bei @BotFather anlegen, Ion drückt Start beim Bot, die Chat-ID erfährt man über @userinfobot. Mehrere Empfänger mit Komma: `6411260269,123456789`.
+`cd worker && npm install` (einmalig, für postal-mime), dann `npx wrangler secret put TELEGRAM_BOT_TOKEN`, `npx wrangler secret put TELEGRAM_CHAT_ID`, `npx wrangler secret put MAIL_WEBHOOK_SECRET`, `npx wrangler deploy`.
+Optional gegen doppelte Meldungen: `npx wrangler kv namespace create SEEN` und die id in `worker/wrangler.toml` eintragen.
+
+**Weg A: IMAP-Poller (empfohlen, solange die E-Mails bei Hostia liegen und DNS dort bleibt).** `tools/mail-poller/`: `npm install`, `.env.example` nach `.env` kopieren und ausfüllen (IMAP-Daten von Hostia, WEBHOOK_URL = Worker-Adresse + `/mail-in`), Test `node --env-file=.env poll.mjs` (Node 20.6 oder neuer), dann Cron jede Minute: `* * * * * cd /pfad/tools/mail-poller && node --env-file=.env poll.mjs >> poll.log 2>&1`. Läuft auf einem Rechner, der immer an ist (kleiner VPS).
+**Weg B: Cloudflare Email Routing (sofort, aber DNS-Wechsel).** Nur sinnvoll, wenn die MX-Einträge einer Domain bei Cloudflare liegen. Dann Routing-Regel «Send to a Worker» auf `kernbohr-chat` und `FORWARD_TO` setzen. Für info@kernbohr-expert.de selbst nicht ohne Weiteres empfohlen, weil die Mails dann nicht mehr bei Hostia ankommen.
+
+Test: `npm run test:mail`.

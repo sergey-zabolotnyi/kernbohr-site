@@ -10,7 +10,8 @@
     "preview": "astro preview",
     "media": "node scripts/prepare-media.mjs",
     "check": "npm run build:prod && node scripts/check-site.mjs",
-    "test:chat": "node scripts/test-chat.mjs"
+    "test:chat": "node scripts/test-chat.mjs",
+    "test:mail": "node scripts/test-mail.mjs"
   },
   "dependencies": {
     "@fontsource/barlow-condensed": "^5.3.0",
