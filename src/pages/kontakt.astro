@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
+import RueckrufKurz from '../components/RueckrufKurz.astro';
 import AnfrageForm from '../components/AnfrageForm.astro';
 import Prozess from '../components/Prozess.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
@@ -38,6 +39,7 @@ const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Hallo, ich
       <span class="eyebrow">Anfrage</span>
       <h2>Rückruf anfordern</h2>
       <p class="lead">Name und Nummer genügen. Wir rufen Sie zum Wunschzeitpunkt zurück.</p>
+      <RueckrufKurz />
       <AnfrageForm />
     </div>
   </section>
