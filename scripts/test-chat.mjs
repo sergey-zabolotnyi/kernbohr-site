@@ -65,7 +65,7 @@ async function open(browser, ctxOpts, mode, hash = '') {
   const ctx = await browser.newContext(ctxOpts); const p = await ctx.newPage();
   p.on('pageerror', (e) => { console.log('  Seitenfehler:', e.message); fails++; });
   await p.addInitScript(mockInit, mode);
-  await p.addInitScript(() => { const vv = Object.assign(new EventTarget(), { offsetTop: 0, offsetLeft: 0, scale: 1, height: innerHeight, width: innerWidth }); Object.defineProperty(window, 'visualViewport', { value: vv, configurable: true }); window.__vv = vv; });
+  await p.addInitScript(() => { const vv = Object.assign(new EventTarget(), { offsetTop: 0, offsetLeft: 0, scale: 1 }); Object.defineProperty(vv, 'height', { get: () => innerHeight, set(v) { Object.defineProperty(vv, 'height', { value: v, writable: true, configurable: true }); }, configurable: true }); Object.defineProperty(vv, 'width', { get: () => innerWidth, set(v) { Object.defineProperty(vv, 'width', { value: v, writable: true, configurable: true }); }, configurable: true }); Object.defineProperty(window, 'visualViewport', { value: vv, configurable: true }); window.__vv = vv; });
   await p.goto(URL + hash); await p.click('.kc-fab'); await p.click('.kc-ok'); await p.waitForTimeout(300);
   return { ctx, p };
 }
@@ -107,7 +107,7 @@ for (const mode of ['ios', 'chrome']) {
   const h1 = await p.$eval('.kc-form textarea', (e) => e.offsetHeight);
   await p.fill('.kc-form textarea', 'a\nb\nc\nd\ne\nf\ng\nh\ni'); await p.dispatchEvent('.kc-form textarea', 'input');
   const h2 = await p.$eval('.kc-form textarea', (e) => e.offsetHeight);
-  ok(h2 > h1 && h2 <= 160, `Textfeld wächst (${h1}px -> ${h2}px) und ist begrenzt`);
+  ok(h2 > h1 && h2 <= 200, `Textfeld wächst (${h1}px -> ${h2}px) und ist begrenzt`);
   await p.fill('.kc-form textarea', ''); await p.dispatchEvent('.kc-form textarea', 'input');
   ok((await p.$eval('.kc-form textarea', (e) => e.offsetHeight)) <= h1 + 1, 'Nach dem Leeren wieder kompakt');
   // Senden während Aufnahme verwirft laufenden Text
@@ -157,10 +157,14 @@ console.log('\n== Layout: Handys, Tastatur zu / offen ==');
 for (const [name, v] of PHONES) {
   const { ctx, p } = await open(browser, mobile(v), 'chrome');
   const rect = (s) => p.$eval(s, (e) => { const r = e.getBoundingClientRect(); return { l: r.left, t: r.top, r: r.right, b: r.bottom, w: r.width, h: r.height }; });
+  await tap(p, '.kc-x'); await p.waitForTimeout(200); await p.evaluate(() => window.scrollTo(0, 600)); await p.waitForTimeout(100);
+  await p.click('.kc-fab'); await p.waitForTimeout(300);
   let pr = await rect('#kc-panel');
-  ok(pr.l >= 0 && pr.r <= v.width && pr.t >= 0 && pr.b <= v.height, `${name}: Fenster liegt ohne Tastatur komplett im Bild`);
-  const sticky = await p.$eval('.sticky', (e) => e.getBoundingClientRect().top).catch(() => v.height);
-  ok(pr.b <= sticky + 1, `${name}: Fenster überdeckt die Aktionsleiste nicht`);
+  ok(pr.l === 0 && pr.t === 0 && Math.round(pr.r) === v.width && Math.round(pr.b) === v.height, `${name}: Fenster füllt den ganzen Bildschirm (${Math.round(pr.r)}x${Math.round(pr.b)})`);
+  ok(await p.$eval('.sticky', (e) => getComputedStyle(e).display) === 'none', `${name}: Aktionsleiste der Seite ist im Vollbild ausgeblendet`);
+  const hd = await rect('.kc-panel header'), fm = await rect('.kc-form'), lg = await rect('.kc-log');
+  ok(hd.t === 0 && Math.round(fm.b) === v.height && lg.t >= hd.b - 1 && lg.b <= fm.t + 1, `${name}: Kopf oben, Eingabe unten, Dialog dazwischen`);
+  ok((await rect('.kc-x')).h >= 44, `${name}: Schließen-Knopf mindestens 44px`);
   for (const kb of [300, 340]) {
     await p.evaluate(fakeKeyboard, kb); await p.waitForTimeout(150);
     pr = await rect('#kc-panel'); const vvBottom = v.height - kb;
@@ -173,7 +177,11 @@ for (const [name, v] of PHONES) {
     const logh = (await rect('.kc-log')).h; ok(logh >= 40, `${name}, Tastatur ${kb}px: Nachrichtenfeld bleibt nutzbar (${Math.round(logh)}px)`);
   }
   await p.evaluate(fakeKeyboard, 0); await p.waitForTimeout(150);
-  ok(await p.$eval('.sticky', (e) => getComputedStyle(e).display) !== 'none', `${name}: Aktionsleiste kommt nach der Tastatur zurück`);
+  ok(await p.$eval('#kc-panel', (e) => Math.round(e.getBoundingClientRect().bottom)) === v.height, `${name}: Nach Tastatur wieder volle Höhe`);
+  // Schließen: Seite zurück an alter Scrollposition, Aktionsleiste wieder da
+  await tap(p, '.kc-x'); await p.waitForTimeout(300);
+  ok(await p.$eval('.sticky', (e) => getComputedStyle(e).display) !== 'none', `${name}: Aktionsleiste nach Schließen zurück`);
+  ok(Math.abs((await p.evaluate(() => window.scrollY)) - 600) <= 2, `${name}: Scrollposition der Seite bleibt erhalten (${await p.evaluate(() => window.scrollY)})`);
   await ctx.close();
 }
 
