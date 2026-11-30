@@ -8,7 +8,7 @@ import { simpleParser } from 'mailparser';
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 
 const need = (k) => { const v = process.env[k]; if (!v) { console.error(`${k} fehlt`); process.exit(2); } return v; };
-const HOST = need('IMAP_HOST'), USER = need('IMAP_USER'), PASS = need('IMAP_PASS'), URL = need('WEBHOOK_URL'), SECRET = need('MAIL_WEBHOOK_SECRET');
+const HOST = need('IMAP_HOST'), USER = need('IMAP_USER'), PASS = need('IMAP_PASS'), HOOK = need('WEBHOOK_URL'), SECRET = need('MAIL_WEBHOOK_SECRET');
 const STATE = process.env.STATE_FILE || new URL('./state.json', import.meta.url).pathname;
 const state = existsSync(STATE) ? JSON.parse(readFileSync(STATE, 'utf8')) : {};
 
@@ -28,7 +28,7 @@ try {
       for await (const msg of client.fetch(`${state.uidNext}:*`, { uid: true, source: true }, { uid: true })) {
         if (msg.uid < state.uidNext) continue;
         const p = await simpleParser(msg.source);
-        const res = await fetch(URL, {
+        const res = await fetch(HOOK, {
           method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${SECRET}` }, signal: AbortSignal.timeout(30000),
           body: JSON.stringify({ messageId: p.messageId || `uid-${msg.uid}`, date: p.date, from: { name: p.from?.value?.[0]?.name || '', address: p.from?.value?.[0]?.address || 'unbekannt@invalid' }, subject: p.subject || '', text: p.text || '', attachments: (p.attachments || []).map((a) => ({ filename: a.filename || 'Anhang' })) }),
         });
