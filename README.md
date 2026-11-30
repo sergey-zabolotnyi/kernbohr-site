@@ -78,7 +78,7 @@ Wichtige Mails (Anfragen, Bauunternehmen, laufende Aufträge, Rechnungen, Behör
 `cd worker && npm install` (einmalig, für postal-mime), dann `npx wrangler secret put TELEGRAM_BOT_TOKEN`, `npx wrangler secret put TELEGRAM_CHAT_ID`, `npx wrangler secret put MAIL_WEBHOOK_SECRET`, `npx wrangler deploy`.
 Optional gegen doppelte Meldungen: `npx wrangler kv namespace create SEEN` und die id in `worker/wrangler.toml` eintragen.
 
-**Weg A: IMAP-Poller (empfohlen, solange die E-Mails bei Hostia liegen und DNS dort bleibt).** `tools/mail-poller/`: `npm install`, `.env.example` nach `.env` kopieren und ausfüllen (IMAP-Daten von Hostia, WEBHOOK_URL = Worker-Adresse + `/mail-in`), Test `node poll.mjs`, dann Cron jede Minute. Läuft auf einem Rechner, der immer an ist (kleiner VPS).
+**Weg A: IMAP-Poller (empfohlen, solange die E-Mails bei Hostia liegen und DNS dort bleibt).** `tools/mail-poller/`: `npm install`, `.env.example` nach `.env` kopieren und ausfüllen (IMAP-Daten von Hostia, WEBHOOK_URL = Worker-Adresse + `/mail-in`), Test `node --env-file=.env poll.mjs` (Node 20.6 oder neuer), dann Cron jede Minute: `* * * * * cd /pfad/tools/mail-poller && node --env-file=.env poll.mjs >> poll.log 2>&1`. Läuft auf einem Rechner, der immer an ist (kleiner VPS).
 **Weg B: Cloudflare Email Routing (sofort, aber DNS-Wechsel).** Nur sinnvoll, wenn die MX-Einträge einer Domain bei Cloudflare liegen. Dann Routing-Regel «Send to a Worker» auf `kernbohr-chat` und `FORWARD_TO` setzen. Für info@kernbohr-expert.de selbst nicht ohne Weiteres empfohlen, weil die Mails dann nicht mehr bei Hostia ankommen.
 
 Test: `npm run test:mail`.

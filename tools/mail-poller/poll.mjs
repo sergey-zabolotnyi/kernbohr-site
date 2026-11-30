@@ -1,7 +1,7 @@
 // IMAP-Poller für info@kernbohr-expert.de: liest neue Mails (nur lesen, nichts wird verändert oder gelöscht)
 // und schickt sie an den Worker (/mail-in), der sie per KI sortiert und an Telegram meldet.
 // Start einmalig:  cd tools/mail-poller && npm install
-// Dauerbetrieb:    cron jede Minute:  * * * * * cd /pfad/tools/mail-poller && node poll.mjs >> poll.log 2>&1
+// Dauerbetrieb:    cron jede Minute:  * * * * * cd /pfad/tools/mail-poller && node --env-file=.env poll.mjs >> poll.log 2>&1   (Node 20.6 oder neuer)
 // Konfiguration nur über Umgebungsvariablen (siehe .env.example), keine Zugangsdaten im Code.
 import { ImapFlow } from 'imapflow';
 import { simpleParser } from 'mailparser';
