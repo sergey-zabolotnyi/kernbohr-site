@@ -49,6 +49,16 @@ console.log('\n== Spam: nur bei hoher Sicherheit und ohne Geschäftsbezug verwor
   x = await run({}, mail({ subject: 'Newsletter', text: 'Neuigkeiten', attachments: [] }), { ai: () => answer(cls({ category: 'LOW_PRIORITY', confidence: 0.95, urgency: 'low' })) });
   ok(x.r.status === 'sent' && x.sent[0].disable_notification === true, 'Newsletter nur stumm');
 }
+console.log('\n== SKIP_LOW: Rundschreiben ausblenden, nichts Wichtiges verlieren ==');
+{
+  const low = (o) => cls({ category: 'LOW_PRIORITY', confidence: 0.95, urgency: 'low', ...o });
+  let x = await run({ SKIP_LOW: '1' }, mail({ subject: 'Newsletter', text: 'Neuigkeiten', attachments: [] }), { ai: () => answer(low()) });
+  ok(x.r.status === 'low_skipped' && x.sent.length === 0, 'Newsletter wird mit SKIP_LOW nicht gemeldet');
+  x = await run({ SKIP_LOW: '1' }, mail({ subject: 'Angebot für Sie', text: 'Rabatt auf Beton', attachments: [] }), { ai: () => answer(low()) });
+  ok(x.r.status === 'sent' && x.sent.length === 2, 'Low Priority mit Geschäftsbezug wird trotzdem gemeldet');
+  x = await run({}, mail({ subject: 'Newsletter', text: 'Neuigkeiten', attachments: [] }), { ai: () => answer(low()) });
+  ok(x.r.status === 'sent' && x.sent[0].disable_notification === true, 'ohne SKIP_LOW weiter stumm gemeldet');
+}
 console.log('\n== Doppelte Mails und Telegram-Ausfall ==');
 {
   const env = { SEEN: kv() };
