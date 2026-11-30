@@ -116,6 +116,8 @@ export async function processMail(env, mail) {
     cls = await classify(mail, env);
     d = decide(mail, cls);
     if (d.category === 'SPAM') { if (env.SEEN) await env.SEEN.put(key, 'spam', { expirationTtl: 2592000 }); return { status: 'spam' }; }
+    // Rundschreiben ohne Geschäftsbezug auf Wunsch gar nicht melden (SKIP_LOW=1); alles mit Bezug oder Anhang bleibt sichtbar.
+    if (d.category === 'LOW_PRIORITY' && !d.manual && env.SKIP_LOW === '1' && !looksRelevant(mail) && !(mail.attachments || []).length) { if (env.SEEN) await env.SEEN.put(key, 'low', { expirationTtl: 2592000 }); return { status: 'low_skipped' }; }
     text = formatMessage(mail, cls, d);
     silent = d.category === 'LOW_PRIORITY' && !d.manual;
     const wa = waLink(cls.phones[0] || phoneFromText(mail.text));
