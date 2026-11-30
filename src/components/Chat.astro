@@ -84,7 +84,7 @@ const url = import.meta.env.PUBLIC_CHAT_URL;
   @keyframes kc-pulse{from{transform:scale(.9);opacity:1}to{transform:scale(1.25);opacity:0}}
   @media (prefers-reduced-motion:reduce){.kc-mic.on::after{animation:none}.kc-panel{animation:none}}
   .kc-mic[hidden],.kc-sl[hidden]{display:none}
-  .kc-sl{flex:0 0 auto;width:62px;height:44px;border:1.5px solid #cfd5da;border-radius:999px;background:#fff;color:#3a3f45;font:700 13px/1 system-ui,sans-serif;padding:0 .5rem;cursor:pointer;text-align:center;text-align-last:center}
+  .kc-sl{flex:0 0 auto;width:62px;height:44px;border:1.5px solid #cfd5da;border-radius:999px;background:#fff;color:#3a3f45;font:700 16px/1 system-ui,sans-serif;padding:0 .5rem;cursor:pointer;text-align:center;text-align-last:center}
   .kc-st{display:flex;align-items:center;gap:.5rem;font-size:.82rem;font-weight:600;color:#3a3f45;padding:0 .15rem}
   .kc-st[hidden]{display:none}
   .kc-st::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:#b42318}
@@ -152,7 +152,8 @@ const url = import.meta.env.PUBLIC_CHAT_URL;
   @media (max-width:768px){
     #kb-chat{bottom:calc(66px + env(safe-area-inset-bottom))}
     /* Vollbild: Fenster füllt den sichtbaren Bereich (visualViewport), Seite darunter ist gesperrt */
-    #kb-chat.kc-full{inset:0;right:0;bottom:auto}
+    #kb-chat.kc-full{inset:0;right:0;bottom:auto;max-width:100vw;overflow-x:hidden}
+    #kb-chat.kc-full .kc-panel,#kb-chat.kc-full .kc-log,#kb-chat.kc-full .kc-form{max-width:100%;box-sizing:border-box;overflow-x:hidden}
     #kb-chat.kc-full .kc-fab{display:none}
     #kb-chat.kc-full .kc-panel{position:fixed;left:0;right:0;width:auto;top:var(--kc-top,0px);bottom:auto;height:var(--kc-vh,100dvh);max-height:none;border-radius:0;box-shadow:none;animation:none}
     #kb-chat.kc-full .kc-panel header{flex:none;padding:calc(.6rem + env(safe-area-inset-top)) .6rem .6rem 1rem}
@@ -294,10 +295,13 @@ const url = import.meta.env.PUBLIC_CHAT_URL;
     const bot = (text) => { add('kc-bot', link(text)); history.push({ role: 'assistant', content: text }); };
     const mobile = () => window.matchMedia('(max-width:768px)').matches;
     let lockY = 0, locked = false;
+    // Zoom der Seite während des Chats sperren: iOS vergrößert sonst nach Tastatur/Auswahlfeld und lässt das Fenster über den Rand ragen.
+    const vp = document.querySelector('meta[name=viewport]'); const vpOrig = vp ? vp.getAttribute('content') : '';
+    const zoomLock = (on) => { if (vp) vp.setAttribute('content', on ? 'width=device-width, initial-scale=1, maximum-scale=1' : vpOrig); };
     const lock = (on) => {
       const h = document.documentElement;
-      if (on && !locked && mobile()) { lockY = window.scrollY; h.classList.add('kc-lock'); document.body.style.top = -lockY + 'px'; locked = true; }
-      else if (!on && locked) { h.classList.remove('kc-lock'); document.body.style.top = ''; window.scrollTo({ top: lockY, left: 0, behavior: 'instant' }); locked = false; }
+      if (on && !locked && mobile()) { zoomLock(true); lockY = window.scrollY; h.classList.add('kc-lock'); document.body.style.top = -lockY + 'px'; locked = true; }
+      else if (!on && locked) { zoomLock(false); h.classList.remove('kc-lock'); document.body.style.top = ''; window.scrollTo({ top: lockY, left: 0, behavior: 'instant' }); locked = false; }
     };
     const toggle = (open) => {
       if (!open) micApi.stop();
