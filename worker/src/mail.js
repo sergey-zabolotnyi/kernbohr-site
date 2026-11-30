@@ -80,10 +80,13 @@ export function decide(mail, c) {
 const atts = (m) => (m.attachments || []).map((a) => a.filename || 'Anhang').slice(0, 8);
 
 export function formatMessage(mail, c, d) {
-  const from = `${esc(clip(mail.from?.name, 60))} &lt;${esc(mail.from?.address)}&gt;`.replace(/^ /, '');
+  // Name nur einmal zeigen: erst KI-Angabe (Name, Firma), sonst Anzeigename aus dem Mail-Kopf.
+  const who = [...new Set([c.name, c.company].filter(Boolean))];
+  if (!who.length && mail.from?.name) who.push(clip(mail.from.name, 60));
+  const from = `${who.length ? esc(who.join(', ')) + ' · ' : ''}&lt;${esc(mail.from?.address)}&gt;`;
   const a = atts(mail);
   const lines = [`${LABEL[d.category]} · ${URG_LABEL[c.urgency]}${d.manual ? ' · ⚠️ <b>Проверить вручную</b>' : ''}`, ''];
-  lines.push(`<b>От:</b> ${c.company || c.name ? esc([c.name, c.company].filter(Boolean).join(', ')) + ' · ' : ''}${from}`);
+  lines.push(`<b>От:</b> ${from}`);
   if (c.phones.length) lines.push(`<b>Телефон:</b> ${esc(c.phones.join(', '))}`);
   if (c.location) lines.push(`<b>Объект:</b> ${esc(c.location)}`);
   if (c.deadline) lines.push(`<b>Срок:</b> ${esc(c.deadline)}`);
