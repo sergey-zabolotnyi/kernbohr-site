@@ -73,3 +73,21 @@ export const howToSchema = (name, steps) => ({
   name,
   step: steps.map(([n, t], i) => ({ '@type': 'HowToStep', position: i + 1, name: n, text: t })),
 });
+
+// Leistung für gewerbliche Auftraggeber (BusinessAudience), ohne Bewertungen oder erfundene Kennzahlen.
+export const gewerbeServiceSchema = ({ name, description, path }) => ({
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name,
+  description,
+  url: site.url + path,
+  serviceType: name,
+  provider: { '@id': site.url + '/#business' },
+  audience: { '@type': 'BusinessAudience', audienceType: 'Bauunternehmen, Haustechnikbetriebe, Facility Management, Hausverwaltungen' },
+  areaServed: [
+    { '@type': 'City', name: 'Dresden' },
+    { '@type': 'City', name: 'Leipzig' },
+    { '@type': 'AdministrativeArea', name: 'Sachsen' },
+    { '@type': 'Country', name: 'Deutschland' },
+  ],
+});

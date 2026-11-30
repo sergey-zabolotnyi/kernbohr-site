@@ -30,7 +30,6 @@ const business = {
   foundingDate: site.founded,
   vatID: site.vatId,
   founder: { '@id': site.url + '/#inhaber' },
-  employee: undefined,
   numberOfEmployees: { '@type': 'QuantitativeValue', value: site.employees },
   knowsAbout: ['Kernbohrung', 'Diamantbohren', 'Wanddurchbruch', 'Betonsägen', 'Wandsägen', 'Fugenschneiden', 'Schlitze fräsen in Beton', 'Betonrückbau', 'Wärmepumpe Mauerdurchführung', 'Klimagerät Kernbohrung'],
   priceRange: '1,20–11,00 € je cm Bohrtiefe (Beton und Stahlbeton), Mindestpreis 250 €',
@@ -65,8 +64,7 @@ const business = {
   },
   hasMap: site.googleMaps,
   sameAs: [site.googleMaps],
-  foundingDate: site.founded,
-  vatID: site.vatId,
+  geo: { '@type': 'GeoCoordinates', latitude: 51.0180954, longitude: 13.727445 },
   areaServed: [
     ...['Dresden', 'Radebeul', 'Meißen', 'Pirna', 'Freital', 'Heidenau', 'Radeberg', 'Coswig', 'Leipzig', 'Berlin'].map((n) => ({ '@type': 'City', name: n })),
     { '@type': 'AdministrativeArea', name: 'Sachsen' },
@@ -80,7 +78,6 @@ const business = {
       .map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.name, url: `${site.url}/${s.slug}/` } })),
   },
 };
-delete business.employee;
 const inhaber = {
   '@context': 'https://schema.org',
   '@type': 'Person',
@@ -108,6 +105,7 @@ const nav = [
   ['/preise/', 'Preise', 'euro'],
   ['/ratgeber/', 'Ratgeber', 'book'],
   ['/referenzen/', 'Referenzen', 'camera'],
+  ['/gewerbe/', 'Für Gewerbe', 'building'],
   ['/ueber-uns/', 'Über uns', 'user'],
   ['/kontakt/', 'Kontakt', 'mail'],
 ];

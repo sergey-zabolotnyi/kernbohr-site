@@ -5,7 +5,7 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import GewerbeForm from '../components/GewerbeForm.astro';
 import HeroPreload from '../components/HeroPreload.astro';
 import { heroStyle } from '../lib/media.js';
-import { crumbSchema, faqSchema } from '../lib/schema.js';
+import { crumbSchema, faqSchema, gewerbeServiceSchema } from '../lib/schema.js';
 import { site } from '../data/site.js';
 import { gewerbeSeiten } from '../data/gewerbeSeiten.js';
 
@@ -38,7 +38,19 @@ const faqs = [
   ['In welchen Regionen sind Sie tätig?', 'Unser Sitz ist Dresden. Im Einsatz sind wir in Sachsen, in Leipzig und bis Berlin, für größere Projekte bundesweit.'],
   ['Wie erhalten wir ein Angebot?', 'Senden Sie uns Plan, Bohrliste oder Leistungsverzeichnis per E-Mail oder nutzen Sie das Formular auf dieser Seite. Bei Bedarf besichtigen wir das Objekt vorab.'],
 ];
-const schema = [crumbSchema([['Für Bauunternehmen und Gewerbe', '/gewerbe/']]), faqSchema(faqs)];
+const schema = [
+  crumbSchema([['Für Bauunternehmen und Gewerbe', '/gewerbe/']]),
+  gewerbeServiceSchema({ name: 'Kernbohren, Betonsägen und Schlitze fräsen für Bau und Gewerbe', description: 'Kernbohrung, Betonsägen, Fugenschneiden, Schlitze fräsen, Durchbrüche und Rückbau für Bauunternehmen, Haustechnik und Gewerbe in Dresden, Leipzig und Sachsen, bundesweit nach Absprache.', path: '/gewerbe/' }),
+  faqSchema(faqs),
+];
+const checkliste = [
+  'Plan, Grundriss oder Bohrliste mit Position, Ø, Tiefe und Material (Excel-Vorlage unten)',
+  'Bohrpunkte markiert und freigegeben: Leitungen, Bewehrung und Statik klärt der Auftraggeber',
+  'Strom vor Ort (230 V, Kabeltrommel 16 A oder 400 V), Wasser aus dem Anschluss oder wir bringen es in Kanistern mit',
+  'Zugang: Etage, Aufzug, Treppen, Durchfahrtshöhen, Parken',
+  'Wunschzeitraum und Einsatzzeit: tagsüber, abends, nachts oder Wochenende',
+  'Besonderheiten im Betrieb: Ruhezeiten, Hausordnung, Schutz von Böden und Einrichtung',
+];
 ---
 <Base
   title="Kernbohrung für Bau und Gewerbe | Kernbohr-Expert Dresden"
@@ -113,6 +125,22 @@ const schema = [crumbSchema([['Für Bauunternehmen und Gewerbe', '/gewerbe/']]),
         <li><a href="/referenzen/schlitz-elektrokabel-gewerbeobjekt-dresden/">ESMS Dresden: Schlitz für Elektrokabel</a></li>
         <li><a href="/referenzen/">Alle Referenzen</a></li>
       </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="eyebrow">Vorbereitung</span>
+      <h2>Checkliste: Das brauchen wir für ein Angebot</h2>
+      <p class="lead">Je vollständiger die Angaben, desto schneller das Angebot. Fehlende Punkte klären wir telefonisch oder bei einer Besichtigung.</p>
+      <ul class="checks">
+        {checkliste.map((c) => <li><Icon name="check" size={18} /><span>{c}</span></li>)}
+      </ul>
+      <div class="btns">
+        <a class="btn btn-line" href="/downloads/kernbohr-expert-bohrliste.xlsx" download><Icon name="clipboard" size={20} /> Bohrliste (Excel)</a>
+        <a class="btn btn-line" href="/kernbohrung-rechner/"><Icon name="euro" size={20} /> Mehrere Bohrungen vorab kalkulieren</a>
+        <a class="btn btn-wa" href={wa} rel="noopener"><Icon name="whatsapp" size={20} /> Plan oder Foto per WhatsApp</a>
+      </div>
     </div>
   </section>
 
