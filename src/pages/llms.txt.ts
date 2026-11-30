@@ -29,6 +29,7 @@ Kurzfakten:
 
 ## Wichtige Seiten
 - [Preise und Preisliste 2026](${u}/preise/): komplette Preise je cm Bohrtiefe, Zuschläge, Beispielrechnungen
+- [Kernbohr-Rechner](${u}/kernbohrung-rechner/): Richtpreis für eine oder mehrere Bohrungen (verschiedene Durchmesser und Tiefen, bis 20 Positionen), mit Zuschlägen und PDF-Angebot
 - [Kernbohrung](${u}/kernbohrung/)
 - [Leistungen](${u}/leistungen/)
 - [Kernbohrung in Beton und Stahlbeton](${u}/kernbohrung-beton-stahlbeton/)
