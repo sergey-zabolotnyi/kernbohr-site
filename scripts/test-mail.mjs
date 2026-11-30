@@ -29,6 +29,7 @@ console.log('\n== Wichtige Anfrage ==');
   ok(/Горячий запрос/.test(sent[0].text) && /Muster Bau GmbH/.test(sent[0].text) && /0351 1234567/.test(sent[0].text) && /Plan\.pdf/.test(sent[0].text), 'Text enthält Label, Firma, Telefon, Anhang');
   ok(sent[0].reply_markup?.inline_keyboard[0][0].url === 'https://wa.me/4935112345 67'.replace(' ', ''), 'WhatsApp-Knopf mit normalisierter Nummer');
   ok(!/Проверить вручную/.test(sent[0].text), 'keine Handprüfung nötig bei hoher Sicherheit');
+  ok((sent[0].text.match(/Max Muster/g) || []).length === 1, 'Name erscheint nur einmal');
 }
 console.log('\n== Ausfall der KI: Mail geht nicht verloren ==');
 for (const [name, ai] of [['Dienst 500', () => new Response('x', { status: 500 })], ['Netzwerkfehler', () => { throw new Error('timeout'); }], ['kein JSON', () => new Response(JSON.stringify({ choices: [{ message: { content: 'Hallo' } }] }))], ['falsche Kategorie', () => answer(cls({ category: 'WAS' }))]]) {
