@@ -293,7 +293,7 @@ import { site } from '../data/site.js';
     min: $('kb-min'), wa: $('kb-wa'), mail: $('kb-mail'), pdf: $('kb-pdf'),
     single: $('kb-single'), multi: $('kb-multi'), rows: $('kb-rows'), add: $('kb-add'),
   };
-  const MAX_POS = 20;
+  const MAX_POS = regeln.maxPositionen;
 
   const clamp = (v, min, max, def) => {
     v = parseFloat(v);

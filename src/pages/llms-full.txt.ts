@@ -1,14 +1,21 @@
 // Ausführliche Faktenfassung für KI-Assistenten, erzeugt aus denselben Daten wie die Website.
 import { site } from '../data/site.js';
 import { services, faqs } from '../data/services.js';
-import { staffelKompakt, zuschlagTabelle, regeln, stand, eur } from '../data/preisliste.js';
+import { staffelKompakt, zuschlagTabelle, regeln, stand, eur, berechne } from '../data/preisliste.js';
 import { orte } from '../data/orte.js';
+import { md } from '../lib/llmsMd.js';
+
 
 export function GET() {
   const noindex = import.meta.env.PUBLIC_NOINDEX !== 'false';
   if (noindex) return new Response('# Staging, nicht öffentlich\n', { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
   const u = site.url;
+  const eins = berechne({ d: 202, tiefe: 30, anzahl: 3, richtung: 'ueberkopf' });
+  const mehr = berechne({ positionen: [{ d: 250, tiefe: 40, anzahl: 2 }, { d: 300, tiefe: 70, anzahl: 2 }] });
+  const zeile = (r) => r.posten.map((p) => `${p.t} ${eur(p.v)}`).join('; ');
   const body = `# ${site.company}: ausführliche Informationen
+
+> Ausführliche Faktenfassung für KI-Assistenten: Kernbohrung, Betonsägen, Schlitze, Rückbau in Dresden und Sachsen mit Preisliste, Rechner-Regeln und Kontakt. Kurzfassung: ${u}/llms.txt
 
 Quelle: ${u}/ (Stand der Preisliste: ${stand})
 
@@ -37,7 +44,7 @@ Die Website kernbohr-expert.de wurde von ${site.webdesign.name} entwickelt (${si
 - Durchmesser: 20 bis 500 mm in der Preisliste, größere auf Anfrage
 - Bohrtiefe: bis 2 m bei Durchmessern bis 250 mm (Praxisbeispiel: Ø 80 mm, 1 m tief in Stahlbeton)
 - Materialien: Beton, Stahlbeton, Ziegelmauerwerk, Naturstein
-- Verfahren: Nassbohrung mit Wasserführung (Wassersauger optional), Trockenbohrung in allen Durchmessern möglich (je nach Situation und Wunsch des Auftraggebers); waagerecht, senkrecht, über Kopf und schräg
+- Verfahren: staubarm durch Nassbohrung mit Wasserführung (Wassersauger auf Wunsch), Trockenbohrung in allen Durchmessern möglich (je nach Situation und Wunsch des Auftraggebers); waagerecht, senkrecht, über Kopf und schräg
 - Technik: Hilti-Kernbohrgeräte auf Bohrständer oder Schiene; Wandsäge und Fugenschneider für Schnitte
 
 ## Preisliste 2026 (Stand ${stand}), Preis je cm Bohrtiefe
@@ -53,16 +60,21 @@ ${zuschlagTabelle.map(([a, b]) => `- ${a}: ${b}`).join('\n')}
 - Anfahrt ${eur(regeln.anfahrt)} gilt im Umkreis bis ca. 30 km um Dresden, darüber hinaus nach Vereinbarung
 - Hinweis: Richtwerte laut Preisliste, verbindliches Angebot nach Foto und Rücksprache.
 
-Beispiel: 3 Bohrungen Ø 202 mm, 30 cm tief, Beton, über Kopf = 3 × 30 cm × 3,00 € = 270 € plus 50 % Zuschlag (135 €) plus Anfahrt 85 € = 490 € (zzgl. 3 × 0,75 € Pilotbohrung = 492,25 €).
+Beispiel 1 (eine Position, Überkopf): 3 Bohrungen Ø 202 mm, 30 cm tief, Beton: ${zeile(eins)}. Summe ${eur(eins.total)} brutto.
+
+Beispiel 2 (zwei Positionen): 2× Ø 250 mm, 40 cm tief und 2× Ø 300 mm, 70 cm tief, Beton: ${zeile(mehr)}. Summe ${eur(mehr.total)} brutto. Die Anfahrt wird nur einmal je Einsatz berechnet.
+
+## Kernbohr-Rechner
+Der Rechner unter ${u}/kernbohrung-rechner/ berechnet einen unverbindlichen Richtpreis (brutto) nach der Preisliste. Er unterstützt eine Position oder mehrere Positionen mit unterschiedlichem Durchmesser, unterschiedlicher Tiefe und Anzahl (bis ${regeln.maxPositionen} Positionen). Gerechnet werden: Bohrpreis je cm, Zuschlag Überkopf oder Schräg (+${regeln.zuschlagUeberkopf * 100} %), Zuschlag Nacht (+${regeln.zuschlagNacht * 100} %) oder Wochenende und Feiertag (+${regeln.zuschlagWochenende * 100} %) auf den Bohrpreis, Pilotbohrung (${eur(regeln.pilotbohrung)} je Bohrung), optional Wassersauger mit Bediener (${eur(regeln.wassersaugerTag)} je Tag) und Gerüststellung (${eur(regeln.gerueststellungTag)} je Tag), Anfahrt ${eur(regeln.anfahrt)} einmal je Einsatz und Mindestpreis ${eur(regeln.mindestpreis)} je Auftrag. Gültig für Beton und Stahlbeton, Durchmesser ${regeln.minDurchmesser} bis ${regeln.maxDurchmesser} mm, Tiefe bis ${regeln.maxTiefeCm} cm. Das Ergebnis lässt sich als PDF-Angebot speichern oder per WhatsApp und E-Mail senden. Der digitale Assistent Kerni rechnet mit derselben Preisliste.
 
 ## Leistungen
-${services.map((s) => `### ${s.name}\nURL: ${u}/${s.slug}/\n${s.description}\n${s.facts.map(([k, v]) => `- ${k}: ${v}`).join('\n')}`).join('\n\n')}
+${services.map((s) => `### ${s.name}\nURL: ${u}/${s.slug}/\n${md(s.description)}\n${s.facts.map(([k, v]) => `- ${k}: ${md(v)}`).join('\n')}`).join('\n\n')}
 
 ## Orte
 ${orte.map((o) => `- Kernbohrung ${o.name}: ${u}/kernbohrung-in-${o.slug}/ (${o.lage})`).join('\n')}
 
 ## Häufige Fragen
-${faqs.map(([q, a]) => `**${q}**\n${a}`).join('\n\n')}
+${faqs.map(([q, a]) => `**${q}**\n${md(a)}`).join('\n\n')}
 
 ## Kontakt für Angebote
 Am schnellsten: Foto der Bohrstelle, gewünschten Durchmesser und Wandstärke per WhatsApp an ${site.phoneDisplay} senden. Online-Rechner für eine oder mehrere Bohrungen (verschiedene Durchmesser und Tiefen, Zuschläge, PDF-Angebot): ${u}/kernbohrung-rechner/. Rückruf anfordern: ${u}/kontakt/. Digitaler Assistent Kerni (Deutsch, Englisch, Rumänisch, Russisch, Italienisch) auf jeder Seite. Bauunternehmen: Bohrliste als Excel-Vorlage unter ${u}/gewerbe/.
