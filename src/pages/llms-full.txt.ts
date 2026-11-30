@@ -65,7 +65,7 @@ ${orte.map((o) => `- Kernbohrung ${o.name}: ${u}/kernbohrung-in-${o.slug}/ (${o.
 ${faqs.map(([q, a]) => `**${q}**\n${a}`).join('\n\n')}
 
 ## Kontakt für Angebote
-Am schnellsten: Foto der Bohrstelle, gewünschten Durchmesser und Wandstärke per WhatsApp an ${site.phoneDisplay} senden. Online-Rechner: ${u}/preise/#kb-rechner
+Am schnellsten: Foto der Bohrstelle, gewünschten Durchmesser und Wandstärke per WhatsApp an ${site.phoneDisplay} senden. Online-Rechner für eine oder mehrere Bohrungen (verschiedene Durchmesser und Tiefen, Zuschläge, PDF-Angebot): ${u}/kernbohrung-rechner/. Rückruf anfordern: ${u}/kontakt/. Digitaler Assistent Kerni (Deutsch, Englisch, Rumänisch, Russisch, Italienisch) auf jeder Seite. Bauunternehmen: Bohrliste als Excel-Vorlage unter ${u}/gewerbe/.
 `;
   return new Response(body, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 }
