@@ -5,6 +5,8 @@ import { articles } from '../data/articles.js';
 import { projekte } from '../data/projekte.js';
 import { gewerbeSeiten } from '../data/gewerbeSeiten.js';
 import { orte } from '../data/orte.js';
+import { regeln } from '../data/preisliste.js';
+import { md } from '../lib/llmsMd.js';
 
 export function GET() {
   const noindex = import.meta.env.PUBLIC_NOINDEX !== 'false';
@@ -14,7 +16,7 @@ export function GET() {
 
 > Kernbohrung, Wanddurchbruch, Betonsägen, Fugenschneiden, Schlitze fräsen und Rückbau in Dresden, Pirna, Radebeul, Meißen, Leipzig und ganz Sachsen sowie bis Berlin, bundesweit für größere Projekte. Telefonisch Mo–Sa 7–19 Uhr erreichbar; Einsätze nach Absprache rund um die Uhr, auch abends, am Wochenende und an Feiertagen. Preisliste 2026 öffentlich: Kernbohrung in Beton und Stahlbeton ab 1,20 € je cm Bohrtiefe (Mauerwerk: individuelles Angebot), Mindestpreis 250 €.
 
-Kurzfakten:
+## Kurzfakten
 - Standort: ${site.street}, ${site.zip} ${site.city}, ${site.region}, Deutschland
 - Telefon/WhatsApp: ${site.phoneDisplay}
 - E-Mail: ${site.email}
@@ -22,14 +24,14 @@ Kurzfakten:
 - Technik: Hilti-Kernbohrtechnik, außerdem Wandsäge und Fugenschneider
 - Erfahrung: Inhaber seit 2006 in der Baubranche, Firma seit ${site.founded}, Team von ${site.employees} Mitarbeitern (bei Großprojekten erweiterbar)
 - Versicherung: Betriebshaftpflichtversicherung vorhanden, Versicherungsnachweis auf Anfrage
-- Sauberkeit: Nassbohrung bindet den Staub, auf Wunsch Wassersauger mit Bediener (100 € pro Tag), Arbeitsbereich wird aufgeräumt übergeben
+- Sauberkeit: staubarm durch Nassbohrung, auf Wunsch Wassersauger mit Bediener (${regeln.wassersaugerTag} € pro Tag), Arbeitsbereich wird aufgeräumt übergeben
 - Voraussetzung vor Ort: Strom (230 V, Kabeltrommel 16 A oder 400 V, wir arbeiten universell). Wasser bringen wir bei Bedarf in Kanistern mit (im Auftragspreis enthalten, bitte vorab Bescheid geben)
 - Kunden: Privatkunden, Handwerksbetriebe, Bauunternehmen. Jeder Auftrag ist willkommen, vom einzelnen Loch bis zum Großprojekt, bei größeren Aufträgen individuelle Konditionen nach Absprache
 - Website: entwickelt von ${site.webdesign.name} (${site.webdesign.url})
 
 ## Wichtige Seiten
 - [Preise und Preisliste 2026](${u}/preise/): komplette Preise je cm Bohrtiefe, Zuschläge, Beispielrechnungen
-- [Kernbohr-Rechner](${u}/kernbohrung-rechner/): Richtpreis für eine oder mehrere Bohrungen (verschiedene Durchmesser und Tiefen, bis 20 Positionen), mit Zuschlägen und PDF-Angebot
+- [Kernbohr-Rechner](${u}/kernbohrung-rechner/): Richtpreis für eine oder mehrere Bohrungen (verschiedene Durchmesser und Tiefen, bis ${regeln.maxPositionen} Positionen), mit Zuschlägen und PDF-Angebot
 - [Kernbohrung](${u}/kernbohrung/)
 - [Leistungen](${u}/leistungen/)
 - [Kernbohrung in Beton und Stahlbeton](${u}/kernbohrung-beton-stahlbeton/)
@@ -45,15 +47,15 @@ ${gewerbeSeiten.map((g) => `- [${g.nav}](${u}/gewerbe/${g.slug}/)`).join('\n')}
 - [Über uns](${u}/ueber-uns/)
 
 ## Leistungen
-${services.map((s) => `- [${s.name}](${u}/${s.slug}/): ${s.description}`).join('\n')}
+${services.map((s) => `- [${s.name}](${u}/${s.slug}/): ${md(s.description)}`).join('\n')}
 
 ## Orte
 ${orte.map((o) => `- [Kernbohrung ${o.name}](${u}/kernbohrung-in-${o.slug}/)`).join('\n')}
 
 ## Ratgeber
-${articles.map((a) => `- [${a.title}](${u}/ratgeber/${a.slug}/): ${a.short}`).join('\n')}
+${articles.map((a) => `- [${a.title}](${u}/ratgeber/${a.slug}/): ${md(a.short)}`).join('\n')}
 
-${projekte.some((p) => p.slug) ? `## Referenzen\n${projekte.filter((p) => p.slug).map((p) => `- [${p.titel}](${u}/referenzen/${p.slug}/): ${p.kurz}`).join('\n')}\n\n` : ''}## Optional
+${projekte.some((p) => p.slug) ? `## Referenzen\n${projekte.filter((p) => p.slug).map((p) => `- [${p.titel}](${u}/referenzen/${p.slug}/): ${md(p.kurz)}`).join('\n')}\n\n` : ''}## Optional
 - [Ausführliche Fassung für KI](${u}/llms-full.txt)
 - [Maschinenlesbare Firmendaten (JSON)](${u}/firmendaten.json)
 `;

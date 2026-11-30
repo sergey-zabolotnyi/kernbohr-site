@@ -40,7 +40,8 @@ export const regeln = {
   wassersaugerTag: 100, // Inhaber 24.11.2026: neues Rahmensystem, 100 € pro Tag
   gerueststellungTag: 65,
   stahlProCm: 1.0, // Bewehrungsstahl, Einzelschnitt, € je cm (Schwelle: Ø 10 mm laut Inhaber, siehe zuschlagTabelle)
-  pilotbohrung: 0.75, // Inhaber: je Bohrung 1 Stück (Dübel zur Befestigung des Bohrständers an der Wand)
+  pilotbohrung: 0.75,
+  maxPositionen: 20, // Inhaber: je Bohrung 1 Stück (Dübel zur Befestigung des Bohrständers an der Wand)
   zuschlagNacht: 0.75, // Inhaber: nachts +75 % (Nachtzeit wie ArbZG §2: 23–6 Uhr)
   zuschlagWochenende: 1.0, // Inhaber: Samstag/Sonntag/Feiertag +100 % (auf den Bohrpreis)
   wartezeitStunde: 55,

@@ -32,6 +32,18 @@ export function GET() {
       staffel: staffel.map(([von, bis, beton]) => ({ durchmesserVonMm: von, durchmesserBisMm: bis, betonStahlbeton: beton })),
       zuschlaege: Object.fromEntries(zuschlagTabelle),
     },
+    rechner: {
+      url: `${site.url}/kernbohrung-rechner/`,
+      maxPositionen: regeln.maxPositionen,
+      gilt: 'Beton und Stahlbeton, unverbindlicher Richtpreis brutto',
+      pilotbohrungJeBohrung: regeln.pilotbohrung,
+      wassersaugerProTag: regeln.wassersaugerTag,
+      gerueststellungProTag: regeln.gerueststellungTag,
+      zuschlagUeberkopfSchraeg: regeln.zuschlagUeberkopf,
+      zuschlagNacht: regeln.zuschlagNacht,
+      zuschlagWochenendeFeiertag: regeln.zuschlagWochenende,
+      anfahrtEinmalJeEinsatz: true,
+    },
     leistungen: services.map((s) => ({ name: s.name, url: `${site.url}/${s.slug}/` })),
   };
   return new Response(JSON.stringify(data, null, 2), { headers: { 'Content-Type': 'application/json; charset=utf-8' } });
