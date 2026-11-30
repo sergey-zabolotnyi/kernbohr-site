@@ -36,11 +36,11 @@ const leistungen = services.filter((s) => s.group === 'Leistung');
 const anwendungen = services.filter((s) => s.group === 'Anwendung');
 const hasPhoto = !!image('werk-wand-gross');
 
-const werte = [
-  ['hardhat', 'Fachkompetenz', 'Wir arbeiten präzise und professionell, mit moderner Technik.'],
-  ['clock', 'Zuverlässigkeit', 'Wir halten Termine und Absprachen.'],
-  ['shield', 'Saubere Arbeit', 'Wir verlassen Ihre Baustelle aufgeräumt.'],
-  ['user', 'Erreichbarkeit', 'Telefon Mo–Sa 7–19 Uhr, Einsätze nach Absprache rund um die Uhr.'],
+const b2bPunkte = [
+  ['clipboard', 'Nach Bohrliste und Plan', 'Position, Durchmesser, Tiefe und Material: Sie senden die Liste, wir erstellen das Angebot. Die Anfahrt wird einmal je Einsatz berechnet.'],
+  ['clock', 'Nacht und Wochenende', 'Einsätze abends, nachts und am Wochenende nach Absprache, wenn das Objekt tagsüber in Betrieb bleiben muss.'],
+  ['camera', 'Dokumentation', 'Fotodokumentation, Tages- und Regieberichte und Mengennachweise im Format Ihres Auftraggebers.'],
+  ['euro', 'Rahmenkonditionen', 'Für Dauerpartner und große Objekte vereinbaren wir individuelle Konditionen. Die Preisliste ist öffentlich.'],
 ];
 const neueste = [...projekte].sort((a, b) => (b.datum ?? b.veroeffentlicht).localeCompare(a.datum ?? a.veroeffentlicht)).slice(0, 3);
 ---
@@ -59,10 +59,11 @@ const neueste = [...projekte].sort((a, b) => (b.datum ?? b.veroeffentlicht).loca
       <div>
         <span class="eyebrow">Kernbohr-Expert · Dresden</span>
         <h1>Kernbohrung &amp; Wanddurchbruch in Dresden und Sachsen</h1>
-        <p class="lead">Kernbohr-Expert führt Kernbohrungen und Wanddurchbrüche in Dresden, Leipzig und ganz Sachsen aus, bundesweit nach Absprache: Ø 20 bis 500 mm und bis 2 m Tiefe in Beton, Stahlbeton und Mauerwerk, mit Hilti-Profitechnik, staubarm und erschütterungsarm. Der Mindestauftragswert beträgt 250 €, die Anfahrt 85 € (Umkreis bis ca. 30 km). Richtpreis in 30 Sekunden berechnen oder Foto per WhatsApp senden.</p>
+        <p class="lead">Kernbohr-Expert führt <a href="/kernbohrung/">Kernbohrungen</a> und <a href="/wanddurchbruch/">Wanddurchbrüche</a> in Dresden, <a href="/kernbohrung-in-leipzig/">Leipzig</a> und ganz Sachsen aus, bundesweit nach Absprache: Ø 20 bis 500 mm, bis 2 m Tiefe, in Beton, <a href="/kernbohrung-beton-stahlbeton/">Stahlbeton</a> und Mauerwerk. Für Bauunternehmen und Haustechnik auch nach Bohrliste und im Nacht- oder Wochenendfenster.</p>
         <div class="btns">
           <a class="btn btn-main" href="#kb-rechner"><Icon name="euro" size={20} /> Richtpreis berechnen</a>
           <a class="btn btn-wa" href={wa} rel="noopener"><Icon name="whatsapp" size={20} /> Foto senden</a>
+          <a class="btn btn-dark" href="/gewerbe/"><Icon name="building" size={20} /> Für Bauunternehmen</a>
         </div>
         <ul class="hero-points" tabindex="0" aria-label="Kernpunkte">
           <li><Icon name="calendar" size={18} /> Inhaber seit 2006 am Bau</li>
@@ -80,6 +81,33 @@ const neueste = [...projekte].sort((a, b) => (b.datum ?? b.veroeffentlicht).loca
       <div><Icon name="drop" size={30} /><span>Staubarm<small>nass, mit Absaugung, aufgeräumt übergeben</small></span></div>
       <div><Icon name="home" size={30} /><span>Bewohnte Gebäude<small>lärm- und vibrationsarm</small></span></div>
       <div><Icon name="clock" size={30} /><span>Auch nachts<small>nach Absprache, auch am Wochenende</small></span></div>
+    </div>
+  </section>
+
+  <section class="soft b2b-home">
+    <div class="wrap">
+      <span class="eyebrow">Für Bauunternehmen und Gewerbe</span>
+      <h2>Partner für Serienbohrungen, Öffnungen und Schlitze nach Plan</h2>
+      <p class="lead">Wir bohren und sägen nach Bohrliste, Plan und Markierung Ihres Auftraggebers. Ein Ansprechpartner, ein Angebot, Termine nach Ihrem Bauablauf.</p>
+      <div class="cards">
+        {b2bPunkte.map(([icon, t, d]) => (
+          <div class="card">
+            <div class="ico"><Icon name={icon} size={28} /></div>
+            <h3>{t}</h3>
+            <p>{d}</p>
+          </div>
+        ))}
+      </div>
+      <ul class="chips">
+        <li><a href="/referenzen/ikea-dresden-ladeinfrastruktur/">IKEA Dresden: 11 Bohrungen Ø 150 mm</a></li>
+        <li><a href="/referenzen/elektro-kernbohrungen-dresden-pieschen/">Pieschen: 28 Bohrungen für Elektro</a></li>
+        <li><a href="/referenzen/schlitz-elektrokabel-gewerbeobjekt-dresden/">ESMS Dresden: Schlitz für Elektrokabel</a></li>
+      </ul>
+      <div class="btns">
+        <a class="btn btn-main" href="/gewerbe/#anfrage-gewerbe"><Icon name="building" size={20} /> Projekt anfragen</a>
+        <a class="btn btn-line" href="/downloads/kernbohr-expert-bohrliste.xlsx" download><Icon name="clipboard" size={20} /> Bohrliste (Excel)</a>
+        <a class="btn btn-line" href="/gewerbe/">Alle Infos für Auftraggeber</a>
+      </div>
     </div>
   </section>
 
@@ -110,15 +138,6 @@ const neueste = [...projekte].sort((a, b) => (b.datum ?? b.veroeffentlicht).loca
           </div>
         </a>
       </div>
-    </div>
-  </section>
-
-  <section class="soft">
-    <div class="wrap">
-      <span class="eyebrow">Für Bauunternehmen und Gewerbe</span>
-      <h2>Partner für Ihre Baustelle</h2>
-      <p class="lead">Nacht- und Wochenendeinsätze, kurzfristige Termine, Dokumentation und Rahmenkonditionen für Dauerpartner und große Objekte.</p>
-      <div class="btns"><a class="btn btn-main" href="/gewerbe/"><Icon name="building" size={20} /> Zur Gewerbe-Seite</a></div>
     </div>
   </section>
 
@@ -193,22 +212,6 @@ const neueste = [...projekte].sort((a, b) => (b.datum ?? b.veroeffentlicht).loca
 
   <section>
     <div class="wrap"><Rechner /></div>
-  </section>
-
-  <section class="soft">
-    <div class="wrap">
-      <span class="eyebrow">Unsere Werte</span>
-      <h2>Wofür wir stehen</h2>
-      <div class="cards">
-        {werte.map(([icon, t, d]) => (
-          <div class="card">
-            <div class="ico"><Icon name={icon} size={28} /></div>
-            <h3>{t}</h3>
-            <p>{d}</p>
-          </div>
-        ))}
-      </div>
-    </div>
   </section>
 
   <section class="about-home">

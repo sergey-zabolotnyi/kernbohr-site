@@ -4,7 +4,7 @@ import Icon from '../../components/Icon.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import HeroPreload from '../../components/HeroPreload.astro';
 import { heroStyle } from '../../lib/media.js';
-import { crumbSchema, faqSchema } from '../../lib/schema.js';
+import { crumbSchema, faqSchema, gewerbeServiceSchema } from '../../lib/schema.js';
 import { gewerbeSeiten } from '../../data/gewerbeSeiten.js';
 import { site } from '../../data/site.js';
 import { regeln, eur } from '../../data/preisliste.js';
@@ -15,7 +15,7 @@ export function getStaticPaths() {
 const { p } = Astro.props;
 const path = `/gewerbe/${p.slug}/`;
 const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Hallo, wir haben ein Projekt: ' + p.h1 + '. Plan und Bohrliste senden wir gern.')}`;
-const schema = [crumbSchema([['Für Bauunternehmen und Gewerbe', '/gewerbe/'], [p.nav, path]]), faqSchema(p.faq)];
+const schema = [crumbSchema([['Für Bauunternehmen und Gewerbe', '/gewerbe/'], [p.nav, path]]), gewerbeServiceSchema({ name: p.h1, description: p.beschreibung, path }), faqSchema(p.faq)];
 const andere = gewerbeSeiten.filter((x) => x.slug !== p.slug);
 ---
 <Base title={p.titel} description={p.beschreibung} path={path} schema={schema}>
