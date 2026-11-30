@@ -52,5 +52,19 @@ console.log('\n== KI-Dienst nicht erreichbar ==');
   const { j } = await ask(Q, () => new Response('boom', { status: 500 }));
   ok(j.calc === true && /nicht erreichbar/.test(j.reply), 'Fehlermeldung mit calc-Flag (Widget zeigt trotzdem die Preiskarte)');
 }
+console.log('\n== Rückruf-Formular ==');
+{
+  const sent = [];
+  const rk = async (body, e = {}) => { sent.length = 0; globalThis.fetch = async (url) => { sent.push(String(url)); return new Response('{}', { status: 200 }); };
+    const res = await worker.fetch(new Request('https://w.test/rueckruf', { method: 'POST', headers: { Origin: 'https://kernbohr-expert.de', 'content-type': 'application/json', 'CF-Connecting-IP': 'rk' + Math.random() }, body: JSON.stringify(body) }), { ...env, ...e }); return { s: res.status, j: await res.json() }; };
+  const full = { TELEGRAM_BOT_TOKEN: 't', TELEGRAM_CHAT_ID: '1', BREVO_API_KEY: 'b', MAIL_TO: 'a@b.de', MAIL_FROM: 'a@b.de' };
+  let r = await rk({ telefon: '0177 190 90 49', einwilligung: true }, full);
+  ok(r.s === 200 && sent.some((u) => u.includes('api.telegram.org')) && sent.some((u) => u.includes('brevo')), 'Telegram und E-Mail werden ausgelöst');
+  r = await rk({ telefon: '0177 190 90 49' }, full); ok(r.s === 400 && sent.length === 0, 'ohne Einwilligung nichts gesendet');
+  r = await rk({ telefon: '12', einwilligung: true }, full); ok(r.s === 400, 'zu kurze Nummer abgelehnt');
+  r = await rk({ telefon: '0177 190 90 49', einwilligung: true, hp: 'x' }, full); ok(r.s === 400, 'Honeypot blockt Bots');
+  r = await rk({ telefon: '0177 190 90 49', einwilligung: true }, { TELEGRAM_BOT_TOKEN: 't', TELEGRAM_CHAT_ID: '1' }); ok(r.s === 200 && sent.length === 1, 'nur Telegram konfiguriert genügt');
+  r = await rk({ telefon: '0177 190 90 49', einwilligung: true }, {}); ok(r.s === 502, 'nichts konfiguriert: Fehler statt falschem Erfolg');
+}
 console.log(fails ? `\n${fails} FEHLER` : '\nAlle Tests bestanden.');
 process.exit(fails ? 1 : 0);

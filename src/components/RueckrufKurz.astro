@@ -1,0 +1,58 @@
+---
+// Schnelles Rückruf-Formular: Telefonnummer + Einwilligung, Versand über den Chat-Worker (Telegram/E-Mail an den Inhaber).
+// Erscheint nur, wenn PUBLIC_CHAT_URL gesetzt ist.
+import Icon from './Icon.astro';
+import { site } from '../data/site.js';
+const url = import.meta.env.PUBLIC_CHAT_URL;
+const zusage = site.rueckrufMin ? `in der Regel innerhalb von ${site.rueckrufMin} Minuten` : 'so schnell wie möglich';
+---
+{url && (
+<div class="rk" data-rk>
+  <h3>Lieber zurückgerufen werden?</h3>
+  <p>Telefonnummer eingeben, wir rufen Sie {zusage} zurück ({site.phoneHours}). Außerhalb der Telefonzeit am nächsten Werktag.</p>
+  <form class="rk-form" novalidate>
+    <div class="rk-row">
+      <input name="name" autocomplete="name" placeholder="Name (optional)" aria-label="Name (optional)" maxlength="60">
+      <input name="telefon" type="tel" inputmode="tel" autocomplete="tel" placeholder="Telefonnummer" aria-label="Telefonnummer" required maxlength="30">
+    </div>
+    <input name="hp" class="rk-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label class="rk-c"><input type="checkbox" name="einwilligung"><span>Ich bin einverstanden, dass meine Nummer zur Rückruf-Vereinbarung an Herrn Salcutan übermittelt wird (<a href="/datenschutzerklaerung/#rueckruf">Datenschutz</a>).</span></label>
+    <button class="btn btn-main" type="submit"><Icon name="phone" size={20} /> Rückruf anfordern</button>
+    <p class="rk-msg" role="status" aria-live="polite"></p>
+  </form>
+</div>
+<style>
+  .rk{background:#fff;border:1px solid #e3e6e9;border-radius:14px;padding:1.1rem 1.1rem 1rem;margin-top:1.5rem;max-width:760px}
+  .rk h3{margin:0 0 .3rem}.rk p{margin:0 0 .8rem}
+  .rk-row{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-bottom:.6rem}
+  .rk input[name=name],.rk input[name=telefon]{width:100%;box-sizing:border-box;min-height:48px;padding:.6rem .8rem;border:1.5px solid #cfd5da;border-radius:10px;font:inherit}
+  .rk .rk-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+  .rk-c{display:flex;gap:.55rem;align-items:flex-start;font-size:.88rem;margin:0 0 .7rem;font-weight:400}
+  .rk-c input{margin-top:.2rem;min-width:20px;min-height:20px}
+  .rk .btn{width:100%}
+  .rk .rk-msg{margin:.6rem 0 0;font-weight:600}
+  @media (max-width:560px){.rk-row{grid-template-columns:1fr}}
+</style>
+<script define:vars={{ endpoint: url.replace(/\/+$/, '') + '/rueckruf' }}>
+  document.querySelectorAll('[data-rk]').forEach((box) => {
+    const f = box.querySelector('form'), msg = box.querySelector('.rk-msg'), btn = box.querySelector('button');
+    f.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const d = Object.fromEntries(new FormData(f));
+      if ((String(d.telefon || '').match(/\d/g) || []).length < 6) { msg.textContent = 'Bitte eine gültige Telefonnummer eingeben.'; return; }
+      if (!d.einwilligung) { msg.textContent = 'Bitte der Übermittlung Ihrer Nummer zustimmen.'; return; }
+      btn.disabled = true; msg.textContent = 'Wird gesendet …';
+      try {
+        const r = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: d.name, telefon: d.telefon, hp: d.hp, einwilligung: true, seite: location.pathname }) });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok || !j.ok) throw new Error('fail');
+        f.reset(); msg.textContent = 'Danke, Ihr Rückruf-Wunsch ist bei uns angekommen.';
+        if (window.kbTrack) window.kbTrack('Rückruf');
+      } catch (err) {
+        msg.innerHTML = 'Das hat leider nicht geklappt. Bitte rufen Sie uns direkt an: <a href="tel:' + '+491771909049' + '">+49 177 190 90 49</a>.';
+      }
+      btn.disabled = false;
+    });
+  });
+</script>
+)}
