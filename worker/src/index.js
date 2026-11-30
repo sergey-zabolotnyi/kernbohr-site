@@ -159,26 +159,24 @@ export default {
       const seite = String(body.seite || '').replace(/[^\w\/.#-]/g, '').slice(0, 80);
       if (body.hp || body.einwilligung !== true || (tel.match(/\d/g) || []).length < 6) return json({ ok: false, error: 'invalid' }, 400);
       const text = `Rückruf-Wunsch von kernbohr-expert.de\nTelefon: ${tel}${name ? `\nName: ${name}` : ''}${seite ? `\nSeite: ${seite}` : ''}`;
-      let sent = 0;
+      // Die Nummer geht nur per E-Mail raus. Telegram bekommt nur einen Hinweis ohne personenbezogene Daten.
+      if (!env.BREVO_API_KEY || !env.MAIL_TO || !env.MAIL_FROM) return json({ ok: false, error: 'not configured' }, 503);
+      try {
+        const m = await fetch('https://api.brevo.com/v3/smtp/email', {
+          method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'api-key': env.BREVO_API_KEY }, signal: AbortSignal.timeout(8000),
+          body: JSON.stringify({ sender: { name: 'Kernbohr-Expert Website', email: env.MAIL_FROM }, to: [{ email: env.MAIL_TO }], subject: `Rückruf-Wunsch: ${tel}`, textContent: text }),
+        });
+        if (!m.ok) throw new Error('mail ' + m.status);
+      } catch (e) { console.error(String(e)); return json({ ok: false, error: 'send failed' }, 502); }
       if (env.TELEGRAM_BOT_TOKEN && env.TELEGRAM_CHAT_ID) {
         try {
-          const r = await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
+          await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
             method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(8000),
-            body: JSON.stringify({ chat_id: env.TELEGRAM_CHAT_ID, text, disable_web_page_preview: true }),
+            body: JSON.stringify({ chat_id: env.TELEGRAM_CHAT_ID, text: '📞 Neuer Rückruf-Wunsch auf kernbohr-expert.de. Bitte E-Mail prüfen und zurückrufen.', disable_web_page_preview: true }),
           });
-          if (r.ok) sent++; else console.error('telegram ' + r.status);
         } catch (e) { console.error('telegram ' + String(e)); }
       }
-      if (env.BREVO_API_KEY && env.MAIL_TO && env.MAIL_FROM) {
-        try {
-          const m = await fetch('https://api.brevo.com/v3/smtp/email', {
-            method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'api-key': env.BREVO_API_KEY }, signal: AbortSignal.timeout(8000),
-            body: JSON.stringify({ sender: { name: 'Kernbohr-Expert Website', email: env.MAIL_FROM }, to: [{ email: env.MAIL_TO }], subject: `Rückruf-Wunsch: ${tel}`, textContent: text }),
-          });
-          if (m.ok) sent++; else console.error('mail ' + m.status);
-        } catch (e) { console.error('mail ' + String(e)); }
-      }
-      return sent ? json({ ok: true }) : json({ ok: false, error: 'send failed' }, 502);
+      return json({ ok: true });
     }
 
     // Anfrage absenden: nur nach ausdrücklicher Bestätigung der Person im Widget (Zustimmung + Knopf).

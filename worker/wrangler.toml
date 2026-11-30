@@ -16,4 +16,4 @@ MAIL_TO = "info@kernbohr-expert.de"
 MAIL_FROM = "info@kernbohr-expert.de"
 # Secret: npx wrangler secret put BREVO_API_KEY
 
-# Rückruf-Wunsch per Telegram (optional, zusätzlich zur E-Mail). Secrets: npx wrangler secret put TELEGRAM_BOT_TOKEN  und  npx wrangler secret put TELEGRAM_CHAT_ID
+# Telegram-Hinweis bei Rückruf-Wunsch (optional; enthält keine Nummer, die kommt per E-Mail). Secrets: npx wrangler secret put TELEGRAM_BOT_TOKEN  und  npx wrangler secret put TELEGRAM_CHAT_ID
