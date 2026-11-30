@@ -228,7 +228,7 @@ import { site } from '../data/site.js';
   .kb-add:focus-visible{outline:3px solid rgba(28,126,214,.5)}
   .kb-add:disabled{opacity:.5;cursor:not-allowed}
   #kb-multi[hidden],#kb-single[hidden]{display:none}
-  @media (max-width:420px){.kb-sat{display:none}.kb-row-grid{grid-template-columns:1fr 1fr}.kb-row-grid>label:last-child{grid-column:1 / -1}}
+  @media (max-width:420px){.kb-sat{display:none}.kb-row-grid{grid-template-columns:minmax(0,.85fr) minmax(0,.85fr) minmax(0,1.6fr);gap:.35rem}.kb-row-grid label{font-size:.7rem}.kb-row-grid .kb-ctl{grid-template-columns:30px minmax(0,1fr) 30px;gap:1px}.kb-row-grid .kb-ctl button{border-radius:8px;font-size:1.1rem}.kb-rechner .kb-row-grid input[type=number]{padding:.4rem 0;text-align:center}}
   /* Schritte: am Desktop alle offen und als Überschrift, am Handy Akkordeon */
   .kb-step{border:0;padding:0;margin:0 0 .4rem;background:none;box-shadow:none}
   .kb-step>summary{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.02rem;padding:.2rem 0 .6rem;list-style:none;cursor:default;position:relative}
