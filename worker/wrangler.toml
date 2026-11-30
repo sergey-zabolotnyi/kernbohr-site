@@ -17,3 +17,13 @@ MAIL_FROM = "info@kernbohr-expert.de"
 # Secret: npx wrangler secret put BREVO_API_KEY
 
 # Telegram-Hinweis bei Rückruf-Wunsch (optional; enthält keine Nummer, die kommt per E-Mail). Secrets: npx wrangler secret put TELEGRAM_BOT_TOKEN  und  npx wrangler secret put TELEGRAM_CHAT_ID
+
+# --- E-Mail-Triage (info@ -> KI -> Telegram) ---
+# Secrets: npx wrangler secret put MAIL_WEBHOOK_SECRET   (für den IMAP-Poller, beliebiges langes Zufallspasswort)
+# TELEGRAM_CHAT_ID darf mehrere Empfänger enthalten, durch Komma getrennt (z. B. 6411260269,123456789).
+# Optional, gegen doppelte Meldungen: npx wrangler kv namespace create SEEN  und die ausgegebene id unten eintragen, dann "#" entfernen.
+# [[kv_namespaces]]
+# binding = "SEEN"
+# id = "HIER_ID_EINTRAGEN"
+# Nur bei Cloudflare Email Routing: Kopie der Mail an das echte Postfach weiterleiten (Adresse muss in Cloudflare bestätigt sein).
+# FORWARD_TO = "info@kernbohr-expert.de"

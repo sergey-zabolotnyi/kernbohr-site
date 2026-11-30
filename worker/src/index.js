@@ -1,6 +1,7 @@
 // Chat-Assistent für kernbohr-expert.de: Cloudflare Worker, der einen OpenAI-kompatiblen
 // KI-Dienst (Groq oder xAI) anspricht. Preise werden NICHT vom Modell erfunden,
 // sondern mit der Funktion berechne() aus src/data/preisliste.js gerechnet (Tool-Call).
+import { sendTelegram, handleEmail, handleWebhook } from './mail.js';
 import { staffelKompakt, zuschlagTabelle, regeln, stand, berechne, eur } from '../../src/data/preisliste.js';
 import { site } from '../../src/data/site.js';
 import { faqs } from '../../src/data/services.js';
@@ -135,7 +136,9 @@ const limited = (ip) => {
 };
 
 export default {
+  async email(message, env) { await handleEmail(message, env); },
   async fetch(req, env) {
+    if (req.method === 'POST' && new URL(req.url).pathname === '/mail-in') return handleWebhook(req, env);
     const origin = req.headers.get('Origin') || '';
     const allowed = (env.ALLOWED_ORIGINS || '').split(',').map((s) => s.trim());
     const cors = {
@@ -168,14 +171,7 @@ export default {
         });
         if (!m.ok) throw new Error('mail ' + m.status);
       } catch (e) { console.error(String(e)); return json({ ok: false, error: 'send failed' }, 502); }
-      if (env.TELEGRAM_BOT_TOKEN && env.TELEGRAM_CHAT_ID) {
-        try {
-          await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
-            method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(8000),
-            body: JSON.stringify({ chat_id: env.TELEGRAM_CHAT_ID, text: '📞 Neuer Rückruf-Wunsch auf kernbohr-expert.de. Bitte E-Mail prüfen und zurückrufen.', disable_web_page_preview: true }),
-          });
-        } catch (e) { console.error('telegram ' + String(e)); }
-      }
+      await sendTelegram(env, '📞 Neuer Rückruf-Wunsch auf kernbohr-expert.de. Bitte E-Mail prüfen und zurückrufen.');
       return json({ ok: true });
     }
 
