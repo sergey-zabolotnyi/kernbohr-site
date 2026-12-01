@@ -37,12 +37,6 @@ const leistungen = services.filter((s) => s.group === 'Leistung');
 const anwendungen = services.filter((s) => s.group === 'Anwendung');
 const hasPhoto = !!image('werk-wand-gross');
 
-const b2bPunkte = [
-  ['clipboard', 'Nach Bohrliste und Plan', 'Position, Durchmesser, Tiefe und Material: Sie senden die Liste, wir erstellen das Angebot. Die Anfahrt wird einmal je Einsatz berechnet.'],
-  ['clock', 'Nacht und Wochenende', 'Einsätze abends, nachts und am Wochenende nach Absprache, wenn das Objekt tagsüber in Betrieb bleiben muss.'],
-  ['camera', 'Dokumentation', 'Fotodokumentation, Tages- und Regieberichte und Mengennachweise im Format Ihres Auftraggebers.'],
-  ['euro', 'Rahmenkonditionen', 'Für Dauerpartner und große Objekte vereinbaren wir individuelle Konditionen. Die Preisliste ist öffentlich.'],
-];
 const neueste = [...projekte].sort((a, b) => (b.datum ?? b.veroeffentlicht).localeCompare(a.datum ?? a.veroeffentlicht)).slice(0, 3);
 ---
 <Base
@@ -98,15 +92,6 @@ const neueste = [...projekte].sort((a, b) => (b.datum ?? b.veroeffentlicht).loca
       <span class="eyebrow">Für Bauunternehmen und Gewerbe</span>
       <h2>Partner für Serienbohrungen, Öffnungen und Schlitze nach Plan</h2>
       <p class="lead">Wir bohren und sägen nach Bohrliste, Plan und Markierung Ihres Auftraggebers. Ein Ansprechpartner, ein Angebot, Termine nach Ihrem Bauablauf.</p>
-      <div class="cards">
-        {b2bPunkte.map(([icon, t, d]) => (
-          <div class="card">
-            <div class="ico"><Icon name={icon} size={28} /></div>
-            <h3>{t}</h3>
-            <p>{d}</p>
-          </div>
-        ))}
-      </div>
       <ul class="chips">
         <li><a href="/referenzen/ikea-dresden-ladeinfrastruktur/">IKEA Dresden: 11 Bohrungen Ø 150 mm</a></li>
         <li><a href="/referenzen/elektro-kernbohrungen-dresden-pieschen/">Pieschen: 28 Bohrungen für Elektro</a></li>
