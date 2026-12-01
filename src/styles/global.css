@@ -465,3 +465,10 @@ a.card:not(.has-img):hover{border-top-color:var(--accent)}
   .kerni-cta .btn{justify-content:center;padding-block:.75rem}
   .kerni-cta p{font-size:.95rem}
 }
+
+.segmente{padding:0;background:var(--soft,#f4f6f8);border-bottom:1px solid var(--line)}
+.seg-row{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;padding-top:.9rem;padding-bottom:.9rem}
+.seg-row a{display:flex;align-items:center;gap:.6rem;min-height:48px;padding:.6rem .8rem;background:#fff;border:1px solid var(--line);border-radius:10px;color:inherit;text-decoration:none;font-weight:600}
+.seg-row a:hover{border-color:var(--accent)}
+.seg-row small{display:block;font-weight:400;font-size:.82rem;opacity:.75}
+@media (max-width:700px){.seg-row{grid-template-columns:1fr}}

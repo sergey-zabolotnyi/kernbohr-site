@@ -227,6 +227,7 @@ const nav = [
           var a = e.target.closest && e.target.closest('a[href]');
           if (!a) return;
           var h = a.getAttribute('href') || '';
+          var sg = a.getAttribute('data-seg'); if (sg) window.kbTrack('Segment ' + sg);
           if (h.indexOf('tel:') === 0) window.kbTrack('Anruf');
           else if (h.indexOf('wa.me') > -1) window.kbTrack('WhatsApp');
           else if (h.indexOf('mailto:') === 0) window.kbTrack('E-Mail');
