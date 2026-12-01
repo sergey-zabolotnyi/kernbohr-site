@@ -37,12 +37,6 @@ const leistungen = services.filter((s) => s.group === 'Leistung');
 const anwendungen = services.filter((s) => s.group === 'Anwendung');
 const hasPhoto = !!image('werk-wand-gross');
 
-const b2bPunkte = [
-  ['clipboard', 'Nach Bohrliste und Plan', 'Position, Durchmesser, Tiefe und Material: Sie senden die Liste, wir erstellen das Angebot. Die Anfahrt wird einmal je Einsatz berechnet.'],
-  ['clock', 'Nacht und Wochenende', 'Einsätze abends, nachts und am Wochenende nach Absprache, wenn das Objekt tagsüber in Betrieb bleiben muss.'],
-  ['camera', 'Dokumentation', 'Fotodokumentation, Tages- und Regieberichte und Mengennachweise im Format Ihres Auftraggebers.'],
-  ['euro', 'Rahmenkonditionen', 'Für Dauerpartner und große Objekte vereinbaren wir individuelle Konditionen. Die Preisliste ist öffentlich.'],
-];
 const neueste = [...projekte].sort((a, b) => (b.datum ?? b.veroeffentlicht).localeCompare(a.datum ?? a.veroeffentlicht)).slice(0, 3);
 ---
 <Base
@@ -93,33 +87,6 @@ const neueste = [...projekte].sort((a, b) => (b.datum ?? b.veroeffentlicht).loca
     </div>
   </section>
 
-  <section class="soft b2b-home">
-    <div class="wrap">
-      <span class="eyebrow">Für Bauunternehmen und Gewerbe</span>
-      <h2>Partner für Serienbohrungen, Öffnungen und Schlitze nach Plan</h2>
-      <p class="lead">Wir bohren und sägen nach Bohrliste, Plan und Markierung Ihres Auftraggebers. Ein Ansprechpartner, ein Angebot, Termine nach Ihrem Bauablauf.</p>
-      <div class="cards">
-        {b2bPunkte.map(([icon, t, d]) => (
-          <div class="card">
-            <div class="ico"><Icon name={icon} size={28} /></div>
-            <h3>{t}</h3>
-            <p>{d}</p>
-          </div>
-        ))}
-      </div>
-      <ul class="chips">
-        <li><a href="/referenzen/ikea-dresden-ladeinfrastruktur/">IKEA Dresden: 11 Bohrungen Ø 150 mm</a></li>
-        <li><a href="/referenzen/elektro-kernbohrungen-dresden-pieschen/">Pieschen: 28 Bohrungen für Elektro</a></li>
-        <li><a href="/referenzen/schlitz-elektrokabel-gewerbeobjekt-dresden/">ESMS Dresden: Schlitz für Elektrokabel</a></li>
-      </ul>
-      <div class="btns">
-        <a class="btn btn-main" href="/gewerbe/#anfrage-gewerbe"><Icon name="building" size={20} /> Projekt anfragen</a>
-        <a class="btn btn-line" href="/downloads/kernbohr-expert-bohrliste.xlsx" download><Icon name="clipboard" size={20} /> Bohrliste (Excel)</a>
-        <a class="btn btn-line" href="/gewerbe/">Alle Infos für Auftraggeber</a>
-      </div>
-    </div>
-  </section>
-
   <section>
     <div class="wrap">
       <span class="eyebrow">Leistungen</span>
@@ -146,6 +113,60 @@ const neueste = [...projekte].sort((a, b) => (b.datum ?? b.veroeffentlicht).loca
             <span class="more">Preise ansehen <Icon name="arrow" size={16} /></span>
           </div>
         </a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap"><Rechner /><RueckrufKurz /></div>
+  </section>
+
+  <Prozess />
+
+  {neueste.length > 0 && (
+    <section>
+      <div class="wrap">
+        <span class="eyebrow">Aktuelle Einsätze</span>
+        <h2>Zuletzt für Kunden in Dresden und Umgebung</h2>
+        <p class="lead">Echte Baustellen der letzten Wochen, mit Fotos und Eckdaten.</p>
+        <div class="projekte">{neueste.map((p) => <ProjektCard p={p} />)}</div>
+        <p><a class="btn btn-line" href="/referenzen/">Alle Referenzen ansehen</a></p>
+      </div>
+    </section>
+  )}
+
+  <section>
+    <div class="wrap">
+      <span class="eyebrow">Kundenstimmen</span>
+      <h2>Das sagen unsere Kunden auf Google</h2>
+      <Bewertungen />
+    </div>
+  </section>
+
+  <section class="soft">
+    <div class="wrap">
+      <span class="eyebrow">Partner und Auftraggeber</span>
+      <h2>Diese Firmen vertrauen auf uns</h2>
+      <p class="lead">Bauunternehmen, Dachdecker, Elektrobetriebe und Planungsbüros setzen bei Kernbohrungen und Schlitzfräsarbeiten auf Kernbohr-Expert.</p>
+      <Partner kompakt />
+      <a class="btn btn-line" href="/referenzen/">Alle Referenzen ansehen</a>
+    </div>
+  </section>
+
+  <section class="soft b2b-home">
+    <div class="wrap">
+      <span class="eyebrow">Für Bauunternehmen und Gewerbe</span>
+      <h2>Partner für Serienbohrungen, Öffnungen und Schlitze nach Plan</h2>
+      <p class="lead">Wir bohren und sägen nach Bohrliste, Plan und Markierung Ihres Auftraggebers. Ein Ansprechpartner, ein Angebot, Termine nach Ihrem Bauablauf.</p>
+      <ul class="chips">
+        <li><a href="/referenzen/ikea-dresden-ladeinfrastruktur/">IKEA Dresden: 11 Bohrungen Ø 150 mm</a></li>
+        <li><a href="/referenzen/elektro-kernbohrungen-dresden-pieschen/">Pieschen: 28 Bohrungen für Elektro</a></li>
+        <li><a href="/referenzen/schlitz-elektrokabel-gewerbeobjekt-dresden/">ESMS Dresden: Schlitz für Elektrokabel</a></li>
+      </ul>
+      <div class="btns">
+        <a class="btn btn-main" href="/gewerbe/#anfrage-gewerbe"><Icon name="building" size={20} /> Projekt anfragen</a>
+        <a class="btn btn-line" href="/downloads/kernbohr-expert-bohrliste.xlsx" download><Icon name="clipboard" size={20} /> Bohrliste (Excel)</a>
+        <a class="btn btn-line" href="/gewerbe/">Alle Infos für Auftraggeber</a>
       </div>
     </div>
   </section>
@@ -180,27 +201,6 @@ const neueste = [...projekte].sort((a, b) => (b.datum ?? b.veroeffentlicht).loca
     </section>
   )}
 
-  <section class="soft">
-    <div class="wrap">
-      <span class="eyebrow">Anwendungen</span>
-      <h2>Welche Aufträge führen wir im Haus aus?</h2>
-      <ul class="chips">
-        {anwendungen.map((s) => <li><a href={`/${s.slug}/`}>{s.name}</a></li>)}
-      </ul>
-    </div>
-  </section>
-
-  <Gallery
-    dark
-    eyebrow="Einblick"
-    title="So arbeiten wir"
-    ids={['werk-bohrstaender', 'video-kernbohr-schiene', 'werk-oeffnung-schiene', 'video-wandsaege', 'werk-wand-gross', 'video-fugenschneider']}
-  />
-
-  <section>
-    <div class="wrap"><Rechner /><RueckrufKurz /></div>
-  </section>
-
   <section class="about-home">
     <div class="wrap">
       <span class="eyebrow">Wer hinter Kernbohr-Expert steht</span>
@@ -222,25 +222,6 @@ const neueste = [...projekte].sort((a, b) => (b.datum ?? b.veroeffentlicht).loca
     </div>
   </section>
 
-  <Prozess />
-
-  <section class="soft">
-    <div class="wrap">
-      <span class="eyebrow">Ratgeber</span>
-      <h2>Was sollten Sie vor einer Kernbohrung wissen?</h2>
-      <div class="cards">
-        {articles.slice(0, 3).map((a) => (
-          <a class="card" href={`/ratgeber/${a.slug}/`}>
-            <div class="ico"><Icon name={a.icon} size={28} /></div>
-            <h3>{a.title}</h3>
-            <p>{a.short}</p>
-            <span class="more">Lesen <Icon name="arrow" size={16} /></span>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
-
   <section class="soft">
     <div class="wrap">
       <span class="eyebrow">FAQ</span>
@@ -252,36 +233,6 @@ const neueste = [...projekte].sort((a, b) => (b.datum ?? b.veroeffentlicht).loca
         </details>
       ))}
       <div class="btns"><a class="btn btn-main" href="/faq/">Alle Fragen ansehen</a></div>
-    </div>
-  </section>
-
-  {neueste.length > 0 && (
-    <section>
-      <div class="wrap">
-        <span class="eyebrow">Aktuelle Einsätze</span>
-        <h2>Zuletzt für Kunden in Dresden und Umgebung</h2>
-        <p class="lead">Echte Baustellen der letzten Wochen, mit Fotos und Eckdaten.</p>
-        <div class="projekte">{neueste.map((p) => <ProjektCard p={p} />)}</div>
-        <p><a class="btn btn-line" href="/referenzen/">Alle Referenzen ansehen</a></p>
-      </div>
-    </section>
-  )}
-
-  <section>
-    <div class="wrap">
-      <span class="eyebrow">Kundenstimmen</span>
-      <h2>Das sagen unsere Kunden auf Google</h2>
-      <Bewertungen />
-    </div>
-  </section>
-
-  <section class="soft">
-    <div class="wrap">
-      <span class="eyebrow">Partner und Auftraggeber</span>
-      <h2>Diese Firmen vertrauen auf uns</h2>
-      <p class="lead">Bauunternehmen, Dachdecker, Elektrobetriebe und Planungsbüros setzen bei Kernbohrungen und Schlitzfräsarbeiten auf Kernbohr-Expert.</p>
-      <Partner kompakt />
-      <a class="btn btn-line" href="/referenzen/">Alle Referenzen ansehen</a>
     </div>
   </section>
 
