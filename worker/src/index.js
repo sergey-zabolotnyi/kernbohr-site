@@ -1,7 +1,7 @@
 // Chat-Assistent für kernbohr-expert.de: Cloudflare Worker, der einen OpenAI-kompatiblen
 // KI-Dienst (Groq oder xAI) anspricht. Preise werden NICHT vom Modell erfunden,
 // sondern mit der Funktion berechne() aus src/data/preisliste.js gerechnet (Tool-Call).
-import { sendTelegram, handleEmail, handleWebhook } from './mail.js';
+import { handleEmail, handleWebhook } from './mail.js';
 import { staffelKompakt, zuschlagTabelle, regeln, stand, berechne, eur } from '../../src/data/preisliste.js';
 import { site } from '../../src/data/site.js';
 import { faqs } from '../../src/data/services.js';
@@ -162,7 +162,7 @@ export default {
       const seite = String(body.seite || '').replace(/[^\w\/.#-]/g, '').slice(0, 80);
       if (body.hp || body.einwilligung !== true || (tel.match(/\d/g) || []).length < 6) return json({ ok: false, error: 'invalid' }, 400);
       const text = `Rückruf-Wunsch von kernbohr-expert.de\nTelefon: ${tel}${name ? `\nName: ${name}` : ''}${seite ? `\nSeite: ${seite}` : ''}`;
-      // Die Nummer geht nur per E-Mail raus. Telegram bekommt nur einen Hinweis ohne personenbezogene Daten.
+      // Die Nummer geht per E-Mail raus; die Mail-Triage (info@ → Telegram) meldet sie dem Inhaber, daher keine eigene Telegram-Nachricht.
       if (!env.BREVO_API_KEY || !env.MAIL_TO || !env.MAIL_FROM) return json({ ok: false, error: 'not configured' }, 503);
       try {
         const m = await fetch('https://api.brevo.com/v3/smtp/email', {
@@ -171,7 +171,6 @@ export default {
         });
         if (!m.ok) throw new Error('mail ' + m.status);
       } catch (e) { console.error(String(e)); return json({ ok: false, error: 'send failed' }, 502); }
-      await sendTelegram(env, '📞 Neuer Rückruf-Wunsch auf kernbohr-expert.de. Bitte E-Mail prüfen und zurückrufen.');
       return json({ ok: true });
     }
 
