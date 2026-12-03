@@ -36,28 +36,21 @@ for (const [name, ai] of [['Dienst 500', () => new Response('x', { status: 500 }
   const { r, sent } = await run({}, mail(), { ai });
   ok(r.status === 'sent_fallback' && /AI-анализ недоступен — проверьте письмо вручную/.test(sent[0]?.text || ''), `${name}: Fallback-Meldung mit Hinweis`);
 }
-console.log('\n== Spam: nur bei hoher Sicherheit und ohne Geschäftsbezug verworfen ==');
-{
-  let x = await run({}, mail({ subject: 'SEO Ranking Garantie', text: 'Platz 1 bei Google', attachments: [] }), { ai: () => answer(cls({ category: 'SPAM', confidence: 0.99 })) });
-  ok(x.r.status === 'spam' && x.sent.length === 0, 'eindeutiger Spam wird nicht gesendet');
-  x = await run({}, mail({ subject: 'Neue Kunden', text: 'Hallo', attachments: [] }), { ai: () => answer(cls({ category: 'SPAM', confidence: 0.6 })) });
-  ok(x.r.status === 'sent' && /Проверить вручную/.test(x.sent[0].text), 'unsicherer Spam kommt mit «Проверить вручную»');
-  x = await run({}, mail({ subject: 'Angebot Kernbohrung', attachments: [] }), { ai: () => answer(cls({ category: 'SPAM', confidence: 0.99 })) });
-  ok(x.r.status === 'sent' && /Проверить вручную/.test(x.sent[0].text), 'Spam-Urteil mit Geschäftsbezug wird überstimmt');
-  x = await run({}, mail({ subject: 'Hi', text: 'Bitte antworten', attachments: [{ filename: 'Bohrliste.xlsx' }] }), { ai: () => answer(cls({ category: 'LOW_PRIORITY', confidence: 0.9 })) });
-  ok(x.r.status === 'sent' && x.r.category === 'IMPORTANT_BUSINESS', 'Low Priority mit Plan oder Liste wird hochgestuft');
-  x = await run({}, mail({ subject: 'Newsletter', text: 'Neuigkeiten', attachments: [] }), { ai: () => answer(cls({ category: 'LOW_PRIORITY', confidence: 0.95, urgency: 'low' })) });
-  ok(x.r.status === 'sent' && x.sent[0].disable_notification === true, 'Newsletter nur stumm');
-}
-console.log('\n== SKIP_LOW: Rundschreiben ausblenden, nichts Wichtiges verlieren ==');
+console.log('\n== Nur Wichtiges in Telegram: Spam, Werbung und Newsletter bleiben im Postfach ==');
 {
   const low = (o) => cls({ category: 'LOW_PRIORITY', confidence: 0.95, urgency: 'low', ...o });
-  let x = await run({ SKIP_LOW: '1' }, mail({ subject: 'Newsletter', text: 'Neuigkeiten', attachments: [] }), { ai: () => answer(low()) });
-  ok(x.r.status === 'low_skipped' && x.sent.length === 0, 'Newsletter wird mit SKIP_LOW nicht gemeldet');
-  x = await run({ SKIP_LOW: '1' }, mail({ subject: 'Angebot für Sie', text: 'Rabatt auf Beton', attachments: [] }), { ai: () => answer(low()) });
-  ok(x.r.status === 'sent' && x.sent.length === 2, 'Low Priority mit Geschäftsbezug wird trotzdem gemeldet');
+  let x = await run({}, mail({ subject: 'SEO Ranking Garantie', text: 'Platz 1 bei Google', attachments: [] }), { ai: () => answer(cls({ category: 'SPAM', confidence: 0.99 })) });
+  ok(x.r.status === 'spam' && x.sent.length === 0, 'Spam wird nicht gesendet');
+  x = await run({}, mail({ subject: 'Dringender Hinweis zur Datenprüfung', text: 'Anfrage Angebot Termin', attachments: [{ filename: 'logo.png' }] }), { ai: () => answer(cls({ category: 'SPAM', confidence: 0.8 })) });
+  ok(x.r.status === 'spam' && x.sent.length === 0, 'Phishing/Werbung mit Allerweltswörtern und Bildanhang bleibt still');
+  x = await run({}, mail({ subject: 'AI-SEO Projektanfrage', text: 'Wir bieten SEO an', attachments: [{ filename: 'a.jpg' }] }), { ai: () => answer(cls({ category: 'SPAM', confidence: 0.9 })) });
+  ok(x.sent.length === 0, 'SEO-Angebot mit Anhang bleibt still');
   x = await run({}, mail({ subject: 'Newsletter', text: 'Neuigkeiten', attachments: [] }), { ai: () => answer(low()) });
-  ok(x.r.status === 'sent' && x.sent[0].disable_notification === true, 'ohne SKIP_LOW weiter stumm gemeldet');
+  ok(x.r.status === 'low_skipped' && x.sent.length === 0, 'Newsletter wird nicht gemeldet');
+  x = await run({}, mail({ subject: 'Hi', text: 'Wir brauchen eine Kernbohrung auf der Baustelle', attachments: [] }), { ai: () => answer(cls({ category: 'SPAM', confidence: 0.5 })) });
+  ok(x.r.status === 'sent' && /Проверить вручную/.test(x.sent[0].text), 'unsicheres Urteil mit klarem Bohr-Bezug wird zur Kontrolle gemeldet');
+  x = await run({}, mail({ subject: 'Kernbohrung Anfrage', text: 'Bitte Angebot', attachments: [] }), { ai: () => answer(cls({ category: 'HOT_LEAD', confidence: 0.95 })) });
+  ok(x.r.status === 'sent' && x.sent.length >= 1, 'echte Anfrage wird gemeldet');
 }
 console.log('\n== Doppelte Mails und Telegram-Ausfall ==');
 {
@@ -76,7 +69,7 @@ console.log('\n== Sicherheit ==');
 {
   const { sent } = await run({}, mail({ subject: '<b>x</b> & <script>', from: { name: '<i>Evil</i>', address: 'a@b.de' } }), { ai: () => answer(cls({ summary: '<a href="http://evil">klick</a>', sender_name: '', company: '' })) });
   ok(!/<script|<a href|<i>/.test(sent[0].text) && /&lt;script&gt;/.test(sent[0].text), 'HTML aus der Mail wird maskiert');
-  ok(looksRelevant({ subject: 'Rechnung 123' }) && !looksRelevant({ subject: 'Hi', text: 'Gewinnspiel' }), 'Relevanz-Erkennung');
+  ok(looksRelevant({ subject: 'Kernbohrung Objekt' }) && !looksRelevant({ subject: 'Angebot Termin', text: 'Gewinnspiel' }), 'Relevanz-Erkennung');
   ok(waLink('+49 177 190 90 49') === 'https://wa.me/491771909049' && waLink('0177 1909049') === 'https://wa.me/491771909049' && waLink('12') === '', 'Telefonnummern für WhatsApp');
 }
 console.log('\n== Webhook /mail-in ==');
