@@ -109,6 +109,12 @@ if (fs.existsSync(path.join(dist, 'firmendaten.json'))) {
 
 console.log(`\n${pages.length} Seiten geprüft.`);
 if (warns.length) console.log('\nHINWEISE (' + warns.length + '):\n- ' + warns.join('\n- '));
+// Umgebungsvariablen: ohne sie fehlen Statistik und Chat in der Live-Version (bei Build ohne .env passiert das unbemerkt).
+{
+  const idx = fs.readFileSync('dist/index.html', 'utf8');
+  if (!idx.includes('umami')) console.log('\nWARNUNG: Umami fehlt in dist (PUBLIC_UMAMI_ID nicht gesetzt, .env prüfen). Nicht so hochladen, wenn die Statistik laufen soll.');
+  if (!idx.includes('kc-fab')) console.log('\nWARNUNG: Kerni-Chat und Rückruf-Formular fehlen in dist (PUBLIC_CHAT_URL nicht gesetzt, .env prüfen).');
+}
 console.log(`\nOffene [Inhaber …]-Platzhalter insgesamt: ${placeholders} (vor Livegang klären)`);
 if (errors.length) { console.log('\nFEHLER (' + errors.length + '):\n- ' + errors.join('\n- ')); process.exit(1); }
 console.log('\nOK: keine Fehler.');
