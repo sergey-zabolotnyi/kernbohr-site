@@ -20,7 +20,7 @@ export function GET() {
     inhaberInBranchenSeit: site.sinceBranche,
     mitarbeiter: site.employees,
     umsatzsteuerId: site.vatId,
-    einsatzgebiet: ['Dresden', 'Radebeul', 'Meißen', 'Pirna', 'Freital', 'Radeberg', 'Coswig', 'Heidenau', 'Leipzig', 'Sachsen', 'Berlin', 'bundesweit für größere Projekte'],
+    einsatzgebiet: ['Dresden', 'Radebeul', 'Meißen', 'Pirna', 'Freital', 'Radeberg', 'Coswig', 'Heidenau', 'Leipzig', 'Chemnitz', 'Zwickau', 'Bautzen', 'Görlitz', 'Cottbus', 'Sachsen', 'Berlin', 'bundesweit für größere Projekte'],
     kernbohrung: { durchmesserMm: [regeln.minDurchmesser, regeln.maxDurchmesser], maxTiefeCm: regeln.maxTiefeCm, maxTiefeBisDurchmesserMm: regeln.maxTiefeBisDurchmesser, trockenbohrung: 'in allen Durchmessern möglich', strom: '230 V, Kabeltrommel 16 A oder 400 V (universell)', materialien: ['Beton', 'Stahlbeton', 'Mauerwerk'] },
     preisliste: {
       stand,
