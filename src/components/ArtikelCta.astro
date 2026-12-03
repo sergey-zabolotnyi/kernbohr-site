@@ -1,0 +1,23 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../data/site.js';
+const { variant = 'oben' } = Astro.props;
+const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Hallo, ich habe eine Frage zu einer Kernbohrung. Foto sende ich gleich mit.')}`;
+---
+<aside class={`art-cta art-cta-${variant}`}>
+  {variant === 'oben' ? (
+    <p class="art-cta-t"><strong>Was kostet das bei uns?</strong> Richtpreis nach Durchmesser, Tiefe und Material, in Sekunden berechnet.</p>
+  ) : (
+    <p class="art-cta-t"><strong>Kernbohrung in Dresden und Sachsen.</strong> Wir arbeiten in Dresden, Umland und Leipzig, weitere Städte nach Absprache. Foto der Stelle senden, wir melden uns mit Preis und Termin.</p>
+  )}
+  <div class="art-cta-b">
+    <a class="btn btn-main" href="/kernbohrung-rechner/" data-seg={`Ratgeber Rechner ${variant}`}><Icon name="euro" size={18} /> Richtpreis berechnen</a>
+    <a class="btn btn-wa" href={wa} rel="noopener"><Icon name="whatsapp" size={18} /> Foto senden</a>
+  </div>
+</aside>
+<style>
+  .art-cta{margin:1.5rem 0;padding:1rem 1.1rem;border:1px solid var(--line);border-left:4px solid var(--accent,#c4410c);border-radius:10px;background:#fff}
+  .art-cta-t{margin:0 0 .8rem}
+  .art-cta-b{display:flex;flex-wrap:wrap;gap:.6rem}
+  .art-cta-b .btn{min-height:46px}
+</style>
