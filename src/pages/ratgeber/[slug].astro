@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import CtaBand from '../../components/CtaBand.astro';
+import ArtikelCta from '../../components/ArtikelCta.astro';
 import { articles } from '../../data/articles.js';
 import { site } from '../../data/site.js';
 import { artikelBild } from '../../data/kartenbild.js';
@@ -41,6 +42,7 @@ const more = articles.filter((x) => x.slug !== a.slug).slice(0, 3);
     <div class="wrap">
       <article class="prose">
         <div class="callout"><strong>Kurze Antwort</strong>{a.answer}</div>
+        <ArtikelCta variant="oben" />
 
         {a.sections.map((s) => (
           <>
@@ -59,6 +61,8 @@ const more = articles.filter((x) => x.slug !== a.slug).slice(0, 3);
             )}
           </>
         ))}
+
+        <ArtikelCta variant="unten" />
 
         <h2>Häufige Fragen</h2>
         {a.faqs.map(([q, ans]) => (
