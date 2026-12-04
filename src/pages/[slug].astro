@@ -1,4 +1,5 @@
 ---
+import YouTubeVideos from '../components/YouTubeVideos.astro';
 import Base from '../layouts/Base.astro';
 import Rechner from '../components/Rechner.astro';
 import Icon from '../components/Icon.astro';
@@ -158,5 +159,6 @@ const schema = [
     </div>
   </section>
 
+  <YouTubeVideos path={`/${s.slug}/`} />
   <CtaBand />
 </Base>

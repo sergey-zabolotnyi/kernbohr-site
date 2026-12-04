@@ -6,6 +6,8 @@ import Chat from '../components/Chat.astro';
 import Icon from '../components/Icon.astro';
 import { site } from '../data/site.js';
 import { services } from '../data/services.js';
+import { preisMin, preisMax } from '../lib/schema.js';
+import { regeln } from '../data/preisliste.js';
 
 const { title, description, path = '/', schema = [], noindexPage = false } = Astro.props;
 
@@ -16,6 +18,7 @@ const canonical = new URL(path, site.url).href;
 const fullTitle = title.includes(site.company) || title.length + site.company.length + 3 > 62 ? title : `${title} | ${site.company}`;
 
 const ogImage = site.url + '/og-default.jpg';
+const fmtCm = (v) => v.toFixed(2).replace('.', ',');
 const business = {
   '@context': 'https://schema.org',
   '@type': ['LocalBusiness', 'HomeAndConstructionBusiness'],
@@ -25,14 +28,14 @@ const business = {
   url: site.url + '/',
   image: ogImage,
   logo: site.url + '/apple-touch-icon.png',
-  description: 'Kernbohr-Expert in Dresden: Kernbohrung (Ø 20–500 mm, bis 2 m tief), Wanddurchbruch, Betonsägen, Fugenschneiden, Schlitze fräsen und Rückbau. Telefonisch Mo–Sa 7–19 Uhr, Einsätze nach Absprache rund um die Uhr, auch am Wochenende, in Dresden, Leipzig, Sachsen und bundesweit.',
+  description: 'Kernbohr-Expert in Dresden: Kernbohrung (Ø 20–500 mm, bis 2 m tief (bis Ø 250 mm)), Wanddurchbruch, Betonsägen, Fugenschneiden, Schlitze fräsen und Rückbau. Telefonisch Mo–Sa 7–19 Uhr, Einsätze nach Absprache rund um die Uhr, auch am Wochenende, in Dresden, Leipzig, Sachsen und bundesweit.',
   slogan: 'Kernbohrung in Dresden, Einsätze auch nachts und am Wochenende',
   foundingDate: site.founded,
   vatID: site.vatId,
   founder: { '@id': site.url + '/#inhaber' },
   numberOfEmployees: { '@type': 'QuantitativeValue', value: site.employees },
   knowsAbout: ['Kernbohrung', 'Diamantbohren', 'Wanddurchbruch', 'Betonsägen', 'Wandsägen', 'Fugenschneiden', 'Schlitze fräsen in Beton', 'Betonrückbau', 'Wärmepumpe Mauerdurchführung', 'Klimagerät Kernbohrung'],
-  priceRange: '1,20–11,00 € je cm Bohrtiefe (Beton und Stahlbeton), Mindestpreis 250 €',
+  priceRange: `${fmtCm(preisMin)}–${fmtCm(preisMax)} € je cm Bohrtiefe (Beton und Stahlbeton), Mindestpreis ${regeln.mindestpreis} €`,
   currenciesAccepted: 'EUR',
   telephone: site.phoneTel,
   email: site.email,
@@ -63,7 +66,7 @@ const business = {
     closes: '19:00',
   },
   hasMap: site.googleMaps,
-  sameAs: [site.googleMaps],
+  sameAs: [site.googleMaps, site.youtube, ...(site.profile || [])].filter(Boolean),
   geo: { '@type': 'GeoCoordinates', latitude: 51.0180954, longitude: 13.727445 },
   areaServed: [
     ...['Dresden', 'Radebeul', 'Meißen', 'Pirna', 'Freital', 'Heidenau', 'Radeberg', 'Coswig', 'Leipzig', 'Chemnitz', 'Zwickau', 'Bautzen', 'Görlitz', 'Cottbus', 'Berlin'].map((n) => ({ '@type': 'City', name: n })),
@@ -84,7 +87,9 @@ const inhaber = {
   '@id': site.url + '/#inhaber',
   name: site.owner,
   jobTitle: 'Inhaber',
+  url: site.url + '/ueber-uns/',
   worksFor: { '@id': site.url + '/#business' },
+  knowsAbout: ['Kernbohrung', 'Diamantbohren', 'Betonsägen', 'Wanddurchbruch', 'Schlitze fräsen'],
 };
 const website = {
   '@context': 'https://schema.org',
@@ -200,9 +205,9 @@ const nav = [
             <div class="row"><Icon name="pin" size={18} /><span>{site.street}<br />{site.zip} {site.city}</span></div>
             <div class="row"><Icon name="phone" size={18} /><a href={`tel:${site.phoneTel}`}>{site.phoneDisplay}</a></div>
             <div class="row"><Icon name="mail" size={18} /><a href={`mailto:${site.email}`}>{site.email}</a></div>
-            <div class="row"><Icon name="mail" size={18} /><a href={`mailto:${site.emailZweit}`}>{site.emailZweit}</a></div>
             <div class="row"><Icon name="clock" size={18} /><span>Telefon Mo–Sa 7–19 Uhr<br />Einsätze nach Absprache, auch nachts</span></div>
             <a class="review-link" href={site.googleReview} target="_blank" rel="noopener"><Icon name="star" size={16} /> Bewerten Sie uns auf Google</a>
+            {site.youtube && <a class="review-link" href={site.youtube} target="_blank" rel="noopener me"><Icon name="camera" size={16} /> Unsere Videos auf YouTube</a>}
           </div>
         </div>
         <div class="foot-bottom">
@@ -217,7 +222,7 @@ const nav = [
     <nav class="sticky" aria-label="Schnellkontakt">
       <a href={`tel:${site.phoneTel}`}><Icon name="phone" size={18} /> Anrufen</a>
       <a class="s-wa" href={wa} rel="noopener"><Icon name="whatsapp" size={18} /> WhatsApp</a>
-      <a class="s-offer" href="/#kb-rechner"><Icon name="euro" size={18} /> Angebot</a>
+      <a class="s-offer" href="/kernbohrung-rechner/"><Icon name="euro" size={18} /> Angebot</a>
     </nav>
     {umamiId && !noindex && (
       <script is:inline>{`

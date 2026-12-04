@@ -1,4 +1,5 @@
 ---
+import YouTubeVideos from '../../components/YouTubeVideos.astro';
 import Base from '../../layouts/Base.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Gallery from '../../components/Gallery.astro';
@@ -93,5 +94,6 @@ const schema = [
 
   {p.galerien.map((g) => <Gallery ids={g.ids} eyebrow={g.eyebrow} title={g.titel} dark={g.dark} />)}
 
+  <YouTubeVideos path={path} />
   <CtaBand title="Ähnliches Vorhaben?" text="Senden Sie uns Bohrliste, Plan oder ein Foto der Baustelle. Sie erhalten kostenlos ein Angebot." />
 </Base>

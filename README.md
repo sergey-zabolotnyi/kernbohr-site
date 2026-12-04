@@ -82,3 +82,6 @@ Optional gegen doppelte Meldungen: `npx wrangler kv namespace create SEEN` und d
 **Weg B: Cloudflare Email Routing (sofort, aber DNS-Wechsel).** Nur sinnvoll, wenn die MX-Einträge einer Domain bei Cloudflare liegen. Dann Routing-Regel «Send to a Worker» auf `kernbohr-chat` und `FORWARD_TO` setzen. Für info@kernbohr-expert.de selbst nicht ohne Weiteres empfohlen, weil die Mails dann nicht mehr bei Hostia ankommen.
 
 Test: `npm run test:mail`.
+
+## Nach dem Hochladen: IndexNow (Bing, ChatGPT-Suche, Copilot)
+`npm run indexnow` meldet alle Seiten aus `dist/sitemap.xml` sofort an Bing & Co. Nur nach dem Hochladen starten (der Schlüssel `public/<key>.txt` muss online sein). Einzelne Seiten: `npm run indexnow -- /kernbohrung-110-mm/`. Höchstens einmal pro Upload, nicht in Schleife.

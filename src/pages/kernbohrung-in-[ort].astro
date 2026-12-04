@@ -1,4 +1,5 @@
 ---
+import YouTubeVideos from '../components/YouTubeVideos.astro';
 import Base from '../layouts/Base.astro';
 import Rechner from '../components/Rechner.astro';
 import Icon from '../components/Icon.astro';
@@ -9,7 +10,7 @@ import { orte } from '../data/orte.js';
 import { services } from '../data/services.js';
 import HeroPreload from '../components/HeroPreload.astro';
 import { heroStyle } from '../lib/media.js';
-import { crumbSchema, faqSchema } from '../lib/schema.js';
+import { crumbSchema, faqSchema, cmAngebot } from '../lib/schema.js';
 
 export function getStaticPaths() {
   return orte.map((o) => ({ params: { ort: o.slug }, props: { o } }));
@@ -17,8 +18,9 @@ export function getStaticPaths() {
 const { o } = Astro.props;
 const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(`Hallo, ich suche eine Kernbohrung in ${o.name}. Foto der Baustelle sende ich gleich mit.`)}`;
 const path = `/kernbohrung-in-${o.slug}/`;
+const fern = Boolean(o.km); // km ab Dresden (orte.js): außerhalb des 85-€-Umkreises
 const faqs = [
-  [`Was kostet eine Kernbohrung in ${o.name}?`, `Wir rechnen nach Preisliste 2026 je cm Bohrtiefe ab: in Beton und Stahlbeton 1,20 € bis 11,00 € je cm, je nach Durchmesser. Für Mauerwerk erstellen wir ein individuelles Angebot. Dazu kommen Anfahrt und Baustelleneinrichtung (85 € im Umkreis bis ca. 30 km um Dresden). Der Mindestauftragswert liegt bei 250 €.`],
+  [`Was kostet eine Kernbohrung in ${o.name}?`, `Wir rechnen nach Preisliste 2026 je cm Bohrtiefe ab: in Beton und Stahlbeton 1,20 € bis 11,00 € je cm, je nach Durchmesser. Für Mauerwerk erstellen wir ein individuelles Angebot. ${fern ? `${o.name} liegt rund ${o.km} km von Dresden entfernt: Die Anfahrt berechnen wir nach Entfernung und nennen sie vorab im Angebot.` : 'Dazu kommen Anfahrt und Baustelleneinrichtung (85 € im Umkreis bis ca. 30 km um Dresden).'} Der Mindestauftragswert liegt bei 250 €.`],
   ...o.faq,
 ];
 const schema = [
@@ -26,10 +28,13 @@ const schema = [
   {
     '@context': 'https://schema.org',
     '@type': 'Service',
+    '@id': `${site.url}${path}#service`,
+    url: site.url + path,
     serviceType: 'Kernbohrung',
     name: `Kernbohrung in ${o.name}`,
+    offers: cmAngebot(undefined, undefined, fern ? `Preisliste 2026, Beton und Stahlbeton, brutto. Anfahrt nach ${o.name} nach Entfernung, Mindestauftragswert 250 €.` : undefined),
     provider: { '@id': site.url + '/#business' },
-    areaServed: { '@type': 'City', name: o.name },
+    areaServed: { '@type': 'City', name: o.name, containedInPlace: { '@type': 'AdministrativeArea', name: o.name === 'Berlin' ? 'Berlin' : o.name === 'Cottbus' ? 'Brandenburg' : 'Sachsen' } },
     description: o.kurz,
   },
   faqSchema(faqs),
@@ -37,8 +42,8 @@ const schema = [
 const weitere = orte.filter((x) => x.slug !== o.slug);
 ---
 <Base
-  title={`Kernbohrung ${o.name} ab 1,20 €/cm, auch nachts`}
-  description={`Kernbohrung und Wanddurchbruch in ${o.name}: Ø 20–500 mm, bis 2 m tief, Preisliste ab 1,20 € je cm. Telefon Mo–Sa 7–19 Uhr, Einsätze nach Absprache rund um die Uhr.`}
+  title={o.fokus ? `Kernbohrung ${o.name}: ${o.fokus}` : `Kernbohrung ${o.name} ab 1,20 €/cm, auch nachts`}
+  description={o.fokus ? `Kernbohrung in ${o.name}, ca. ${o.km} km ab Dresden: ${o.fokus}. Preisliste ab 1,20 € je cm, Anfahrt nennen wir vorab im Angebot.` : `Kernbohrung und Wanddurchbruch in ${o.name}: Ø 20–500 mm, Preisliste ab 1,20 € je cm. Telefon Mo–Sa 7–19 Uhr, Einsätze nach Absprache rund um die Uhr.`}
   path={path}
   schema={schema}
 >
@@ -98,5 +103,6 @@ const weitere = orte.filter((x) => x.slug !== o.slug);
     </div>
   </section>
 
+  <YouTubeVideos path={path} />
   <CtaBand />
 </Base>

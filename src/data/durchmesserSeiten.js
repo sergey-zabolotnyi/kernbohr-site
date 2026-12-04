@@ -51,6 +51,22 @@ export const durchmesserSeiten = [
     ],
   },
   {
+    mm: 110,
+    kurz: 'Lüftung DN 100 und Leerrohre',
+    hero: 'werk-bohrstaender',
+    intro: 'Ø 110 mm passt zu Lüftungsrohren DN 100 ohne dicke Dämmung und zu Bündeln aus Leer- und Kabelrohren. Für ein Rohr mit 110 mm Außendurchmesser (KG- oder HT-Rohr DN 100) ist Ø 110 mm dagegen zu knapp: Dort braucht die Bohrung Luft.',
+    anwendungen: [
+      ['Lüftung DN 100', 'Rohr-Außendurchmesser rund 100 mm, dazu 5 bis 15 mm Luft. Mit Dämmung wird es mehr, das Maß bitte vom Lüftungsplaner bestätigen lassen.'],
+      ['Leerrohre und Kabelbündel', 'Mehrere Leerrohre für Strom, Netzwerk oder PV-Leitungen gemeinsam durch eine Bohrung, anschließend abgedichtet.'],
+      ['Rohr mit 110 mm Außen-Ø', 'KG- oder HT-Rohr DN 100 hat einen Außendurchmesser von 110 mm. Dafür sind rund 122 bis 132 mm üblich, siehe <a href="/kernbohrung-125-mm/">Kernbohrung 125 mm</a>. Mit Ringraumdichtung gilt das Bohrmaß des Dichtungsherstellers.'],
+    ],
+    tipp: 'Verwechseln Sie nicht Rohrmaß und Bohrmaß: Für ein Rohr mit 110 mm Außendurchmesser bohren wir größer. Nennen Sie uns das Rohr oder senden Sie ein Foto mit Maßband.',
+    faq: [
+      ['Passt ein 110er Rohr durch eine Kernbohrung mit 110 mm?', 'Nein, das ist zu knapp. Ein KG- oder HT-Rohr DN 100 hat 110 mm Außendurchmesser. Üblich sind Bohrungen von rund 122 bis 132 mm, mit Ringraumdichtung nach Angabe des Dichtungsherstellers.'],
+      ['Wofür ist Ø 110 mm geeignet?', 'Für Lüftungsrohre DN 100 ohne dicke Dämmung, für Bündel aus Leer- und Kabelrohren und für Leitungen, deren Außenmaß inklusive Dämmung unter rund 100 mm liegt.'],
+    ],
+  },
+  {
     mm: 125,
     kurz: 'Abwasser DN 100 und Lüftung',
     hero: 'werk-wand-125',
@@ -74,12 +90,28 @@ export const durchmesserSeiten = [
     anwendungen: [
       ['Wärmepumpe', 'Leitungen, Kabel und Dämmung gehen oft durch Ø 100 bis 200 mm. Hersteller und Mauerkasten entscheiden.'],
       ['Lüftung DN 125 bis DN 150', 'Rohr-Außendurchmesser plus Dämmung bestimmen das Maß. Bestätigung durch den Lüftungsplaner einholen.'],
-      ['Abluft und Dunstabzug', 'Für Abluftrohr DN 125 reicht Ø 150 mm. Für DN 150 sind Ø 160 bis 165 mm üblich.'],
+      ['Abluft und Dunstabzug', 'Für Abluftrohr DN 125 sind Ø 130 bis 135 mm üblich, mit Mauerkasten nach Herstellerangabe oft Ø 150 bis 162 mm. Für DN 150 sind Ø 160 bis 165 mm üblich.'],
     ],
     tipp: 'Preisstufe beachten: Bis Ø 151 mm gilt die günstigere Stufe, ab Ø 152 mm die nächste. Passt Ihr Bauteil auch durch 150 mm, spart das Geld. Prüfen Sie das aber mit Maßband und Herstellerangabe, nicht nach Gefühl.',
     faq: [
       ['Warum ist Ø 150 mm günstiger als Ø 152 mm?', 'Unsere Preisliste staffelt nach Durchmesser. Ø 132 bis 151 mm bilden eine Stufe, ab Ø 152 mm beginnt die nächste. Die genauen Preise je cm sehen Sie in der Tabelle auf dieser Seite.'],
       ['Reicht Ø 150 mm für eine Wärmepumpe?', 'Das hängt vom Gerät ab. Je nach Hersteller sind Ø 100 bis 200 mm üblich. Maßgeblich sind die Herstellerangabe und der Mauerkasten. Schicken Sie uns ein Foto, wir beraten.'],
+    ],
+  },
+  {
+    mm: 160,
+    kurz: 'Lüftung DN 150 und Dunstabzug DN 150',
+    hero: 'werk-bohrkrone-152',
+    intro: 'Ø 160 mm ist ein typisches Maß für Lüftungs- und Abluftrohre DN 150, etwa bei Wohnraumlüftung oder Dunstabzugshauben mit großem Abluftrohr. Für Rohre mit 160 mm Außendurchmesser (KG-Rohr DN 150) bohren wir größer.',
+    anwendungen: [
+      ['Abluft und Dunstabzug DN 150', 'Für Abluftrohr DN 150 sind Ø 160 bis 165 mm üblich. Mit Mauerkasten gilt die Herstellerangabe.'],
+      ['Wohnraumlüftung DN 150', 'Rohr-Außendurchmesser plus Dämmung bestimmen das Maß, bitte vom Lüftungsplaner bestätigen lassen.'],
+      ['Rohr mit 160 mm Außen-Ø', 'KG-Rohr DN 150 hat 160 mm Außendurchmesser. Mit 5 bis 15 mm Luft ergeben sich rund 165 bis 175 mm, mit Ringraumdichtung gilt das Bohrmaß des Dichtungsherstellers.'],
+    ],
+    tipp: 'Bei Abluft nach außen planen wir ein leichtes Gefälle nach außen ein, damit kein Kondenswasser ins Haus läuft.',
+    faq: [
+      ['Welche Bohrung brauche ich für eine Dunstabzugshaube mit DN 150?', 'Für Abluftrohr DN 150 sind Ø 160 bis 165 mm üblich. Wird ein Mauerkasten eingesetzt, gilt dessen Herstellerangabe.'],
+      ['Passt ein KG-Rohr DN 150 durch eine Bohrung mit 160 mm?', 'Nein. KG-Rohr DN 150 hat 160 mm Außendurchmesser und braucht Luft, üblich sind rund 165 bis 175 mm. Mit Ringraumdichtung gilt das Bohrmaß des Dichtungsherstellers.'],
     ],
   },
   {
@@ -94,8 +126,40 @@ export const durchmesserSeiten = [
     ],
     tipp: 'Bei großen Durchmessern sollte vorab geklärt sein, ob Bewehrung getroffen wird und ob das Bauteil tragend ist. Im Zweifel erst Statiker fragen.',
     faq: [
-      ['Wie tief kann eine Ø-200-mm-Bohrung gehen?', 'Wir bohren bis zu 2 m tief. Bei großen Durchmessern und Tiefen planen wir Wasser, Strom und Ständer vorab mit Ihnen ab.'],
+      ['Wie tief kann eine Ø-200-mm-Bohrung gehen?', 'Wir bohren bis zu 2 m tief (bis Ø 250 mm). Bei großen Durchmessern und Tiefen planen wir Wasser, Strom und Ständer vorab mit Ihnen ab.'],
       ['Darf ich in eine tragende Wand mit 200 mm bohren?', 'Bei tragenden Bauteilen ist eine statische Prüfung erforderlich. Das klären Sie bitte vorab mit dem Statiker. Wir sprechen uns gern mit ihm ab.'],
+    ],
+  },
+  {
+    mm: 250,
+    kurz: 'Große Lüftungs- und Abluftleitungen',
+    hero: 'werk-oeffnung-schiene',
+    intro: 'Ø 250 mm nutzen Haustechnik und Gewerbe für große Lüftungs- und Abluftleitungen und für Bündel aus vielen Leer- und Kabelrohren. Bis Ø 250 mm bohren wir bis 2 m tief.',
+    anwendungen: [
+      ['Lüftung DN 200 mit Dämmung', 'Rohr-Außendurchmesser rund 200 mm plus Dämmung. Das genaue Maß bitte vom Lüftungsplaner bestätigen lassen.'],
+      ['Leerrohr- und Kabelbündel', 'Viele Leitungen gemeinsam durch eine Wand oder Decke, etwa bei Ladeinfrastruktur oder Technikräumen.'],
+      ['Dicke Bauteile', 'Bis Ø 250 mm bohren wir bis 2 m tief, zum Beispiel durch Fundamente oder massive Außenwände.'],
+    ],
+    tipp: 'Große Bohrungen in Decken und tragenden Wänden vorab mit Statiker oder Bauleitung abstimmen. Bei Serien lohnt eine Bohrliste: ein Angebot, ein Termin.',
+    faq: [
+      ['Wie tief kann eine Bohrung mit Ø 250 mm sein?', 'Bis Ø 250 mm bohren wir bis 2 m tief. Bei großen Tiefen planen wir Wasser, Strom und Standplatz für den Bohrständer vorab mit Ihnen.'],
+      ['Brauche ich für eine Bohrung mit 250 mm einen Statiker?', 'Bei tragenden Wänden und Decken sollte die Öffnung vorab mit Statiker oder Bauleitung abgestimmt werden. Bei nichttragenden Bauteilen ist das meist nicht nötig. Im Zweifel fragen Sie uns, wir sagen Ihnen, welche Angaben wir brauchen.'],
+    ],
+  },
+  {
+    mm: 300,
+    kurz: 'Große Durchführungen für Lüftung und Rohre',
+    hero: 'werk-oeffnung-schiene',
+    intro: 'Ø 300 mm ist eine große Kernbohrung für Lüftungsleitungen, Rohre und Leitungsbündel in Gewerbe, Technikräumen und Bestandsgebäuden. Bohrtiefe und Ablauf stimmen wir bei diesem Durchmesser vorab mit Ihnen ab.',
+    anwendungen: [
+      ['Lüftung und Abluft DN 250', 'Rohr-Außendurchmesser rund 250 mm plus Dämmung oder Luft. Das Maß bitte vom Lüftungsplaner bestätigen lassen.'],
+      ['Große Rohre', 'Für Rohre mit großem Außendurchmesser gilt: Außen-Ø plus Luft oder das Bohrmaß des Dichtungsherstellers.'],
+      ['Leitungsbündel', 'Viele Kabel- und Leerrohre gemeinsam durch eine Öffnung, etwa in Technikräumen oder bei Ladeinfrastruktur.'],
+    ],
+    tipp: 'Bei Ø 300 mm sind Statik, Standplatz für den Bohrständer und Wasserführung wichtig. Senden Sie uns Plan oder Fotos, wir klären die Ausführung vor dem Termin.',
+    faq: [
+      ['Wie tief kann eine Bohrung mit Ø 300 mm sein?', 'Bis Ø 250 mm bohren wir bis 2 m tief. Bei Ø 300 mm stimmen wir die mögliche Tiefe vorab mit Ihnen ab, abhängig von Bauteil und Zugang.'],
+      ['Kann man Ø 300 mm auch über Kopf in eine Decke bohren?', 'Ja, Überkopfbohrungen sind möglich, mit Zuschlag laut Preisliste. Bei Decken klären wir Statik, Absicherung darunter und Wasserführung vorab.'],
     ],
   },
 ];

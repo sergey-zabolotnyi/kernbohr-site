@@ -1,8 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import { site } from '../data/site.js';
+import { youtubeVideos } from '../data/youtube.js';
 const chat = !!import.meta.env.PUBLIC_CHAT_URL;
 const analytics = !!import.meta.env.PUBLIC_UMAMI_ID;
+const youtube = youtubeVideos.length > 0;
 ---
 <Base title="Datenschutzerklärung | Kernbohr-Expert" description="Datenschutzerklärung von Kernbohr-Expert, Dresden: Welche Daten beim Besuch dieser Website verarbeitet werden und welche Rechte Sie haben." path="/datenschutzerklaerung/">
   <section>
@@ -20,9 +22,9 @@ const analytics = !!import.meta.env.PUBLIC_UMAMI_ID;
 
       <h2>4. Cookies und Tracking</h2>
       {analytics ? (
-        <p>Diese Website setzt keine Cookies und verwendet keine Marketing-Tools. Es werden keine Schriftarten, Karten oder Videos von Drittanbietern geladen. Zur Reichweitenmessung nutzen wir den datenschutzfreundlichen Dienst Umami ohne Cookies und ohne Speicherung von Informationen auf Ihrem Gerät. Erfasst werden nur anonyme Nutzungsdaten, etwa die aufgerufene Seite, die Herkunft, Gerätetyp und Browser sowie die Anzahl der Klicks auf Telefon-, WhatsApp- und E-Mail-Links und auf den Rechner. Ihre IP-Adresse wird nicht gespeichert und es erfolgt kein seitenübergreifendes Tracking. Rechtsgrundlage ist unser berechtigtes Interesse an der Verbesserung unseres Angebots (Art. 6 Abs. 1 lit. f DSGVO).</p>
+        <p>Diese Website setzt keine Cookies und verwendet keine Marketing-Tools. Es werden keine Schriftarten, Karten oder Videos von Drittanbietern geladen{youtube ? ' (Ausnahme: YouTube-Videos erst nach Ihrem Klick, siehe Abschnitt 5d)' : ''}. Zur Reichweitenmessung nutzen wir den datenschutzfreundlichen Dienst Umami ohne Cookies und ohne Speicherung von Informationen auf Ihrem Gerät. Erfasst werden nur anonyme Nutzungsdaten, etwa die aufgerufene Seite, die Herkunft, Gerätetyp und Browser sowie die Anzahl der Klicks auf Telefon-, WhatsApp- und E-Mail-Links und auf den Rechner. Ihre IP-Adresse wird nicht gespeichert und es erfolgt kein seitenübergreifendes Tracking. Rechtsgrundlage ist unser berechtigtes Interesse an der Verbesserung unseres Angebots (Art. 6 Abs. 1 lit. f DSGVO).</p>
       ) : (
-        <p>Diese Website setzt keine Cookies und verwendet keine Analyse- oder Marketing-Tools. Es werden keine Schriftarten, Karten oder Videos von Drittanbietern geladen.</p>
+        <p>Diese Website setzt keine Cookies und verwendet keine Analyse- oder Marketing-Tools. Es werden keine Schriftarten, Karten oder Videos von Drittanbietern geladen{youtube ? ' (Ausnahme: YouTube-Videos erst nach Ihrem Klick, siehe Abschnitt 5d)' : ''}.</p>
       )}
 
       <h2>5. Kontaktaufnahme</h2>
@@ -38,6 +40,10 @@ const analytics = !!import.meta.env.PUBLIC_UMAMI_ID;
 
       <h2 id="mail-sortierung">5c. Sortierung eingehender E-Mails</h2>
       <p>E-Mails an unsere Geschäftsadresse werden automatisiert vorsortiert, damit dringende Anfragen schneller bearbeitet werden. Dazu werden Absender, Betreff und Inhalt der Nachricht über einen Server bei Cloudflare, Inc. (USA) an den KI-Anbieter Groq, Inc. (USA) übermittelt, der die Nachricht einordnet. Anschließend wird dem Inhaber eine kurze Zusammenfassung der Nachricht über einen Messenger-Dienst auf sein Mobilgerät zugestellt. Die Verarbeitung dient der zeitnahen Beantwortung Ihrer Anfrage; Rechtsgrundlage ist unser berechtigtes Interesse (Art. 6 Abs. 1 lit. f DSGVO) an einer effizienten Bearbeitung von Geschäftsanfragen. Bitte senden Sie uns keine sensiblen Daten per E-Mail. Sie können der Verarbeitung jederzeit widersprechen (Kontakt siehe Abschnitt 2).</p>
+      {youtube && (<>
+        <h2 id="youtube">5d. Eingebettete YouTube-Videos</h2>
+        <p>Auf einigen Seiten zeigen wir Videos aus unserem YouTube-Kanal. Anbieter ist die Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Wir nutzen den erweiterten Datenschutzmodus (youtube-nocookie.com) und eine Zwei-Klick-Lösung: Beim Seitenaufruf sehen Sie nur ein Vorschaubild, das auf unserem eigenen Server liegt. Erst wenn Sie auf „Abspielen“ klicken, wird der Player von YouTube geladen. Dabei werden Ihre IP-Adresse und technische Daten Ihres Browsers an Google übermittelt; Google kann dabei Cookies bzw. ähnliche Technologien einsetzen und Daten auch in die USA übertragen (Grundlage: EU-US Data Privacy Framework). Rechtsgrundlage ist Ihre Einwilligung durch den Klick (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG), die Sie jederzeit für die Zukunft widerrufen können, indem Sie die Seite neu laden. Weitere Informationen: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Datenschutzerklärung von Google</a>.</p>
+      </>)}
       <h2>6. Ihre Rechte</h2>
       <p>Sie haben das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch (Art. 21 DSGVO).</p>
 

@@ -34,10 +34,11 @@ AddCharset UTF-8 .txt .json .xml .html
 </IfModule>
 
 # Sicherheits-Header (nur wenn mod_headers aktiv ist, sonst wird der Block ignoriert)
-# HSTS bewusst mit kurzer Laufzeit (5 Minuten); nach erfolgreichem Test auf 31536000 (1 Jahr) erhöhen.
+# HSTS: Test mit 5 Minuten war erfolgreich (Dez. 2026), jetzt 1 Jahr.
 # Content-Security-Policy folgt später zuerst im Report-Only-Modus, weil eine strenge Policy Chat/Skripte brechen kann.
 <IfModule mod_headers.c>
-  Header always set Strict-Transport-Security "max-age=300"
+  # 1 Jahr (vorher 300 s zum Testen). Ohne includeSubDomains, solange nicht alle Subdomains (z. B. Mail/Webmail des Hosters) HTTPS haben.
+  Header always set Strict-Transport-Security "max-age=31536000"
   Header always set X-Content-Type-Options "nosniff"
   Header always set X-Frame-Options "SAMEORIGIN"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
@@ -49,3 +50,6 @@ AddCharset UTF-8 .txt .json .xml .html
 
 # Eigene 404-Seite
 ErrorDocument 404 /404.html
+
+# Web-App-Manifest mit korrektem Typ
+AddType application/manifest+json .webmanifest

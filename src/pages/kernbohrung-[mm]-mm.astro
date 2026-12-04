@@ -1,11 +1,12 @@
 ---
+import YouTubeVideos from '../components/YouTubeVideos.astro';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import CtaBand from '../components/CtaBand.astro';
 import HeroPreload from '../components/HeroPreload.astro';
 import { heroStyle } from '../lib/media.js';
-import { crumbSchema, faqSchema } from '../lib/schema.js';
+import { crumbSchema, faqSchema, durchmesserService } from '../lib/schema.js';
 import { projekte } from '../data/projekte.js';
 import { durchmesserSeiten } from '../data/durchmesserSeiten.js';
 import { satz, berechne, eur, regeln } from '../data/preisliste.js';
@@ -35,6 +36,7 @@ const title = `Kernbohrung ${d.mm} mm: Kosten und Anwendung`;
 const description = `Kernbohrung Ø ${d.mm} mm in Dresden: ${eur(beton)}/cm in Beton und Stahlbeton. Anwendung, Beispielpreise, Richtpreis-Rechner. Kernbohr-Expert.`;
 const schema = [
   crumbSchema([['Bohrdurchmesser', '/bohrdurchmesser/'], [`Ø ${d.mm} mm`, `/kernbohrung-${d.mm}-mm/`]]),
+  durchmesserService(d.mm, description),
   faqSchema(faqs),
 ];
 ---
@@ -66,7 +68,7 @@ const schema = [
             <tr><th>Preis in Mauerwerk</th><td>individuelles Angebot</td></tr>
             <tr><th>Anfahrt und Baustelleneinrichtung</th><td>{eur(regeln.anfahrt)} (Umkreis bis ca. 30 km um Dresden)</td></tr>
             <tr><th>Mindestauftragswert</th><td>{eur(regeln.mindestpreis)}</td></tr>
-            <tr><th>Bohrtiefe</th><td>bis 2 m</td></tr>
+            <tr><th>Bohrtiefe</th><td>{d.mm <= regeln.maxTiefeBisDurchmesser ? 'bis 2 m' : 'nach Absprache (bis 2 m gilt bis Ø 250 mm)'}</td></tr>
           </tbody>
         </table>
       </div>
@@ -96,7 +98,7 @@ const schema = [
       <h2>Wofür passt Ø {d.mm} mm?</h2>
       <div class="cards">
         {d.anwendungen.map(([t, p]) => (
-          <div class="card"><h3>{t}</h3><p>{p}</p></div>
+          <div class="card"><h3>{t}</h3><p set:html={p} /></div>
         ))}
       </div>
       <div class="callout"><strong>Tipp</strong> {d.tipp}</div>
@@ -128,5 +130,6 @@ const schema = [
     </div>
   </section>
 
+  <YouTubeVideos path={`/kernbohrung-${d.mm}-mm/`} />
   <CtaBand title="Foto senden, Angebot erhalten" text="Schicken Sie uns ein Foto der Bohrstelle mit Maßband. Wir nennen Ihnen Durchmesser und Preis, kostenlos und unverbindlich." />
 </Base>
