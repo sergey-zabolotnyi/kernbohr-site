@@ -1,0 +1,142 @@
+---
+// YouTube-Videos zur aktuellen Seite (Daten: src/data/youtube.js).
+// Zwei-Klick-Lösung: Erst nach Klick lädt der Player von youtube-nocookie.com. Vorher keine Verbindung zu Google.
+// VideoObject-Schema mit embedUrl wird direkt hier ausgegeben (JSON-LD im <body> ist zulässig).
+import { site } from '../data/site.js';
+import { videosFuer, videosAnzeige, ytWatch } from '../data/youtube.js';
+import Icon from './Icon.astro';
+
+const { path, title = 'Im Video: so arbeiten wir', soft = false } = Astro.props;
+const eigene = videosFuer(path);
+const videos = videosAnzeige(path);
+const hoch = videos.length > 0 && videos.every((v) => v.format === 'hoch');
+
+const schema = eigene.map((v) => ({
+  '@context': 'https://schema.org',
+  '@type': 'VideoObject',
+  name: v.titel,
+  description: v.beschreibung,
+  thumbnailUrl: site.url + v.poster,
+  uploadDate: `${v.datum}T12:00:00+01:00`,
+  ...(v.dauer ? { duration: v.dauer } : {}),
+  embedUrl: `https://www.youtube-nocookie.com/embed/${v.id}`,
+  url: ytWatch(v.id),
+  inLanguage: 'de-DE',
+  publisher: { '@id': site.url + '/#business' },
+  ...(v.transkript ? { transcript: v.transkript } : {}),
+  ...(v.kapitel?.length
+    ? {
+        hasPart: v.kapitel.map(([zeit, name], i) => {
+          const sek = (t) => t.split(':').reduce((a, x) => a * 60 + Number(x), 0);
+          const next = v.kapitel[i + 1];
+          return {
+            '@type': 'Clip',
+            name,
+            startOffset: sek(zeit),
+            ...(next ? { endOffset: sek(next[0]) } : {}),
+            url: `${ytWatch(v.id)}&t=${sek(zeit)}s`,
+          };
+        }),
+      }
+    : {}),
+}));
+---
+{videos.length > 0 && (
+  <section class={soft ? 'soft yt-sec' : 'yt-sec'}>
+    <div class:list={['wrap', 'yt-wrap', { hoch }]}>
+      <div class="yt-intro">
+        <span class="eyebrow">Video</span>
+        <h2>{title}</h2>
+        <p>Echte Baustellen, kurz gezeigt. Für Ihren Preis genügen Durchmesser, Wandstärke und Anzahl der Bohrungen.</p>
+        <div class="yt-btns">
+          <a class="btn btn-main" href="/kernbohrung-rechner/"><Icon name="euro" size={18} /> Richtpreis berechnen</a>
+          {site.youtube && <a class="btn btn-line" href={site.youtube} target="_blank" rel="noopener me">Alle Videos auf YouTube</a>}
+        </div>
+      </div>
+      <div class="yt-list">
+        {videos.map((v) => (
+          <figure class="yt">
+            <div class:list={['yt-frame', { hoch: v.format === 'hoch' }]} data-yt={v.id}>
+              <img src={v.poster} width={v.format === 'hoch' ? 720 : 1280} height={v.format === 'hoch' ? 1280 : 720} alt={`Vorschaubild: ${v.titel}`} loading="lazy" decoding="async" />
+              <button type="button" class="yt-play" aria-label={`Video abspielen: ${v.titel}`}>
+                <svg viewBox="0 0 68 48" width="60" height="42" aria-hidden="true"><rect width="68" height="48" rx="12" fill="#c2410c"/><path d="M27 15v18l16-9z" fill="#fff"/></svg>
+              </button>
+              <p class="yt-note">Beim Abspielen wird eine Verbindung zu YouTube (Google) hergestellt. <a href="/datenschutzerklaerung/#youtube">Datenschutz</a></p>
+            </div>
+            <figcaption>
+              <strong>{v.titel}</strong>
+              <span>{v.beschreibung}</span>
+              {v.kapitel?.length > 0 && (
+                <ol class="yt-kap">{v.kapitel.map(([z, n]) => <li><time>{z}</time> {n}</li>)}</ol>
+              )}
+              {v.transkript && (
+                <details class="yt-tr"><summary>Was im Video gezeigt wird (Text)</summary><p>{v.transkript}</p></details>
+              )}
+              <a class="yt-link" href={ytWatch(v.id)} target="_blank" rel="noopener">Auf YouTube ansehen <Icon name="arrow" size={15} /></a>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+    {schema.map((j) => <script type="application/ld+json" set:html={JSON.stringify(j)} />)}
+  </section>
+)}
+
+<style>
+  /* Links Einleitung mit Handlungsaufforderung, rechts die Videos. Funktioniert mit 1 bis 3 Shorts ohne leere Kacheln. */
+  .yt-wrap{display:grid;gap:1.6rem}
+  .yt-intro h2{margin-bottom:.7rem}
+  .yt-intro p{color:var(--muted);font-size:1.08rem;max-width:38ch}
+  .yt-btns{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.2rem}
+  .yt-list{display:grid;gap:1.4rem}
+  .yt-wrap.hoch .yt-list{display:flex;gap:1.2rem}
+  .yt-wrap.hoch .yt{flex:0 1 240px;min-width:0}
+  .yt{margin:0}
+  @media (min-width:861px){
+    .yt-wrap{grid-template-columns:minmax(260px,330px) 1fr;column-gap:3.5rem;align-items:center}
+    .yt-btns{flex-direction:column;align-items:flex-start}
+  }
+  /* Mobil: Shorts als waagerechte Leiste zum Wischen */
+  @media (max-width:860px){
+    .yt-wrap.hoch .yt-list{overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;margin:0 -20px;padding:0 20px .6rem;scrollbar-width:thin}
+    .yt-wrap.hoch .yt{flex:0 0 min(64%,240px);scroll-snap-align:start}
+    .yt-btns .btn{flex:1 1 auto}
+  }
+  .yt-frame{position:relative;aspect-ratio:16/9;border-radius:var(--radius);overflow:hidden;background:var(--graphite)}
+  .yt-frame.hoch{aspect-ratio:9/16}
+  /* iframe entsteht erst per Skript und hat kein Astro-Scope-Attribut: daher :global */
+  .yt-frame img,.yt-frame :global(iframe){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+  .yt-play{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(180deg,rgba(20,24,28,0) 45%,rgba(20,24,28,.6));border:0;cursor:pointer;transition:background .15s}
+  .yt-play svg{transition:transform .15s}
+  .yt-play:hover svg,.yt-play:focus-visible svg{transform:scale(1.08)}
+  .yt-play:hover svg rect,.yt-play:focus-visible svg rect{fill:var(--accent-d)}
+  .yt-play:focus-visible{outline:3px solid var(--accent-l);outline-offset:-3px}
+  .yt-note{position:absolute;left:0;right:0;bottom:0;margin:0;padding:.4rem .6rem;font-size:.7rem;line-height:1.3;color:rgba(255,255,255,.88);background:rgba(20,24,28,.72)}
+  .yt-note a{color:#fff}
+  .yt figcaption{display:grid;gap:.3rem;padding-top:.75rem}
+  .yt figcaption strong{font:700 1.15rem/1.15 var(--font-head)}
+  .yt figcaption>span{color:var(--muted);font-size:.9rem;line-height:1.45}
+  .yt-kap{margin:.3rem 0 0;padding-left:1.2rem;font-size:.9rem}
+  .yt-kap time{font-variant-numeric:tabular-nums;font-weight:700;margin-right:.3rem}
+  .yt-tr summary{cursor:pointer;font-weight:700;font-size:.92rem}
+  .yt-tr p{margin:.5rem 0 0;color:var(--muted);font-size:.9rem}
+  .yt-link{display:inline-flex;align-items:center;gap:.35rem;color:var(--accent-d);font-weight:700;font-size:.92rem;text-decoration:none;margin-top:.15rem}
+  .yt-link:hover{text-decoration:underline}
+</style>
+
+<script>
+  // Zwei-Klick-Lösung: Player erst nach Klick laden (als Modul gebündelt, läuft auf jeder Seite mit diesem Baustein).
+  document.querySelectorAll<HTMLElement>('.yt-frame[data-yt]').forEach((f) => {
+    const b = f.querySelector<HTMLButtonElement>('.yt-play');
+    b?.addEventListener('click', () => {
+      const i = document.createElement('iframe');
+      i.src = `https://www.youtube-nocookie.com/embed/${f.dataset.yt}?autoplay=1&rel=0&playsinline=1`;
+      i.title = b.getAttribute('aria-label') || 'YouTube-Video';
+      i.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+      i.allowFullscreen = true;
+      i.referrerPolicy = 'strict-origin-when-cross-origin'; // YouTube verlangt einen Referrer, sonst Fehler 153
+      f.replaceChildren(i);
+      (window as any).kbTrack?.('YouTube abspielen');
+    });
+  });
+</script>

@@ -15,7 +15,7 @@ export function getStaticPaths() {
   return articles.map((a) => ({ params: { slug: a.slug }, props: { a } }));
 }
 // TEMPORÄR aus: Prüfvermerk erst anzeigen, wenn der Inhaber die Texte geprüft hat (auf true setzen).
-const zeigePruefvermerk = false;
+const zeigePruefvermerk = true; // Inhaber hat zugestimmt (04.12.2026): Name als Autor/Prüfer sichtbar, passend zum Article-Schema
 const { a } = Astro.props;
 const date = new Date(a.date).toLocaleDateString('de-DE', { day: '2-digit', month: 'long', year: 'numeric' });
 const more = articles.filter((x) => x.slug !== a.slug).slice(0, 3);
@@ -24,7 +24,7 @@ const more = articles.filter((x) => x.slug !== a.slug).slice(0, 3);
   title={a.title}
   description={a.description}
   path={`/ratgeber/${a.slug}/`}
-  schema={[crumbSchema([['Ratgeber', '/ratgeber/'], [a.title, `/ratgeber/${a.slug}/`]]), articleSchema(a), faqSchema(a.faqs)]}
+  schema={[crumbSchema([['Ratgeber', '/ratgeber/'], [a.title, `/ratgeber/${a.slug}/`]]), articleSchema(a, artikelBild[a.slug] || 'werk-durchfuehrung-decke'), faqSchema(a.faqs)]}
 >
   <Breadcrumbs items={[['Ratgeber', '/ratgeber/'], [a.title]]} />
   <HeroPreload slot="head" id={artikelBild[a.slug] || 'werk-durchfuehrung-decke'} />
@@ -33,7 +33,7 @@ const more = articles.filter((x) => x.slug !== a.slug).slice(0, 3);
       <div>
         <span class="eyebrow"><Icon name={a.icon} size={18} /> Ratgeber</span>
         <h1>{a.h1}</h1>
-        <p class="lead byline">{zeigePruefvermerk && <>Geprüft von {site.owner} </>}<span class="pill pill-ok">Stand: {date}</span></p>
+        <p class="lead byline">{zeigePruefvermerk && (a.autor ? <>Gastbeitrag von {a.autor.url ? <a href={a.autor.url}>{a.autor.name}</a> : a.autor.name} · </> : <>Fachlich geprüft von <a href="/ueber-uns/">{site.owner}</a>, Inhaber, seit 2006 am Bau · </>)}<span class="pill pill-ok">Stand: {date}</span></p>
       </div>
     </div>
   </section>

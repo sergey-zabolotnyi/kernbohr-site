@@ -78,7 +78,7 @@ export const gewerbeSeiten = [
     eyebrow: 'Für Bauunternehmen und Gewerbe',
     lead: 'Wenn Ihre Gewerke Durchführungen brauchen, bohren wir nach Bohrliste und Plan: sauber, in Serie und mit nachvollziehbarer Dokumentation.',
     hero: 'werk-bohrstaender',
-    kurzgesagt: 'Wir bohren Ø 20 bis 500 mm, bis 2 m tief, in Beton, Stahlbeton, Ziegelmauerwerk und Naturstein, nass oder trocken, in allen Lagen. Für Serienbohrungen erstellen wir nach Bohrliste ein Angebot. Wasser bringen wir bei Bedarf selbst mit.',
+    kurzgesagt: 'Wir bohren Ø 20 bis 500 mm, bis 2 m tief (bis Ø 250 mm), in Beton, Stahlbeton, Ziegelmauerwerk und Naturstein, nass oder trocken, in allen Lagen. Für Serienbohrungen erstellen wir nach Bohrliste ein Angebot. Wasser bringen wir bei Bedarf selbst mit.',
     typisch: [
       'Durchführungen für Elektro, Sanitär, Heizung und Lüftung',
       'Serienbohrungen mit gleichen oder wechselnden Durchmessern',

@@ -393,7 +393,7 @@ export const articles = [
     h1: 'Betonbohrung in Dresden: Welches Verfahren passt?',
     description: 'Betonbohrung in Dresden: Wann reicht der Bohrhammer, wann braucht es eine Kernbohrung oder Wandsäge? Durchmesser, Staub, Kosten und Auswahlhilfe vom Fachbetrieb.',
     short: 'Bohrhammer, Kernbohrung oder Wandsäge: Das passende Verfahren für Ihre Öffnung.',
-    answer: `Für kleine Dübellöcher genügt bei einer Betonbohrung ein Bohrhammer. Sobald eine saubere, runde Öffnung für Rohre, Kabel oder Lüftung nötig ist, ist die Kernbohrung mit diamantbesetzter Krone das passende Verfahren: Ø 20 bis 500 mm, bis 2 m Tiefe, staubarm und erschütterungsarm. Für große, eckige Öffnungen setzt man die Wandsäge ein.`,
+    answer: `Für kleine Dübellöcher genügt bei einer Betonbohrung ein Bohrhammer. Sobald eine saubere, runde Öffnung für Rohre, Kabel oder Lüftung nötig ist, ist die Kernbohrung mit diamantbesetzter Krone das passende Verfahren: Ø 20 bis 500 mm, bis 2 m Tiefe (bis Ø 250 mm), staubarm und erschütterungsarm. Für große, eckige Öffnungen setzt man die Wandsäge ein.`,
     sections: [
       { h: 'Drei Verfahren im Überblick', table: {
         head: ['Verfahren', 'Typischer Einsatz', 'Ergebnis'],
@@ -418,7 +418,7 @@ export const articles = [
     faqs: [
       ['Ist Betonbohrung dasselbe wie Kernbohrung?', 'Betonbohrung ist der Oberbegriff für Bohrungen in Beton. Die Kernbohrung ist das Verfahren mit Diamantkrone für runde, saubere Öffnungen größerer Durchmesser.'],
       ['Wann reicht ein Bohrhammer nicht aus?', 'Bei größeren Durchmessern, Stahlbeton mit Bewehrung und überall dort, wo Erschütterungen und Ausbrüche vermieden werden sollen, ist eine Kernbohrung die bessere Wahl.'],
-      ['Wie groß kann eine Betonbohrung werden?', 'Wir bohren Ø 20 bis 500 mm, bis zu 2 m tief. Größere Durchmesser auf Anfrage.'],
+      ['Wie groß kann eine Betonbohrung werden?', 'Wir bohren Ø 20 bis 500 mm, bis zu 2 m tief (bis Ø 250 mm). Größere Durchmesser auf Anfrage.'],
       ['Machen Sie auch Betonbohrungen über Kopf und in Wohnungen?', 'Ja, horizontal, vertikal und über Kopf, in bewohnten Gebäuden staubarm im Nassverfahren, auf Wunsch mit Wassersauger.'],
     ],
   },
@@ -497,12 +497,12 @@ export const articles = [
       ] },
       { h: 'So läuft der Termin ab', ol: [
         'Foto der Stelle mit Maßband senden, wir nennen Durchmesser und Preis',
-        'Bohrstelle gemeinsam markieren und prüfen, ob dort Leitungen verlaufen',
+        'Bohrstelle vom Statiker markieren und freigeben lassen (er prüft vorab Leitungen und Bewehrung)',
         'Küche abdecken, nass und staubarm bohren (auf Wunsch mit Wassersauger)',
         'Aufräumen, Übergabe der sauberen Küche',
       ] },
       { h: 'Was kostet der Durchbruch?', p: [
-        'Eine Bohrung für die Dunstabzugshaube ist eine normale Kernbohrung. Maßgeblich sind Durchmesser, Wandstärke und Material. Als Beispiel: Ø 132 mm, 36 cm Mauerwerk kosten nach Preisliste ' + eur(berechne({ d: 132, tiefe: 36, material: 'mauerwerk' }).total) + ' brutto inklusive Anfahrt und Pilotbohrung (Mindestauftragswert ' + eur(regeln.mindestpreis) + '). Ihren Richtpreis rechnen Sie im <a href="/kernbohrung-rechner/">Kernbohr-Rechner</a> aus.',
+        'Eine Bohrung für die Dunstabzugshaube ist eine normale Kernbohrung. Maßgeblich sind Durchmesser, Wandstärke und Material. Als Beispiel: Ø 132 mm, 36 cm Beton kosten nach Preisliste ' + eur(berechne({ d: 132, tiefe: 36 }).total) + ' brutto inklusive Anfahrt und Pilotbohrung (Mindestauftragswert ' + eur(regeln.mindestpreis) + '). Ihren Richtpreis rechnen Sie im <a href="/kernbohrung-rechner/">Kernbohr-Rechner</a> aus.',
       ] },
       { h: 'Brauche ich eine Genehmigung?', p: [
         'In Mietwohnungen und Eigentümergemeinschaften klären Sie vorab die Zustimmung. Bei tragenden Wänden und Fassaden ist Rücksprache wichtig, bei denkmalgeschützten Gebäuden mit der Denkmalschutzbehörde.',
@@ -544,7 +544,7 @@ export const articles = [
         'Strom vor Ort, Wasser nach Absprache',
       ] },
       { h: 'Was kostet die Durchführung?', p: [
-        'Die Bohrung wird wie jede Kernbohrung nach Durchmesser, Wandstärke und Material berechnet. Beispiel: Ø 152 mm, 36 cm Mauerwerk kosten nach Preisliste ' + eur(berechne({ d: 152, tiefe: 36, material: 'mauerwerk' }).total) + ' brutto inklusive Anfahrt und Pilotbohrung. Ihren Richtpreis rechnen Sie im <a href="/kernbohrung-rechner/">Kernbohr-Rechner</a> aus.',
+        'Die Bohrung wird wie jede Kernbohrung nach Durchmesser, Wandstärke und Material berechnet. Beispiel: Ø 152 mm, 36 cm Beton kosten nach Preisliste ' + eur(berechne({ d: 152, tiefe: 36 }).total) + ' brutto inklusive Anfahrt und Pilotbohrung. Ihren Richtpreis rechnen Sie im <a href="/kernbohrung-rechner/">Kernbohr-Rechner</a> aus.',
       ] },
     ],
     faqs: [

@@ -106,6 +106,21 @@ if (fs.existsSync(path.join(dist, 'firmendaten.json'))) {
   if (j.preisliste?.mindestpreisJeAuftrag !== 250 || j.preisliste?.anfahrt !== 85) err('firmendaten.json', 'Mindestpreis/Anfahrt weichen ab');
   if (j.preisliste?.staffel?.length !== 15) err('firmendaten.json', 'Staffel unvollständig');
 }
+// YouTube-Einträge (src/data/youtube.js): Pflichtfelder, lokales Vorschaubild, Zielseiten vorhanden
+{
+  const { youtubeVideos } = await import('../src/data/youtube.js');
+  for (const v of youtubeVideos) {
+    const f = `youtube.js [${v.id || '?'}]`;
+    if (!/^[\w-]{11}$/.test(v.id || '')) err(f, 'id ist keine gültige YouTube-ID');
+    for (const k of ['titel', 'beschreibung', 'datum', 'poster']) if (!v[k]) err(f, `${k} fehlt`);
+    if (v.datum && !/^\d{4}-\d{2}-\d{2}$/.test(v.datum)) err(f, 'datum muss JJJJ-MM-TT sein');
+    if (v.dauer && !/^PT(\d+H)?(\d+M)?(\d+S)?$/.test(v.dauer)) err(f, 'dauer muss ISO 8601 sein, z. B. PT1M24S');
+    if (v.poster && !fs.existsSync(path.join('public', v.poster))) err(f, `Vorschaubild fehlt: public${v.poster}`);
+    if (!v.seiten?.length) err(f, 'seiten leer: Video erscheint nirgends');
+    for (const p of v.seiten || []) if (!exists(p)) err(f, `Seite existiert nicht: ${p}`);
+    if (!v.transkript) warn(f, 'kein Transkript: für Google/KI-Suche empfohlen');
+  }
+}
 
 console.log(`\n${pages.length} Seiten geprüft.`);
 if (warns.length) console.log('\nHINWEISE (' + warns.length + '):\n- ' + warns.join('\n- '));
