@@ -13,7 +13,7 @@ export function GET() {
     adresse: { strasse: site.street, plz: site.zip, ort: site.city, bundesland: site.region, land: 'DE' },
     kontakt: { telefon: site.phoneTel, whatsapp: site.whatsapp, email: site.email },
     telefonzeiten: 'Montag bis Samstag, 7 bis 19 Uhr',
-    einsatzzeiten: 'Nach Absprache rund um die Uhr, auch abends, nachts, am Wochenende und an Feiertagen',
+    einsatzzeiten: 'Nach Absprache auch abends, nachts, am Wochenende und an Feiertagen',
     auftraege: 'Jeder Auftrag willkommen, vom einzelnen Loch bis zum Großprojekt. Bei größeren Aufträgen individuelle Konditionen nach Absprache.',
     website: { entwicklung: site.webdesign.name, url: site.webdesign.url },
     gegruendet: site.founded,
