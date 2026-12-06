@@ -28,7 +28,7 @@ const faqs = pick.map((p) => allFaqs.find(([q]) => q.startsWith(p))).filter(Bool
 const chat = !!import.meta.env.PUBLIC_CHAT_URL;
 const kerniPunkte = [
   ['clock', 'Antworten rund um die Uhr', 'Auch auf Englisch, Rumänisch, Russisch und Italienisch.'],
-  ['euro', 'Richtpreis in Sekunden', 'Transparent mit allen Positionen, passend zu Ihrer Bohrung.'],
+  ['euro', 'Richtpreis sofort', 'Transparent mit allen Positionen, passend zu Ihrer Bohrung.'],
   ['check', 'PDF-Angebot mit einem Klick', 'Wird in Ihrem Browser erstellt, dabei werden keine Daten übertragen.'],
   ['camera', 'Anfrage in zwei Minuten', 'Foto anhängen, Angaben prüfen und senden. Herr Salcutan ruft Sie in der Telefonzeit (' + site.phoneHours + ') zurück.'],
   ['shield', 'Sie behalten die Kontrolle', 'Es wird nichts ohne Ihre Bestätigung gesendet. Richtpreise sind unverbindlich, verbindlich ist erst unser Angebot.'],
@@ -42,7 +42,7 @@ const neueste = [...projekte].sort((a, b) => (b.datum ?? b.veroeffentlicht).loca
 ---
 <Base
   title="Kernbohrung Dresden ab 1,20 €/cm | Kernbohr-Expert"
-  description="Kernbohrung und Wanddurchbruch in Dresden und Sachsen: Ø 20–500 mm, bis 2 m tief (bis Ø 250 mm), Preisliste ab 1,20 € je cm. Einsätze auch nachts nach Absprache."
+  description="Kernbohrung und Wanddurchbruch in Dresden und Sachsen: Ø 20–500 mm, bis 2 m tief (bis Ø 250 mm), Preisliste ab 1,20 € je cm. Termine nach Absprache."
   path="/"
   schema={[videoSchema({ id: 'hero-kernbohr-schiene', caption: 'Kernbohrung mit Hilti-Kernbohrgerät auf Schiene', alt: 'Kurzvideo: Kernbohrgerät auf Führungsschiene bohrt eine Öffnung in eine Betonwand' }), faqSchema(faqs), howToSchema('Kernbohrung beauftragen und ausführen lassen', prozess.map((s) => [s.t, s.d]))]}
 >
@@ -63,7 +63,7 @@ const neueste = [...projekte].sort((a, b) => (b.datum ?? b.veroeffentlicht).loca
         <ul class="hero-points" tabindex="0" aria-label="Kernpunkte">
           <li><Icon name="calendar" size={18} /> Inhaber seit 2006 am Bau</li>
           <li><Icon name="shield" size={18} /> Betriebshaftpflicht versichert</li>
-          <li><Icon name="map" size={18} /> Bundesweit im Einsatz</li>
+          <li><Icon name="map" size={18} /> Sachsen, bundesweit nach Absprache</li>
         </ul>
       </div>
       
@@ -75,13 +75,13 @@ const neueste = [...projekte].sort((a, b) => (b.datum ?? b.veroeffentlicht).loca
       <div><Icon name="drill" size={30} /><span>Ø 20–500 mm<small>bis 2 m Tiefe, auch über Kopf</small></span></div>
       <div><Icon name="drop" size={30} /><span>Staubarm<small>nass, mit Absaugung, aufgeräumt übergeben</small></span></div>
       <div><Icon name="home" size={30} /><span>Bewohnte Gebäude<small>lärm- und vibrationsarm</small></span></div>
-      <div><Icon name="clock" size={30} /><span>Auch nachts<small>nach Absprache, auch am Wochenende</small></span></div>
+      <div><Icon name="clock" size={30} /><span>Termine nach Absprache<small>auch abends und am Wochenende</small></span></div>
     </div>
   </section>
 
   <section class="segmente" aria-label="Für wen wir arbeiten">
     <div class="wrap seg-row">
-      <a href="#kb-rechner" data-seg="Privat"><Icon name="home" size={22} /><span>Privat<small>Richtpreis in Sekunden</small></span></a>
+      <a href="#kb-rechner" data-seg="Privat"><Icon name="home" size={22} /><span>Privat<small>Richtpreis sofort</small></span></a>
       <a href="/gewerbe/kernbohrung-haustechnik/" data-seg="Handwerker"><Icon name="drill" size={22} /><span>Handwerker &amp; Monteure<small>Elektro, Sanitär, Heizung</small></span></a>
       <a href="/gewerbe/" data-seg="Bauunternehmen"><Icon name="building" size={22} /><span>Bauunternehmen<small>Bohrliste, Rahmenkonditionen</small></span></a>
     </div>

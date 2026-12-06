@@ -26,7 +26,7 @@ Adresse: ${site.street}, ${site.zip} ${site.city}
 Telefon und WhatsApp: ${site.phoneDisplay}
 E-Mail: ${site.email}
 Umsatzsteuer-ID: ${site.vatId}
-Telefonische Erreichbarkeit: Montag bis Samstag, 7 bis 19 Uhr (Nachrichten per WhatsApp oder E-Mail jederzeit). Einsätze nach Absprache rund um die Uhr, auch abends, nachts, am Wochenende und an Feiertagen, soweit Ruhezeiten, Lärmschutz und Hausordnung das zulassen.
+Telefonische Erreichbarkeit: Montag bis Samstag, 7 bis 19 Uhr (Nachrichten per WhatsApp oder E-Mail jederzeit). Einsätze nach Absprache auch abends, nachts, am Wochenende und an Feiertagen, soweit Ruhezeiten, Lärmschutz und Hausordnung das zulassen.
 
 ## Aufträge und Konditionen
 Kernbohr-Expert freut sich über jeden Auftrag, vom einzelnen Loch bis zum Großprojekt. Bei größeren Aufträgen (viele Bohrungen, Betonsägen, Schlitze, Rückbau, Rahmenverträge) sind individuelle Konditionen nach Absprache möglich. Anfragen mit Plan, Bohrliste oder Foto an ${site.email} oder per WhatsApp ${site.phoneDisplay}.

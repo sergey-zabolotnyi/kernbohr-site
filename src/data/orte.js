@@ -29,7 +29,7 @@ export const orte = [
       ['Gewerbe und Industrie', 'Für Gewerbe- und Industrieobjekte im Raum Pirna und Heidenau bohren wir größere Durchmesser und tiefe Bohrungen.'],
     ],
     faq: [
-      ['Arbeiten Sie in Pirna auch an Wochenenden?', 'Ja, nach Absprache. Einsätze sind rund um die Uhr möglich, telefonisch erreichen Sie uns Mo–Sa 7–19 Uhr. Ob Arbeiten am Wochenende möglich sind, hängt vom Objekt und von den Ruhezeiten ab, wir klären das vorab mit Ihnen.'],
+      ['Arbeiten Sie in Pirna auch an Wochenenden?', 'Ja, nach Absprache. Einsätze sind auch abends, nachts und am Wochenende möglich, telefonisch erreichen Sie uns Mo–Sa 7–19 Uhr. Ob Arbeiten am Wochenende möglich sind, hängt vom Objekt und von den Ruhezeiten ab, wir klären das vorab mit Ihnen.'],
       ['Wie bohren Sie in Sandstein?', 'Mit diamantbesetzten Bohrkronen im Nassverfahren. Wir prüfen vorab Material und Wandstärke anhand Ihrer Fotos.'],
     ],
   },
