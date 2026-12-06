@@ -19,6 +19,11 @@ RedirectMatch 301 ^/hallo-welt/?$ /
 AddDefaultCharset UTF-8
 AddCharset UTF-8 .txt .json .xml .html
 
+# Kompression für Text-Dateien (schnellere Ladezeit, besonders mobil). Ohne mod_deflate wird der Block ignoriert.
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/xml application/json application/javascript text/javascript image/svg+xml application/manifest+json
+</IfModule>
+
 # Browser-Cache für statische Dateien (Bilder, Videos, Skripte, Schriften)
 <IfModule mod_expires.c>
   ExpiresActive On
@@ -27,6 +32,8 @@ AddCharset UTF-8 .txt .json .xml .html
   ExpiresByType image/png "access plus 1 year"
   ExpiresByType image/svg+xml "access plus 1 year"
   ExpiresByType video/mp4 "access plus 1 year"
+  ExpiresByType video/webm "access plus 1 year"
+  ExpiresByType image/x-icon "access plus 1 year"
   ExpiresByType font/woff2 "access plus 1 year"
   ExpiresByType text/css "access plus 1 year"
   ExpiresByType application/javascript "access plus 1 year"
