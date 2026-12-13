@@ -41,21 +41,21 @@ const andere = gewerbeSeiten.filter((x) => x.slug !== p.slug);
       <article class="prose wide">
         <div class="callout"><strong>Kurz gesagt</strong>{p.kurzgesagt}</div>
 
-        <h2>Typische Aufträge</h2>
+        <h2>Welche Aufträge übernehmen wir typischerweise?</h2>
         <ul class="checks">
           {p.typisch.map((t) => <li><Icon name="check" size={18} /><span>{t}</span></li>)}
         </ul>
 
-        <h2>Das brauchen wir für Ihr Angebot</h2>
+        <h2>Was brauchen wir für Ihr Angebot?</h2>
         <ul>
           {p.brauchen.map((t) => <li>{t}</li>)}
         </ul>
         <p>Senden Sie die Unterlagen per E-Mail an <a href={`mailto:${site.email}`}>{site.email}</a> oder nutzen Sie das <a href="/gewerbe/#anfrage-gewerbe">Projektformular</a>.</p>
 
-        <h2>Einsatz im laufenden Betrieb, nachts und am Wochenende</h2>
+        <h2>Ist ein Einsatz im laufenden Betrieb, nachts oder am Wochenende möglich?</h2>
         <p>{p.betrieb}</p>
 
-        <h2>Dokumentation und Zusammenarbeit</h2>
+        <h2>Wie dokumentieren wir und arbeiten mit der Bauleitung zusammen?</h2>
         <p>Wir arbeiten nach Plänen und Markierungen. Statik, Bewehrung und Leitungsfreiheit klären Auftraggeber, Bauleitung und Statiker, bei Bedarf stimmen wir uns direkt ab. Bautagebuch, Tages- und Regieberichte, Fotodokumentation und Mengennachweise führen wir in dem Format, das Ihr Auftraggeber braucht. Eine Betriebshaftpflichtversicherung besteht, der Nachweis folgt auf Anfrage. Mindestauftragswert: {eur(regeln.mindestpreis)} je Auftrag.</p>
         <p>Mehr zur Leistung: <a href={p.dienst.href}>{p.dienst.name}</a>. Preise: <a href="/preise/">Preisliste</a> und <a href="/kernbohrung-rechner/">Kernbohr-Rechner</a>.</p>
 
