@@ -1,4 +1,8 @@
 // Inhalte der Leistungsseiten (Basis: bisherige Texte des Inhabers). [ ] = bitte bestätigen.
+import { berechne, eur, regeln, staffel } from './preisliste.js';
+
+const abPreis = eur(Math.min(...staffel.map((x) => x[2])));
+const wp = berechne({ d: 150, tiefe: 36 }).total;
 const areas = 'Dresden, Pirna, Radebeul, Meißen, Leipzig, Sachsen; Berlin und bundesweit für größere Projekte';
 
 export const services = [
@@ -10,6 +14,7 @@ export const services = [
     description: 'Kernbohrung und Betonbohrung in Dresden: Ø 20–500 mm, in Beton, Stahlbeton und Mauerwerk. Staubarm, Preisliste online, kostenloses Angebot.',
     h1: 'Kernbohrung und Betonbohrung in Dresden und Sachsen',
     intro: 'Betonbohrung nach Maß: Wir bohren präzise in Beton, Stahlbeton, Mauerwerk und Naturstein, staubarm und erschütterungsarm, in allen Lagen. Ideal für Elektro-, Sanitär-, Lüftungs- und Heizungsinstallationen.',
+    antwort: `Kernbohr-Expert bohrt in Dresden, Leipzig und ganz Sachsen runde Öffnungen von Ø 20 bis 500 mm in Beton, Stahlbeton und Mauerwerk, bis 2 m Tiefe (bis Ø 250 mm). Die Preise stehen offen in der Preisliste: ab ${abPreis} je cm Bohrtiefe, Anfahrt ${eur(regeln.anfahrt)}, Mindestauftragswert ${eur(regeln.mindestpreis)}. Für Mauerwerk erstellen wir ein individuelles Angebot.`,
     facts: [
       ['Durchmesser', '20–500 mm, größere Durchmesser auf Anfrage'],
       ['Bohrtiefe', 'bis 2 m (bis Ø 250 mm)'],
@@ -41,6 +46,7 @@ export const services = [
     description: 'Wand- und Deckendurchbrüche, auch tragend mit Statik-Zusammenarbeit, in Dresden, Leipzig und bundesweit. Für Umbau, Sanierung und Grundrissänderung.',
     h1: 'Wanddurchbruch und statische Öffnungen',
     intro: 'Für neue Raumlösungen oder Nutzungsänderungen schaffen wir gezielt Wand- und Deckendurchbrüche, auf Wunsch mit statischer Prüfung und Absicherung in Zusammenarbeit mit Architekten und Statikern.',
+    antwort: 'Ein Wanddurchbruch entsteht in Dresden und Sachsen je nach Form als Kernbohrung (rund, Ø 20 bis 500 mm) oder mit der Wandsäge auf Führungsschiene (eckig, zum Beispiel für Türen). Bei tragenden Wänden und Decken ist vorab eine statische Prüfung durch einen Statiker nötig, wir arbeiten nur an freigegebenen Punkten. Runde Durchbrüche berechnen Sie über die Preisliste, eckige Öffnungen bieten wir nach Foto oder Maßen individuell an.',
     facts: [
       ['Einsatz', 'Umbau, Sanierung, Grundrissänderung, Öffnungen für Türen, Fenster und Versorgungsleitungen'],
       ['Materialien', 'Mauerwerk, Beton, Stahlbeton'],
@@ -59,6 +65,7 @@ export const services = [
     description: 'Betonsägen und Wandsägen für Wand- und Deckenöffnungen in Dresden, Leipzig und Sachsen. Betonschneiden mit exakten Schnitten, geräusch- und vibrationsarm.',
     h1: 'Betonsägen und Wandsägen in Dresden und Sachsen',
     intro: 'Mit der Wandsäge auf Führungsschiene (Betonschneiden) entstehen exakte, gerade Schnitte für Öffnungen und Rückbau, geräusch- und vibrationsarm und mit wirksamem Staubschutz.',
+    antwort: 'Beim Betonsägen läuft die Diamant-Wandsäge auf einer Führungsschiene und schneidet Beton, Stahlbeton oder Mauerwerk in geraden Schnitten für Türen, Fenster und Deckenöffnungen. Das geschieht geräusch- und vibrationsarm mit wirksamem Staubschutz, auch in bewohnten Gebäuden. Den Preis nennen wir nach Foto oder Maßen, er hängt von Schnittlänge, Tiefe, Material und Zugang ab.',
     facts: [
       ['Einsatz', 'Wandöffnungen, Deckenöffnungen, Teilrückbau von Innenwänden'],
       ['Materialien', 'Beton, Stahlbeton, Mauerwerk'],
@@ -80,6 +87,7 @@ export const services = [
     description: 'Fugenschneiden in Beton für Dehn- und Trennfugen in Dresden, Leipzig und Sachsen. Saubere Schnitte, schnelle Terminvergabe.',
     h1: 'Fugenschneiden in Dresden und Sachsen',
     intro: 'Mit dem Fugenschneiden setzen wir Dehn-, Scheinfugen und Trennschnitte in Bodenplatten und Flächen, damit der Beton kontrolliert arbeiten kann und keine wilden Risse entstehen.',
+    antwort: 'Beim Fugenschneiden setzen wir Dehn-, Schein- und Trennfugen in Bodenplatten, Hallenböden und Garagenzufahrten, damit der Beton kontrolliert dort reißt, wo die Fuge liegt. Fugen werden meist kurz nach dem Aushärten geschnitten, den Zeitpunkt klären wir mit Ihnen. Der Preis hängt von Fugenlänge, Schnitttiefe und Zugang ab, ein Angebot erhalten Sie nach Maßen oder Foto.',
     facts: [
       ['Einsatz', 'Dehnfugen, Scheinfugen, Trennschnitte'],
       ['Untergründe', 'Beton und Stahlbeton'],
@@ -99,6 +107,7 @@ export const services = [
     description: 'Präzises Fräsen von Schlitzen in Beton und Stahlbeton für Elektro-, Wasser- und Heizungsinstallationen in Dresden, Leipzig und Sachsen. Staubarm und zeitsparend.',
     h1: 'Schlitze in Beton fräsen',
     intro: 'Für Elektro-, Wasser- oder Heizungsleitungen fräsen wir exakte und saubere Schlitze in Beton und Stahlbeton, ganz nach Plan, staubarm, präzise und zeitsparend, ideal für Sanierungen und Neubauten.',
+    antwort: 'Mit der Schlitzfräse fräsen wir exakte Schlitze für Elektro-, Wasser- und Heizungsleitungen in Beton und Stahlbeton, statt sie mit Hammer und Meißel zu stemmen. Das ist genauer und belastet Wand und Putz weniger, den Staub halten wir mit Absaugung und Abdecken gering. Bei tragenden Wänden sind Tiefe und Breite begrenzt, das klärt vorab ein Statiker.',
     facts: [
       ['Einsatz', 'Elektro-, Wasser- und Heizungsleitungen, vorbereitende Rückbauarbeiten'],
       ['Materialien', 'Beton, Stahlbeton, Mauerwerk'],
@@ -118,6 +127,7 @@ export const services = [
     description: 'Selektiver Rückbau und Teilabbrüche im Bestand, staubarm und lärmreduziert, auch bei laufendem Betrieb. Dresden, Sachsen und bundesweit.',
     h1: 'Rückbau und Teilabbrüche',
     intro: 'Selektiver Rückbau von Innen- und Außenbereichen, ideal für Umbauten im Bestand oder Entkernungen. Staubarm und lärmreduziert, auch bei laufendem Betrieb oder in bewohnten Objekten.',
+    antwort: 'Beim selektiven Rückbau entfernen wir gezielt Wand- oder Deckenteile im Bestand, zum Beispiel bei Umbau oder Entkernung, staubarm und lärmreduziert, auch in bewohnten Objekten oder bei laufendem Betrieb. Senden Sie uns Fotos oder Pläne der Stelle, dann erhalten Sie ein kostenloses Angebot.',
     facts: [
       ['Einsatz', 'Umbauten im Bestand, Entkernung, Teilrückbau von Wänden'],
       ['Besonderheit', 'Staubarme, lärmreduzierte Durchführung bei laufendem Betrieb'],
@@ -136,6 +146,7 @@ export const services = [
     description: 'Saubere Kernbohrung für Wärmepumpen und Klimageräte in Dresden, Pirna, Radebeul, Meißen und Leipzig. Staubarm, verbindliches Angebot nach Foto.',
     h1: 'Kernbohrung für Wärmepumpe und Klimaanlage',
     intro: 'Für Wärmepumpe, Split- oder Multisplit-Klimagerät braucht Ihr Haus eine saubere Durchführung durch die Außenwand. Wir bohren passend, damit Kältemittel-, Strom- und Kondensatleitungen sicher nach draußen geführt werden.',
+    antwort: `Für Wärmepumpe oder Klimagerät bohren wir in Dresden, Pirna, Radebeul, Meißen und Leipzig eine saubere Durchführung durch die Außenwand für Kältemittel-, Strom- und Kondensatleitungen. Eine Standardbohrung dauert wenige Minuten bis etwa eine Stunde inklusive Aufbau, der Bereich wird staubarm bearbeitet und aufgeräumt übergeben. Beispiel: Ø 150 mm durch 36 cm Beton kostet ${eur(wp)} brutto inklusive Anfahrt. Den passenden Durchmesser nennen wir nach Datenblatt oder Foto.`,
     facts: [
       ['Durchmesser', '60–82 mm bei Klimageräten, 100–200 mm bei Wärmepumpen (je nach Hersteller)'],
       ['Materialien', 'Beton, Stahlbeton, Ziegel, Kalksandstein, Porenbeton'],
@@ -158,6 +169,7 @@ export const services = [
     description: 'Kernbohrung für die Dunstabzugshaube in Dresden: üblich Ø 125 mm (DN 125) oder 150 mm (DN 150), sauber gebohrt mit Gefälle nach außen. Jetzt anfragen.',
     h1: 'Wanddurchbruch für die Dunstabzugshaube',
     intro: 'Eine Abluft-Dunstabzugshaube braucht einen Durchbruch nach draußen. Mit der Kernbohrung entsteht ein exakt runder, glatter Durchbruch ohne Risse und ohne großen Schutt.',
+    antwort: 'Für die Abluft-Dunstabzugshaube bohren wir in Dresden einen runden Durchbruch nach draußen, üblich ist ein Abluftrohr DN 125 oder DN 150. Wir bohren etwas größer für Mauerkasten oder Futterrohr und mit Gefälle nach außen. Bei Mietwohnungen und Eigentümergemeinschaften klären Sie vorher die Zustimmung, bei tragenden Wänden die Rücksprache.',
     facts: [
       ['Typische Durchmesser', '125 mm (DN 125) oder 150 mm (DN 150), je nach Haube'],
       ['Materialien', 'Mauerwerk, Beton, Stahlbeton'],
@@ -178,6 +190,7 @@ export const services = [
     description: 'Kernbohrungen für Kaminanschluss, Abwasser, Lüftung und Sanitär in Dresden, Pirna, Radebeul, Meißen, Leipzig. Präzise, sauber, mit kostenlosem Angebot.',
     h1: 'Kernbohrung für Kamin- und Sanitäranschlüsse',
     intro: 'Ob Ofenrohr zum Schornstein, Abwasserrohr, Lüftung oder Wasserleitung: Wir schaffen präzise Durchführungen in Wänden und Decken.',
+    antwort: 'Für Kaminofen, Abwasser, Lüftung und Wasserleitung bohren wir präzise Durchführungen in Wände und Decken, für Ofenrohre sind 130 bis 200 mm Durchmesser üblich. Den Anschluss an einen Schornstein muss der Bezirksschornsteinfeger abnehmen, das klären Sie vorab. Bohrungen über Kopf sind möglich, bitte bei der Anfrage angeben.',
     facts: [
       ['Durchmesser', '130–200 mm für Ofenrohranschlüsse, 50–125 mm für Abwasser und Sanitär'],
       ['Materialien', 'Ziegel, Kalksandstein, Beton, Stahlbeton, Schornsteinmauerwerk'],
@@ -199,6 +212,7 @@ export const services = [
     description: 'Kernbohrung und Betonsägen nachts, am Wochenende und an Feiertagen in Dresden, Leipzig und Sachsen. Einsätze nach Absprache, Angebot per WhatsApp.',
     h1: 'Kernbohrung nachts und am Wochenende',
     intro: 'Wenn der Termin drängt: Unsere Einsätze sind nach Absprache auch außerhalb der Geschäftszeiten möglich: Wir fahren auch abends, nachts, am Wochenende und an Feiertagen zu Ihnen, soweit das am Objekt zulässig ist. Telefonisch erreichen Sie uns Montag bis Samstag von 7 bis 19 Uhr. In Dresden, Sachsen und bei größeren Projekten bundesweit.',
+    antwort: `Kernbohrungen und Betonsägen sind nach Absprache auch abends, nachts, am Wochenende und an Feiertagen möglich, soweit das am Objekt zulässig ist. Telefonisch erreichen Sie uns Montag bis Samstag von 7 bis 19 Uhr. Zuschlag auf den Bohrpreis: nachts (23 bis 6 Uhr) ${Math.round(regeln.zuschlagNacht * 100)} %, samstags, sonntags und an Feiertagen ${Math.round(regeln.zuschlagWochenende * 100)} %. Nach Absprache sind wir oft schon am nächsten Tag vor Ort.`,
     facts: [
       ['Telefon', 'Montag bis Samstag, 7 bis 19 Uhr. Nachrichten per WhatsApp oder E-Mail jederzeit'],
       ['Einsatzzeiten', 'Nach Absprache: abends, nachts, an Wochenenden und Feiertagen'],

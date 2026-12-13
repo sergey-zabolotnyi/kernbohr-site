@@ -37,7 +37,7 @@ const schema = [
     name: s.name,
     url: `${site.url}/${s.slug}/`,
     areaServed: [{ '@type': 'City', name: 'Dresden' }, { '@type': 'AdministrativeArea', name: 'Sachsen' }, { '@type': 'Country', name: 'Deutschland' }],
-    description: s.description,
+    description: s.antwort || s.description,
     ...(preisAngebot(s.slug) ? { offers: preisAngebot(s.slug) } : {}),
   },
   faqSchema(s.faqs),
@@ -64,6 +64,7 @@ const schema = [
 
   <section>
     <div class="wrap">
+      {s.antwort && <div class="callout"><strong>Kurze Antwort</strong>{s.antwort}</div>}
       <span class="eyebrow">Auf einen Blick</span>
       <h2>Das Wichtigste zu {s.name}</h2>
       <div class="table-scroll" tabindex="0" role="group" aria-label="Tabelle (seitlich scrollbar)">
