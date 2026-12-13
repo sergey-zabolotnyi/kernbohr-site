@@ -67,7 +67,7 @@ const weitere = orte.filter((x) => x.slug !== o.slug);
     <div class="wrap">
       <div class="callout"><strong>Kurze Antwort</strong> {o.kurz}</div>
       <span class="eyebrow">Aufträge in {o.name}</span>
-      <h2>Typische Bohrungen in {o.name}</h2>
+      <h2>Welche Bohrungen sind in {o.name} typisch?</h2>
       <div class="cards">
         {o.typisch.map(([t, d]) => (
           <div class="card"><h3>{t}</h3><p>{d}</p></div>
@@ -94,7 +94,7 @@ const weitere = orte.filter((x) => x.slug !== o.slug);
   <section>
     <div class="wrap">
       <span class="eyebrow">Weitere Orte</span>
-      <h2>Wir arbeiten auch hier</h2>
+      <h2>In welchen weiteren Orten arbeiten wir?</h2>
       <ul class="chips">
         {weitere.map((x) => <li><a href={`/kernbohrung-in-${x.slug}/`}>{x.name}</a></li>)}
         <li><a href="/einsatzgebiet/">Alle Einsatzgebiete</a></li>
