@@ -8,7 +8,7 @@ const { kompakt = false } = Astro.props;
       <a href={p.url} target="_blank" rel={kompakt ? 'noopener nofollow' : 'noopener'} aria-label={`${p.name}, ${p.ort} (Website öffnet in neuem Tab)`}>
         <span class="partner-logo">
           {p.logo ? (
-            <img src={p.logo} alt="" width={p.w} height={p.h} loading="lazy" decoding="async" />
+            <img src={p.logo} alt={`Logo ${p.name}`} width={p.w} height={p.h} loading="lazy" decoding="async" />
           ) : (
             <span class="partner-text" aria-hidden="true">{p.kurz}</span>
           )}
