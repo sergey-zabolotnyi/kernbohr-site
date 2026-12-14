@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import { staffel, eur } from '../data/preisliste.js';
 import Rechner from '../components/Rechner.astro';
 import Icon from '../components/Icon.astro';
 import Photo from '../components/Photo.astro';
@@ -39,6 +40,7 @@ const anwendungen = services.filter((s) => s.group === 'Anwendung');
 const hasPhoto = !!image('werk-wand-gross');
 
 const neueste = [...projekte].sort((a, b) => (b.datum ?? b.veroeffentlicht).localeCompare(a.datum ?? a.veroeffentlicht)).slice(0, 3);
+const abPreis = eur(Math.min(...staffel.map((x) => x[2])));
 ---
 <Base
   title="Kernbohrung Dresden ab 1,20 €/cm | Kernbohr-Expert"
@@ -55,7 +57,7 @@ const neueste = [...projekte].sort((a, b) => (b.datum ?? b.veroeffentlicht).loca
       <div>
         <span class="eyebrow">Kernbohr-Expert · Dresden</span>
         <h1>Kernbohrung &amp; Wanddurchbruch in Dresden und Sachsen</h1>
-        <p class="lead">Kernbohr-Expert führt <a href="/kernbohrung/">Kernbohrungen</a> und <a href="/wanddurchbruch/">Wanddurchbrüche</a> in Dresden, <a href="/kernbohrung-in-leipzig/">Leipzig</a> und ganz Sachsen aus, bundesweit nach Absprache: Ø 20 bis 500 mm, bis 2 m Tiefe (bis Ø 250 mm), in Beton, <a href="/kernbohrung-beton-stahlbeton/">Stahlbeton</a> und Mauerwerk. Für Bauunternehmen und Haustechnik auch nach Bohrliste und im Nacht- oder Wochenendfenster.</p>
+        <p class="lead">Kernbohr-Expert führt <a href="/kernbohrung/">Kernbohrungen</a> und <a href="/wanddurchbruch/">Wanddurchbrüche</a> in Dresden, <a href="/kernbohrung-in-leipzig/">Leipzig</a> und ganz Sachsen aus, bundesweit nach Absprache: Ø 20 bis 500 mm, bis 2 m Tiefe (bis Ø 250 mm), in Beton, <a href="/kernbohrung-beton-stahlbeton/">Stahlbeton</a> und Mauerwerk. Für Bauunternehmen und Haustechnik auch nach Bohrliste und im Nacht- oder Wochenendfenster. Die Preise stehen offen in der Preisliste: ab {abPreis} je cm Bohrtiefe.</p>
         <div class="btns">
           <a class="btn btn-main" href="#kb-rechner"><Icon name="euro" size={20} /> Richtpreis berechnen</a>
           <a class="btn btn-wa" href={wa} rel="noopener"><Icon name="whatsapp" size={20} /> Foto senden</a>
@@ -90,7 +92,7 @@ const neueste = [...projekte].sort((a, b) => (b.datum ?? b.veroeffentlicht).loca
   <section>
     <div class="wrap">
       <span class="eyebrow">Leistungen</span>
-      <h2>Kernbohrung, Wanddurchbruch und Betonsägen in Dresden</h2>
+      <h2>Welche Leistungen bietet Kernbohr-Expert in Dresden?</h2>
       <p class="lead">Von der einzelnen Leitungsdurchführung bis zum Rückbau: Betonbearbeitung aus einer Hand, staubarm und erschütterungsarm.</p>
       <div class="cards">
         {leistungen.map((s) => (
@@ -129,7 +131,7 @@ const neueste = [...projekte].sort((a, b) => (b.datum ?? b.veroeffentlicht).loca
     <section>
       <div class="wrap">
         <span class="eyebrow">Aktuelle Einsätze</span>
-        <h2>Zuletzt für Kunden in Dresden und Umgebung</h2>
+        <h2>Welche Aufträge haben wir zuletzt in Dresden und Umgebung ausgeführt?</h2>
         <p class="lead">Echte Baustellen der letzten Wochen, mit Fotos und Eckdaten.</p>
         <div class="projekte">{neueste.map((p) => <ProjektCard p={p} />)}</div>
         <p><a class="btn btn-line" href="/referenzen/">Alle Referenzen ansehen</a></p>
@@ -140,7 +142,7 @@ const neueste = [...projekte].sort((a, b) => (b.datum ?? b.veroeffentlicht).loca
   <section>
     <div class="wrap">
       <span class="eyebrow">Kundenstimmen</span>
-      <h2>Das sagen unsere Kunden auf Google</h2>
+      <h2>Was sagen Kunden bei Google über Kernbohr-Expert?</h2>
       <Bewertungen />
     </div>
   </section>
@@ -148,7 +150,7 @@ const neueste = [...projekte].sort((a, b) => (b.datum ?? b.veroeffentlicht).loca
   <section class="soft">
     <div class="wrap">
       <span class="eyebrow">Partner und Auftraggeber</span>
-      <h2>Diese Firmen vertrauen auf uns</h2>
+      <h2>Welche Firmen vertrauen auf Kernbohr-Expert?</h2>
       <p class="lead">Bauunternehmen, Dachdecker, Elektrobetriebe und Planungsbüros setzen bei Kernbohrungen und Schlitzfräsarbeiten auf Kernbohr-Expert.</p>
       <Partner kompakt />
       <a class="btn btn-line" href="/referenzen/">Alle Referenzen ansehen</a>
@@ -158,7 +160,7 @@ const neueste = [...projekte].sort((a, b) => (b.datum ?? b.veroeffentlicht).loca
   <section class="soft b2b-home">
     <div class="wrap">
       <span class="eyebrow">Für Bauunternehmen und Gewerbe</span>
-      <h2>Partner für Serienbohrungen, Öffnungen und Schlitze nach Plan</h2>
+      <h2>Wie arbeiten wir als Partner für Serienbohrungen, Öffnungen und Schlitze nach Plan?</h2>
       <p class="lead">Wir bohren und sägen nach Bohrliste, Plan und Markierung Ihres Auftraggebers. Ein Ansprechpartner, ein Angebot, Termine nach Ihrem Bauablauf.</p>
       <ul class="chips">
         <li><a href="/referenzen/ikea-dresden-ladeinfrastruktur/">IKEA Dresden: 11 Bohrungen Ø 150 mm</a></li>
@@ -180,7 +182,7 @@ const neueste = [...projekte].sort((a, b) => (b.datum ?? b.veroeffentlicht).loca
           <span class="kerni-av" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#e8590c"/><path d="M10 22a14 14 0 0 1 28 0z" fill="#fff"/><rect x="8" y="21" width="32" height="4" rx="2" fill="#f3f4f6"/><rect x="12" y="25" width="24" height="15" rx="6" fill="#171c20"/><circle cx="19" cy="31.5" r="2.6" fill="#7ee0a1"/><circle cx="29" cy="31.5" r="2.6" fill="#7ee0a1"/><path d="M20 36.5q4 2.4 8 0" stroke="#7ee0a1" stroke-width="1.6" fill="none" stroke-linecap="round"/><rect x="22.5" y="6" width="3" height="5" rx="1.5" fill="#fff"/></svg></span>
           <div>
             <span class="eyebrow">Digitaler Assistent</span>
-            <h2>Kerni: Ihr digitaler Assistent für Kernbohrung in Dresden</h2>
+            <h2>Wie berechne ich meine Kernbohrung online mit Kerni?</h2>
           </div>
         </div>
         <p class="lead">Fragen stellen, Preis berechnen, Angebot herunterladen: in wenigen Minuten, ohne Wartezeit.</p>
@@ -206,7 +208,7 @@ const neueste = [...projekte].sort((a, b) => (b.datum ?? b.veroeffentlicht).loca
   <section class="about-home">
     <div class="wrap">
       <span class="eyebrow">Wer hinter Kernbohr-Expert steht</span>
-      <h2>Ihr Ansprechpartner: {site.owner}</h2>
+      <h2>Wer ist Ihr Ansprechpartner bei Kernbohr-Expert?</h2>
       <p class="lead">Ein Betrieb mit Gesicht und festem Standort in Dresden: Sie sprechen direkt mit dem Inhaber, nicht mit einer Vermittlungsplattform.</p>
       <dl class="about-facts">
         <div><dt>Inhaber</dt><dd>{site.owner}, in der Baubranche seit {site.sinceBranche}</dd></div>
@@ -241,7 +243,7 @@ const neueste = [...projekte].sort((a, b) => (b.datum ?? b.veroeffentlicht).loca
   <section>
     <div class="wrap">
       <span class="eyebrow">Einsatzgebiet</span>
-      <h2>Kernbohrung in Ihrer Nähe: Dresden, Leipzig und ganz Sachsen</h2>
+      <h2>Wo bohren wir? Kernbohrung in Dresden, Leipzig und ganz Sachsen</h2>
       <p class="lead">Unser Sitz ist Dresden: Wenn Sie eine Kernbohrung in der Nähe suchen, sind wir schnell bei Ihnen, in Leipzig regelmäßig im Einsatz. Berlin und bundesweit bedienen wir für größere Projekte nach Absprache.</p>
       <ul class="chips">
         {['Dresden', 'Coswig', 'Heidenau', 'Dippoldiswalde'].map((c) => <li>{c}</li>)}
