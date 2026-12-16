@@ -319,6 +319,66 @@
       "h": 1788,
       "alt": "Frisch gefräster Schlitz, 10 cm tief und 7 cm breit, in einer Betonfläche im Außenbereich",
       "caption": "Gefräster Schlitz für ein Elektrokabel"
+    },
+    "nh-leipzig-lichtschacht": {
+      "widths": [
+        800,
+        1600
+      ],
+      "w": 1200,
+      "h": 1600,
+      "alt": "Betonwand eines Lichtschachts mit drei Kernbohrungen, durch zwei davon führen Kabel, darunter eine Kabeltrasse",
+      "caption": "Lichtschacht mit Kernbohrungen und Kabeldurchführungen"
+    },
+    "nh-leipzig-bohrungen-fertig": {
+      "widths": [
+        800,
+        1600
+      ],
+      "w": 1200,
+      "h": 1600,
+      "alt": "Zwei fertige Kernbohrungen in einer weißen Betonwand über einer Kabeltrasse, durch die Öffnungen fällt Licht",
+      "caption": "Zwei fertige Durchführungen über der Kabeltrasse"
+    },
+    "nh-leipzig-bohrkerne": {
+      "widths": [
+        800,
+        1600
+      ],
+      "w": 1200,
+      "h": 1600,
+      "alt": "Drei ausgebohrte Kerne neben einer blauen Stütze in der Garage, auf zwei Kernen gelbe Kreuzmarkierungen",
+      "caption": "Ausgebohrte Bohrkerne"
+    },
+    "nh-leipzig-bohrgeraet-decke": {
+      "widths": [
+        800,
+        1600
+      ],
+      "w": 1200,
+      "h": 1600,
+      "alt": "Hilti-Kernbohrgerät auf Schiene an der Wand unter der Decke über einer Kabeltrasse, daneben eine fertige Bohrung und eine Leiter",
+      "caption": "Bohren unter der Decke, Gerät auf Schiene"
+    },
+    "nh-leipzig-ecke": {
+      "widths": [
+        800,
+        1600
+      ],
+      "w": 1200,
+      "h": 1600,
+      "alt": "Kernbohrgerät auf Schiene in einer Raumecke unter der Decke auf einer Kabeltrasse, davor eine Leiter",
+      "caption": "Bohrstelle in der Raumecke"
+    },
+    "nh-leipzig-bohrkrone": {
+      "widths": [
+        800,
+        1600
+      ],
+      "w": 1200,
+      "h": 1600,
+      "alt": "Diamant-Bohrkrone mit Wasserauffangring in einer Bohrung an der Decke, durch die Öffnung fällt Licht",
+      "caption": "Bohrkrone mit Wasserauffangring in der Öffnung"
     }
   },
   "videos": {
@@ -376,6 +436,16 @@
       "alt": "Kernbohrgerät mit Wasserzufuhr beim Bohren an der Wand, Dresden-Pieschen",
       "caption": "Nassbohren an der Wand, Dresden-Pieschen",
       "size": 5819170
+    },
+    "nh-video-lichtschacht": {
+      "alt": "Hilti-Kernbohrgerät auf Schiene bohrt in die Betonwand eines Lichtschachts, Kabel führen durch die benachbarte Bohrung",
+      "caption": "Kernbohrung im Lichtschacht, NH Hotel Leipzig",
+      "size": 1049089
+    },
+    "nh-video-garage": {
+      "alt": "Garage mit Firmenfahrzeug von Kernbohr-Expert hinter Absperrband, danach Kernbohrgerät auf Schiene unter der Decke",
+      "caption": "Einsatz in der Garage, NH Hotel Leipzig",
+      "size": 1133617
     }
   }
 }
