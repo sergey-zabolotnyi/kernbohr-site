@@ -72,6 +72,20 @@ export const entries = [
   { id: 'schlitz-01', file: 'schlitz-01', type: 'image',
     alt: 'Frisch gefräster Schlitz, 10 cm tief und 7 cm breit, in einer Betonfläche im Außenbereich', caption: 'Gefräster Schlitz für ein Elektrokabel' },
 
+  // ===== Referenz NH Hotel Leipzig (Dezember 2026) =====
+  { id: 'nh-leipzig-lichtschacht', file: 'nh-01', type: 'image',
+    alt: 'Betonwand eines Lichtschachts mit drei Kernbohrungen, durch zwei davon führen Kabel, darunter eine Kabeltrasse', caption: 'Lichtschacht mit Kernbohrungen und Kabeldurchführungen' },
+  { id: 'nh-leipzig-bohrungen-fertig', file: 'nh-02', type: 'image',
+    alt: 'Zwei fertige Kernbohrungen in einer weißen Betonwand über einer Kabeltrasse, durch die Öffnungen fällt Licht', caption: 'Zwei fertige Durchführungen über der Kabeltrasse' },
+  { id: 'nh-leipzig-bohrkerne', file: 'nh-03', type: 'image',
+    alt: 'Drei ausgebohrte Kerne neben einer blauen Stütze in der Garage, auf zwei Kernen gelbe Kreuzmarkierungen', caption: 'Ausgebohrte Bohrkerne' },
+  { id: 'nh-leipzig-bohrgeraet-decke', file: 'nh-04', type: 'image',
+    alt: 'Hilti-Kernbohrgerät auf Schiene an der Wand unter der Decke über einer Kabeltrasse, daneben eine fertige Bohrung und eine Leiter', caption: 'Bohren unter der Decke, Gerät auf Schiene' },
+  { id: 'nh-leipzig-ecke', file: 'nh-05', type: 'image',
+    alt: 'Kernbohrgerät auf Schiene in einer Raumecke unter der Decke auf einer Kabeltrasse, davor eine Leiter', caption: 'Bohrstelle in der Raumecke' },
+  { id: 'nh-leipzig-bohrkrone', file: 'nh-06', type: 'image',
+    alt: 'Diamant-Bohrkrone mit Wasserauffangring in einer Bohrung an der Decke, durch die Öffnung fällt Licht', caption: 'Bohrkrone mit Wasserauffangring in der Öffnung' },
+
   // ===== Videos =====
   { id: 'video-markierung', file: 'video001', type: 'video',
     alt: 'Markierte Schnitt- und Bohrstellen an Wand und Decke in einem Altbauraum', caption: 'Vorbereitung: Bohr- und Schnittstellen markieren' },
@@ -96,4 +110,8 @@ export const entries = [
     alt: 'Kernbohrgerät auf Schiene bohrt in einem Altbauraum in Dresden-Pieschen', caption: 'Kernbohrung im Altbau, Dresden-Pieschen' },
   { id: 'pieschen-video-2', file: 'pieschen-video-2', type: 'video',
     alt: 'Kernbohrgerät mit Wasserzufuhr beim Bohren an der Wand, Dresden-Pieschen', caption: 'Nassbohren an der Wand, Dresden-Pieschen' },
+  { id: 'nh-video-lichtschacht', file: 'nh-video-lichtschacht', type: 'video',
+    alt: 'Hilti-Kernbohrgerät auf Schiene bohrt in die Betonwand eines Lichtschachts, Kabel führen durch die benachbarte Bohrung', caption: 'Kernbohrung im Lichtschacht, NH Hotel Leipzig' },
+  { id: 'nh-video-garage', file: 'nh-video-garage', type: 'video',
+    alt: 'Garage mit Firmenfahrzeug von Kernbohr-Expert hinter Absperrband, danach Kernbohrgerät auf Schiene unter der Decke', caption: 'Einsatz in der Garage, NH Hotel Leipzig' },
 ];
