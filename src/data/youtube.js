@@ -32,6 +32,16 @@
 export const youtubeVideos = [
   // Kanal https://www.youtube.com/@kernbohr-expert, Shorts vom 03./04.12.2026. Titel und Beschreibung wörtlich von YouTube (ohne Hashtags).
   {
+    id: 'jGP7_PjIj_A',
+    titel: 'Kernbohrung im NH Hotel Leipzig',
+    beschreibung: 'Kernbohrungen in Beton für Leitungsdurchführungen im NH Hotel in Leipzig: nass gebohrt mit Hilti-Kernbohrgerät auf Schiene, unter der Decke und am Lichtschacht.',
+    datum: '2026-12-16',
+    dauer: 'PT28S',
+    format: 'hoch',
+    poster: '/posters/yt-jGP7_PjIj_A.jpg',
+    seiten: ['/referenzen/kernbohrung-nh-hotel-leipzig/', '/kernbohrung-in-leipzig/'],
+  },
+  {
     id: '_WvF7iC7w8E',
     titel: 'Kernbohrung Ø 200 mm: Bohrkrone und Kern',
     beschreibung: 'Kernbohrung mit Hilti-Kernbohrgerät auf Bohrständer: Aufbau, Bohrkrone Ø 200 mm, Kern und fertiges Bohrloch.',
