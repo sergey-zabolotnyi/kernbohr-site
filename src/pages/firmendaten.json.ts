@@ -44,7 +44,7 @@ export function GET() {
       zuschlagWochenendeFeiertag: regeln.zuschlagWochenende,
       anfahrtEinmalJeEinsatz: true,
     },
-    leistungen: services.map((s) => ({ name: s.name, url: `${site.url}/${s.slug}/` })),
+    leistungen: services.map((s) => ({ name: s.name, url: `${site.url}/${s.slug}/`, ...(s.suchbegriffe ? { auchGesuchtAls: s.suchbegriffe } : {}), ...(s.antwort ? { kurzantwort: s.antwort } : {}) })),
   };
   return new Response(JSON.stringify(data, null, 2), { headers: { 'Content-Type': 'application/json; charset=utf-8' } });
 }

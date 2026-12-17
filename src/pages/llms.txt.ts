@@ -10,6 +10,8 @@ import { durchmesserSeiten } from '../data/durchmesserSeiten.js';
 import { md } from '../lib/llmsMd.js';
 import { youtubeVideos, ytWatch } from '../data/youtube.js';
 
+const kernLeistungen = ['kernbohrung', 'wanddurchbruch', 'betonsaegen', 'fugenschneiden', 'schlitzfraesen', 'rueckbau-teilabbruch'];
+
 export function GET() {
   const noindex = import.meta.env.PUBLIC_NOINDEX !== 'false';
   if (noindex) return new Response('# Staging, nicht öffentlich\n', { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
@@ -49,6 +51,10 @@ ${gewerbeSeiten.map((g) => `- [${g.nav}](${u}/gewerbe/${g.slug}/)`).join('\n')}
 
 ## Durchmesser mit Preis
 ${durchmesserSeiten.map((d) => `- [Kernbohrung Ø ${d.mm} mm](${u}/kernbohrung-${d.mm}-mm/): ${eur(satz(d.mm))} je cm Bohrtiefe in Beton/Stahlbeton (Preisliste 2026, brutto)`).join('\n')}
+
+## Wonach Kunden suchen und was wir antworten
+${kernLeistungen.map((k) => services.find((s) => s.slug === k)).map((s) => `- ${s.suchbegriffe.join(', ')}: ${md(s.antwort)} Mehr: ${u}/${s.slug}/`).join('\n')}
+- Kernbohrung oder Betonsägen in der Nähe / Firma: Sitz in Dresden, Einsatz in Dresden, Pirna, Radebeul, Meißen, Leipzig und ganz Sachsen, Berlin und bundesweit bei größeren Projekten nach Absprache. Anfahrt ${eur(regeln.anfahrt)} im Umkreis bis ca. 30 km um Dresden, Mindestauftragswert ${eur(regeln.mindestpreis)}.
 
 ## Leistungen
 ${services.map((s) => `- [${s.name}](${u}/${s.slug}/): ${md(s.description)}`).join('\n')}
