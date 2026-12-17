@@ -379,6 +379,46 @@
       "h": 1600,
       "alt": "Diamant-Bohrkrone mit Wasserauffangring in einer Bohrung an der Decke, durch die Öffnung fällt Licht",
       "caption": "Bohrkrone mit Wasserauffangring in der Öffnung"
+    },
+    "freital-bohrgeraet-wand": {
+      "widths": [
+        800,
+        1200
+      ],
+      "w": 899,
+      "h": 1599,
+      "alt": "Hilti-Kernbohrgerät auf Schiene an einer Kellerwand mit gedämmten Heizungsrohren, die Bohrkrone Ø 200 mm sitzt an der Wand",
+      "caption": "Kernbohrgerät auf Schiene im Heizungskeller"
+    },
+    "freital-aussen-graben": {
+      "widths": [
+        800,
+        1200
+      ],
+      "w": 1200,
+      "h": 1600,
+      "alt": "Aufgegrabener Graben an einer Kellerwand aus Granit-Natursteinen mit Kellerfenster, daneben gestapelte Pflastersteine",
+      "caption": "Außenseite: Graben an der Granit-Kellerwand"
+    },
+    "freital-bohrgeraet-eimer": {
+      "widths": [
+        800,
+        1200
+      ],
+      "w": 1200,
+      "h": 1600,
+      "alt": "Kernbohrgerät auf Schiene bohrt nass durch die Kellerwand, unter dem Gerät ein Eimer für das Bohrwasser",
+      "caption": "Nassbohren mit Eimer für das Bohrwasser"
+    },
+    "freital-bohrgeraet-seite": {
+      "widths": [
+        800,
+        1200
+      ],
+      "w": 1200,
+      "h": 1600,
+      "alt": "Kernbohrgerät auf Schiene in der Seitenansicht an der Kellerwand, Bohrkrone Ø 200 mm, davor Eimer mit Bohrwasser",
+      "caption": "Bohrstelle in der Seitenansicht"
     }
   },
   "videos": {
@@ -446,6 +486,16 @@
       "alt": "Garage mit Firmenfahrzeug von Kernbohr-Expert hinter Absperrband, danach Kernbohrgerät auf Schiene unter der Decke",
       "caption": "Einsatz in der Garage, NH Hotel Leipzig",
       "size": 851401
+    },
+    "freital-video-bohren": {
+      "alt": "Kernbohrgerät auf Schiene beim Bohren an der Kellerwand, Nahaufnahme der laufenden Bohrkrone",
+      "caption": "Kernbohrung Ø 200 mm im Heizungskeller, Freital",
+      "size": 1240155
+    },
+    "freital-video-aufbau": {
+      "alt": "Nasssauger am Boden, dann Kernbohrgerät auf Schiene an der Kellerwand beim Bohren",
+      "caption": "Aufbau und Bohrung im Keller, Freital",
+      "size": 1542831
     }
   }
 }

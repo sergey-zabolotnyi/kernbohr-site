@@ -51,6 +51,7 @@ export const orte = [
   },
   {
     slug: 'freital',
+    referenz: ['/referenzen/kernbohrung-waermepumpe-freital/', 'Kernbohrung Ø 200 mm, 90 cm tief in Granit, für eine Wärmepumpe in Freital'],
     name: 'Freital',
     lage: 'Freital-Deuben, Potschappel, Döhlen, Zauckerode, Hainsberg, Umgebung',
     intro: 'Kernbohrung und Betonbearbeitung in Freital, nur wenige Minuten vom Dresdner Westen entfernt.',
@@ -83,6 +84,7 @@ export const orte = [
   },
   {
     slug: 'leipzig',
+    referenz: ['/referenzen/kernbohrung-nh-hotel-leipzig/', 'Kernbohrungen Ø 150 mm in Stahlbeton im NH Hotel Leipzig'],
     name: 'Leipzig',
     km: 115,
     lage: 'Leipzig-Mitte, Plagwitz, Lindenau, Südvorstadt, Connewitz, Gohlis, Schleußig und Grünau',
