@@ -6,6 +6,8 @@ import { orte } from '../data/orte.js';
 import { md } from '../lib/llmsMd.js';
 
 
+const kernLeistungen = ['kernbohrung', 'wanddurchbruch', 'betonsaegen', 'fugenschneiden', 'schlitzfraesen', 'rueckbau-teilabbruch'];
+
 export function GET() {
   const noindex = import.meta.env.PUBLIC_NOINDEX !== 'false';
   if (noindex) return new Response('# Staging, nicht öffentlich\n', { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
@@ -69,6 +71,9 @@ Der Rechner unter ${u}/kernbohrung-rechner/ berechnet einen unverbindlichen Rich
 
 ## Leistungen
 ${services.map((s) => `### ${s.name}\nURL: ${u}/${s.slug}/\n${md(s.description)}\n${s.facts.map(([k, v]) => `- ${k}: ${md(v)}`).join('\n')}`).join('\n\n')}
+
+## Fragen und Antworten zu den Kernleistungen
+${kernLeistungen.map((k) => services.find((s) => s.slug === k)).map((s) => `### ${s.name} (auch gesucht als: ${s.suchbegriffe.join(', ')})\nKurzantwort: ${md(s.antwort)}\n\n${s.faqs.map(([q, a]) => `**${q}**\n${md(a)}`).join('\n\n')}`).join('\n\n')}
 
 ## Orte
 ${orte.map((o) => `- Kernbohrung ${o.name}: ${u}/kernbohrung-in-${o.slug}/ (${o.lage})`).join('\n')}
