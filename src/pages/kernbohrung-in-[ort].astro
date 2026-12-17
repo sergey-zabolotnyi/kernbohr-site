@@ -74,6 +74,7 @@ const weitere = orte.filter((x) => x.slug !== o.slug);
         ))}
       </div>
       <p class="note">Sie suchen eine Kernbohrung in der Nähe von {o.name}? Wir arbeiten in {o.lage}.</p>
+      {o.referenz && <p class="note">Aktuelle Referenz: <a href={o.referenz[0]}>{o.referenz[1]}</a></p>}
     </div>
   </section>
 

@@ -114,4 +114,18 @@ export const entries = [
     alt: 'Hilti-Kernbohrgerät auf Schiene bohrt in die Betonwand eines Lichtschachts, Kabel führen durch die benachbarte Bohrung', caption: 'Kernbohrung im Lichtschacht, NH Hotel Leipzig' },
   { id: 'nh-video-garage', file: 'nh-video-garage', type: 'video',
     alt: 'Garage mit Firmenfahrzeug von Kernbohr-Expert hinter Absperrband, danach Kernbohrgerät auf Schiene unter der Decke', caption: 'Einsatz in der Garage, NH Hotel Leipzig' },
+
+  // ===== Referenz Wärmepumpe Freital (Dezember 2026) =====
+  { id: 'freital-bohrgeraet-wand', file: 'frl-01', type: 'image', maxWidth: 1200,
+    alt: 'Hilti-Kernbohrgerät auf Schiene an einer Kellerwand mit gedämmten Heizungsrohren, die Bohrkrone Ø 200 mm sitzt an der Wand', caption: 'Kernbohrgerät auf Schiene im Heizungskeller' },
+  { id: 'freital-aussen-graben', file: 'frl-02', type: 'image', maxWidth: 1200,
+    alt: 'Aufgegrabener Graben an einer Kellerwand aus Granit-Natursteinen mit Kellerfenster, daneben gestapelte Pflastersteine', caption: 'Außenseite: Graben an der Granit-Kellerwand' },
+  { id: 'freital-bohrgeraet-eimer', file: 'frl-03', type: 'image', maxWidth: 1200,
+    alt: 'Kernbohrgerät auf Schiene bohrt nass durch die Kellerwand, unter dem Gerät ein Eimer für das Bohrwasser', caption: 'Nassbohren mit Eimer für das Bohrwasser' },
+  { id: 'freital-bohrgeraet-seite', file: 'frl-04', type: 'image', maxWidth: 1200,
+    alt: 'Kernbohrgerät auf Schiene in der Seitenansicht an der Kellerwand, Bohrkrone Ø 200 mm, davor Eimer mit Bohrwasser', caption: 'Bohrstelle in der Seitenansicht' },
+  { id: 'freital-video-bohren', file: 'freital-video-bohren', type: 'video',
+    alt: 'Kernbohrgerät auf Schiene beim Bohren an der Kellerwand, Nahaufnahme der laufenden Bohrkrone', caption: 'Kernbohrung Ø 200 mm im Heizungskeller, Freital' },
+  { id: 'freital-video-aufbau', file: 'freital-video-aufbau', type: 'video',
+    alt: 'Nasssauger am Boden, dann Kernbohrgerät auf Schiene an der Kellerwand beim Bohren', caption: 'Aufbau und Bohrung im Keller, Freital' },
 ];
