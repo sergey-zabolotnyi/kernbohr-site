@@ -32,6 +32,16 @@
 export const youtubeVideos = [
   // Kanal https://www.youtube.com/@kernbohr-expert, Shorts vom 03./04.12.2026. Titel und Beschreibung wörtlich von YouTube (ohne Hashtags).
   {
+    id: 'Ch8fix6t3Sg',
+    titel: 'Kernbohrung Ø 200 mm in Granit | Wärmepumpe Freital',
+    beschreibung: 'Kernbohrung Ø 200 mm, 90 cm tief durch eine Granitwand für eine Wärmepumpe in Freital: nass gebohrt mit Hilti-Kernbohrgerät auf Schiene, im Heizungskeller zwischen bestehenden Rohrleitungen.',
+    datum: '2026-12-17',
+    dauer: 'PT27S',
+    format: 'hoch',
+    poster: '/posters/yt-Ch8fix6t3Sg.jpg',
+    seiten: ['/referenzen/kernbohrung-waermepumpe-freital/', '/kernbohrung-in-freital/', '/kernbohrung-200-mm/'],
+  },
+  {
     id: 'jGP7_PjIj_A',
     titel: 'Kernbohrung im NH Hotel Leipzig',
     beschreibung: 'Kernbohrungen Ø 150 mm in Stahlbeton für Elektro-Durchführungen im NH Hotel in Leipzig: nass gebohrt mit Hilti-Kernbohrgerät auf Schiene, unter der Decke und am Lichtschacht.',
