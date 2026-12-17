@@ -34,7 +34,7 @@ export const youtubeVideos = [
   {
     id: 'jGP7_PjIj_A',
     titel: 'Kernbohrung im NH Hotel Leipzig',
-    beschreibung: 'Kernbohrungen in Beton für Leitungsdurchführungen im NH Hotel in Leipzig: nass gebohrt mit Hilti-Kernbohrgerät auf Schiene, unter der Decke und am Lichtschacht.',
+    beschreibung: 'Kernbohrungen Ø 150 mm in Stahlbeton für Elektro-Durchführungen im NH Hotel in Leipzig: nass gebohrt mit Hilti-Kernbohrgerät auf Schiene, unter der Decke und am Lichtschacht.',
     datum: '2026-12-16',
     dauer: 'PT28S',
     format: 'hoch',
