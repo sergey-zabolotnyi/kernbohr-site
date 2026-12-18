@@ -295,8 +295,8 @@ faqs.push(
 const extra = {
   kernbohrung: { icon: 'drill', media: ['werk-bohrstaender', 'video-bohrkern-80', 'video-kernbohr-schiene', 'werk-wand-gross'] },
   wanddurchbruch: { icon: 'opening', media: ['werk-oeffnung-schiene', 'werk-oeffnung-geruest', 'video-wandsaege', 'werk-bohrkrone-152'], guide: 'wanddurchbruch-tragende-wand' },
-  betonsaegen: { icon: 'saw', media: ['video-wandsaege', 'video-fugenschneider'] },
-  fugenschneiden: { icon: 'joint', media: ['video-fugenschneider'] },
+  betonsaegen: { icon: 'saw', media: ['video-wandsaege', 'hiw-video-schnitt', 'video-fugenschneider'] },
+  fugenschneiden: { icon: 'joint', media: ['hiw-video-schnitt', 'video-fugenschneider', 'hiw-fuge-05', 'hiw-fuge-01'] },
   schlitzfraesen: { icon: 'slot', media: ['schlitz-01', 'video-schlitze-trasse', 'werk-schlitz-bogen', 'werk-schlitz-gewoelbe', 'werk-schlitz-gewoelbe-2', 'werk-schlitz-wand', 'werk-schlitz-deckenbogen'] },
   'rueckbau-teilabbruch': { icon: 'hammer', media: ['video-markierung', 'video-wandsaege'] },
   'kernbohrung-waermepumpe-klimaanlage': { icon: 'fan', media: ['werk-fassade', 'werk-durchfuehrung-decke', 'werk-bohrstaender'], guide: 'waermepumpe-kernbohrung' },
