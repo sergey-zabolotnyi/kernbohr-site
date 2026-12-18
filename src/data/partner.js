@@ -1,5 +1,5 @@
 // Partner und Auftraggeber von Kernbohr-Expert.
-// Alle Firmen haben der Nennung samt Logo und Link zugestimmt (Bestätigung Ion Salcutan, 12.11.2026).
+// Alle Firmen haben der Nennung samt Logo und Link zugestimmt (Bestätigung Ion Salcutan, 12.11.2026; HIW: 18.12.2026).
 // Tätigkeitsangaben nur nach Auskunft des Inhabers; nichts ergänzen, was nicht bestätigt ist.
 export const partner = [
   { name: 'Ed. Züblin AG', ort: 'Dresden', url: 'https://www.zueblin.de/', logo: '/images/partner/zueblin.webp', w: 241, h: 112, arbeit: 'Kernbohrungen' },
@@ -11,6 +11,7 @@ export const partner = [
   { name: 'Bau- und Ingenieur-Consulting (BIC) GmbH', ort: 'Dresden', url: 'https://www.bic-dresden.de/', logo: '/images/partner/bic.webp', w: 82, h: 87, arbeit: 'Kernbohrungen' },
   { name: 'Heinrich Schmid GmbH & Co. KG, Niederlassung Dresden', ort: 'Dresden', url: 'https://www.heinrich-schmid.com/', logo: '/images/partner/heinrich-schmid.webp', w: 81, h: 112, arbeit: 'Kernbohrungen' },
   { name: 'FAE Elektrotechnik GmbH & Co. KG', ort: 'Heidenau', url: 'https://www.fae-elektrotechnik.de/', logo: '/images/partner/fae.webp', w: 281, h: 112, arbeit: 'Schlitzfräsarbeiten' },
+  { name: 'HIW Hoch- und Ingenieurbau Wilsdruff GmbH', kurz: 'HIW', ort: 'Wilsdruff', url: 'https://www.hi-w.de/', logo: '/images/partner/hiw.svg', w: 523, h: 112, arbeit: 'Fugenschneiden' },
   // Kein Logo verfügbar (Website der Firma im Umbau): Namensschild als Ersatz.
   { name: 'EBE Bernd Engst GmbH & Co. KG', kurz: 'EBE', ort: 'Dresden', url: 'http://www.ebe-dresden.de/', logo: null, arbeit: 'Schlitzfräsarbeiten' },
 ];

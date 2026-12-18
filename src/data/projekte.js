@@ -1,8 +1,52 @@
 // Projekte / Case Studies. NUR echte Projekte eintragen (Freigabe des Kunden nötig), sonst bleibt der Bereich verborgen.
 // Seite je Projekt: /referenzen/<slug>/ (Vorlage: src/pages/referenzen/[slug].astro, alle Inhalte kommen von hier).
-// WICHTIG: Auftraggeber/Firmen nur nennen, wenn sie zugestimmt haben (TSG und Smart Haus: noch NICHT nennen).
+// WICHTIG: Auftraggeber/Firmen nur nennen, wenn sie zugestimmt haben (TSG und Smart Haus: noch NICHT nennen; HIW: zugestimmt, 18.12.2026).
 // Keine privaten Adressen oder Kundennachrichten veröffentlichen. Fehlende Angaben weglassen, nichts schätzen.
 export const projekte = [
+  {
+    slug: 'fugenschneiden-beton-hiw',
+    titel: 'Fugenschneiden in Beton für HIW Hoch- und Ingenieurbau Wilsdruff',
+    h1: 'Fugenschneiden in einer Betonfläche im Auftrag von HIW Hoch- und Ingenieurbau Wilsdruff',
+    ort: 'Sachsen',
+    datum: '2026-12-18',
+    veroeffentlicht: '2026-12-18',
+    kurz: 'Fugen in einer Betonfläche im Außenbereich geschnitten, nach vorheriger Anzeichnung, im Auftrag der HIW Hoch- und Ingenieurbau Wilsdruff GmbH.',
+    material: 'Beton',
+    foto: 'hiw-fuge-01',
+    heroFoto: 'hiw-fuge-05',
+    metaTitle: 'Fugenschneiden in Beton, Referenz HIW | Kernbohr-Expert',
+    metaDesc: 'Referenz: Fugenschneiden in einer Betonfläche im Auftrag der HIW Hoch- und Ingenieurbau Wilsdruff GmbH. Fotos und Video der Schnitte.',
+    kurzgesagt: 'Am 18. Dezember 2026 haben wir im Auftrag der HIW Hoch- und Ingenieurbau Wilsdruff GmbH Fugen in eine Betonfläche geschnitten. Die Schnittlinien wurden vorab angezeichnet, geschnitten wurde mit einem handgeführten Trennschleifer. Die Fugen laufen gezielt auf die Ecken der Schächte zu.',
+    eckdaten: [
+      ['Auftraggeber', 'HIW Hoch- und Ingenieurbau Wilsdruff GmbH'],
+      ['Ausgeführt am', '18. Dezember 2026'],
+      ['Leistung', 'Fugenschneiden (Fugen in einer Betonfläche)'],
+      ['Untergrund', 'Beton, Außenbereich, Besenstrich-Oberfläche'],
+      ['Verfahren', 'Anzeichnen der Schnittlinien, Schnitt mit handgeführtem Trennschleifer'],
+    ],
+    aufgabe: 'In einer Betonfläche mit Randstein, Schächten und Absperrung sollten Fugen geschnitten werden, damit der Beton kontrolliert arbeiten kann. Die Fugen führen von den Ecken der Schächte aus über die Fläche.',
+    vorgehen: [
+      ['Anzeichnen', 'Die Schnittlinien wurden vor dem Schneiden mit blauer Kreide auf der Fläche markiert.'],
+      ['Schneiden', 'Die Fugen wurden Linie für Linie mit einem handgeführten Trennschleifer geschnitten. Betonreste blieben gesammelt am Rand liegen.'],
+      ['Ergebnis', 'Gerade, saubere Fugen, die an den Schachtecken ansetzen und über die Fläche verlaufen.'],
+    ],
+    warumTitel: 'Warum Fugen schneiden?',
+    warum: [
+      'Beton schwindet beim Aushärten und dehnt sich bei Wärme aus. Geschnittene Fugen geben ihm dafür eine Sollbruchstelle, so entstehen keine wilden Risse. Mehr dazu auf der Seite <a href="/fugenschneiden/">Fugenschneiden in Dresden und Sachsen</a>.',
+      'Ein Angebot erhalten Sie nach Maßen oder Foto der Fläche: <a href="/kontakt/">Anfrage senden</a>.',
+    ],
+    faq: [
+      ['Was wurde für HIW geschnitten?', 'Wir haben am 18. Dezember 2026 im Auftrag der HIW Hoch- und Ingenieurbau Wilsdruff GmbH Fugen in eine Betonfläche geschnitten. Die Schnittlinien wurden vorher angezeichnet.'],
+      ['Wofür braucht man Fugen im Beton?', 'Beton schwindet beim Aushärten und dehnt sich bei Wärme aus. Geschnittene Fugen geben ihm dafür eine Sollbruchstelle, so entstehen keine unkontrollierten Risse.'],
+      ['Wann sollte man Fugen schneiden?', 'Fugen werden meist kurz nach dem Aushärten des Betons geschnitten, damit er dort reißt, wo er soll. Den passenden Zeitpunkt klären wir mit Ihnen.'],
+      ['Was kostet Fugenschneiden?', 'Der Preis hängt von Fugenlänge, Schnitttiefe und Zugang ab. Senden Sie uns Maße oder ein Foto der Fläche, dann erhalten Sie ein kostenloses Angebot.'],
+    ],
+    galerien: [
+      { ids: ['hiw-fuge-01', 'hiw-video-schnitt', 'hiw-fuge-04'], eyebrow: 'Auf der Baustelle', titel: 'Anzeichnen und Schneiden' },
+      { ids: ['hiw-fuge-05', 'hiw-fuge-03', 'hiw-fuge-02', 'hiw-fuge-06'], eyebrow: 'Ergebnis', titel: 'Die geschnittenen Fugen', dark: true },
+    ],
+    videos: ['hiw-video-schnitt'],
+  },
   {
     slug: 'kernbohrung-waermepumpe-freital',
     titel: 'Freital: Kernbohrung Ø 200 mm in Granit für eine Wärmepumpe',

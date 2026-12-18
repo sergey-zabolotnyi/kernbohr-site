@@ -128,4 +128,20 @@ export const entries = [
     alt: 'Kernbohrgerät auf Schiene beim Bohren an der Kellerwand, Nahaufnahme der laufenden Bohrkrone', caption: 'Kernbohrung Ø 200 mm im Heizungskeller, Freital' },
   { id: 'freital-video-aufbau', file: 'freital-video-aufbau', type: 'video',
     alt: 'Nasssauger am Boden, dann Kernbohrgerät auf Schiene an der Kellerwand beim Bohren', caption: 'Aufbau und Bohrung im Keller, Freital' },
+
+  // ===== Referenz Fugenschneiden HIW (Dezember 2026) =====
+  { id: 'hiw-fuge-01', file: 'hiw-01', type: 'image', maxWidth: 1200,
+    alt: 'Frisch geschnittene Fugen in einer Betonplatte mit Besenstrich, links ein Schacht mit rotem Rand, im Hintergrund Absperrgitter und Bordstein', caption: 'Geschnittene Fugen in der Betonfläche' },
+  { id: 'hiw-fuge-02', file: 'hiw-02', type: 'image', maxWidth: 1200,
+    alt: 'Lange Betonplatte mit Besenstrich neben einem wassergefüllten Becken, am unteren Bildrand eine frisch geschnittene Querfuge', caption: 'Betonstreifen mit geschnittener Querfuge' },
+  { id: 'hiw-fuge-03', file: 'hiw-03', type: 'image', maxWidth: 1200,
+    alt: 'Schmale, saubere Fuge in einer nassen Betonfläche, daneben ein Haufen kleiner Betonbruchstücke', caption: 'Frisch geschnittene Fuge im Beton' },
+  { id: 'hiw-fuge-04', file: 'hiw-04', type: 'image', maxWidth: 1200,
+    alt: 'Betonfläche mit blau angezeichneter Schnittlinie, die schräg über die Platte läuft, rechts der Bordstein', caption: 'Blaue Anzeichnung der Fugenlinie' },
+  { id: 'hiw-fuge-05', file: 'hiw-05', type: 'image', maxWidth: 1200,
+    alt: 'Zwei in einem Winkel geschnittene Fugen laufen auf die Ecke eines Schachts mit rotem Rand zu', caption: 'Fugen laufen auf die Schachtecke zu' },
+  { id: 'hiw-fuge-06', file: 'hiw-06', type: 'image', maxWidth: 1200,
+    alt: 'Betonfläche mit mehreren geschnittenen Fugen, orangefarbener Eimer, kleine Haufen Betonbruch und Absperrgitter im Hintergrund', caption: 'Fugen, Eimer und Betonreste auf der Baustelle' },
+  { id: 'hiw-video-schnitt', file: 'hiw-video-schnitt', type: 'video',
+    alt: 'Handgeführter Trennschleifer schneidet eine Fuge in eine Betonfläche, im Hintergrund ein wassergefülltes Becken und Absperrgitter', caption: 'Fugenschneiden in der Betonfläche' },
 ];
