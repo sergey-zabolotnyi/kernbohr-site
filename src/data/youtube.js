@@ -32,6 +32,16 @@
 export const youtubeVideos = [
   // Kanal https://www.youtube.com/@kernbohr-expert, Shorts vom 03./04.12.2026. Titel und Beschreibung wörtlich von YouTube (ohne Hashtags).
   {
+    id: 'Q6-weS5HmWs',
+    titel: 'Fugenschneiden in Beton | Kernbohr-Expert Dresden',
+    beschreibung: 'Fugenschneiden in einer Betonfläche in Wilsdruff bei Dresden, im Auftrag der HIW Hoch- und Ingenieurbau Wilsdruff GmbH: Schnittlinien angezeichnet, Fuge für Fuge mit handgeführtem Trennschleifer geschnitten.',
+    datum: '2026-12-18',
+    dauer: 'PT38S',
+    format: 'hoch',
+    poster: '/posters/yt-Q6-weS5HmWs.jpg',
+    seiten: ['/referenzen/fugenschneiden-beton-hiw/', '/fugenschneiden/', '/betonsaegen/'],
+  },
+  {
     id: 'Ch8fix6t3Sg',
     titel: 'Kernbohrung Ø 200 mm in Granit | Wärmepumpe Freital',
     beschreibung: 'Kernbohrung Ø 200 mm, 90 cm tief durch eine Granitwand für eine Wärmepumpe in Freital: nass gebohrt mit Hilti-Kernbohrgerät auf Schiene, im Heizungskeller zwischen bestehenden Rohrleitungen.',
