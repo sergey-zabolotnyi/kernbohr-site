@@ -101,7 +101,7 @@ export const services = [
     intro: 'Mit dem Fugenschneiden setzen wir Dehn-, Scheinfugen und Trennschnitte in Bodenplatten und Flächen, damit der Beton kontrolliert arbeiten kann und keine wilden Risse entstehen.',
     antwort: 'Beim Fugenschneiden setzen wir Dehn-, Schein- und Trennfugen in Bodenplatten, Hallenböden und Garagenzufahrten, damit der Beton kontrolliert dort reißt, wo die Fuge liegt. Fugen werden meist kurz nach dem Aushärten geschnitten, den Zeitpunkt klären wir mit Ihnen. Der Preis hängt von Fugenlänge, Schnitttiefe und Zugang ab, ein Angebot erhalten Sie nach Maßen oder Foto.',
     suchbegriffe: ['Fugenschneiden', 'Fugenschnitt', 'Scheinfugen', 'Dehnfugen', 'Trennschnitte'],
-    referenz: ['/referenzen/fugenschneiden-beton-hiw/', 'Fugenschneiden in einer Betonfläche für HIW Hoch- und Ingenieurbau Wilsdruff'],
+    referenz: ['/referenzen/fugenschneiden-beton-hiw/', 'Fugenschneiden in einer Betonfläche in Wilsdruff für HIW Hoch- und Ingenieurbau'],
     facts: [
       ['Einsatz', 'Dehnfugen, Scheinfugen, Trennschnitte'],
       ['Untergründe', 'Beton und Stahlbeton'],
