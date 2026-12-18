@@ -419,6 +419,66 @@
       "h": 1600,
       "alt": "Kernbohrgerät auf Schiene in der Seitenansicht an der Kellerwand, Bohrkrone Ø 200 mm, davor Eimer mit Bohrwasser",
       "caption": "Bohrstelle in der Seitenansicht"
+    },
+    "hiw-fuge-01": {
+      "widths": [
+        800,
+        1200
+      ],
+      "w": 1200,
+      "h": 1600,
+      "alt": "Frisch geschnittene Fugen in einer Betonplatte mit Besenstrich, links ein Schacht mit rotem Rand, im Hintergrund Absperrgitter und Bordstein",
+      "caption": "Geschnittene Fugen in der Betonfläche"
+    },
+    "hiw-fuge-02": {
+      "widths": [
+        800,
+        1200
+      ],
+      "w": 1200,
+      "h": 1600,
+      "alt": "Lange Betonplatte mit Besenstrich neben einem wassergefüllten Becken, am unteren Bildrand eine frisch geschnittene Querfuge",
+      "caption": "Betonstreifen mit geschnittener Querfuge"
+    },
+    "hiw-fuge-03": {
+      "widths": [
+        800,
+        1200
+      ],
+      "w": 1200,
+      "h": 1600,
+      "alt": "Schmale, saubere Fuge in einer nassen Betonfläche, daneben ein Haufen kleiner Betonbruchstücke",
+      "caption": "Frisch geschnittene Fuge im Beton"
+    },
+    "hiw-fuge-04": {
+      "widths": [
+        800,
+        1200
+      ],
+      "w": 1200,
+      "h": 1600,
+      "alt": "Betonfläche mit blau angezeichneter Schnittlinie, die schräg über die Platte läuft, rechts der Bordstein",
+      "caption": "Blaue Anzeichnung der Fugenlinie"
+    },
+    "hiw-fuge-05": {
+      "widths": [
+        800,
+        1200
+      ],
+      "w": 1200,
+      "h": 1600,
+      "alt": "Zwei in einem Winkel geschnittene Fugen laufen auf die Ecke eines Schachts mit rotem Rand zu",
+      "caption": "Fugen laufen auf die Schachtecke zu"
+    },
+    "hiw-fuge-06": {
+      "widths": [
+        800,
+        1200
+      ],
+      "w": 1200,
+      "h": 1600,
+      "alt": "Betonfläche mit mehreren geschnittenen Fugen, orangefarbener Eimer, kleine Haufen Betonbruch und Absperrgitter im Hintergrund",
+      "caption": "Fugen, Eimer und Betonreste auf der Baustelle"
     }
   },
   "videos": {
@@ -496,6 +556,11 @@
       "alt": "Nasssauger am Boden, dann Kernbohrgerät auf Schiene an der Kellerwand beim Bohren",
       "caption": "Aufbau und Bohrung im Keller, Freital",
       "size": 1542831
+    },
+    "hiw-video-schnitt": {
+      "alt": "Handgeführter Trennschleifer schneidet eine Fuge in eine Betonfläche, im Hintergrund ein wassergefülltes Becken und Absperrgitter",
+      "caption": "Fugenschneiden in der Betonfläche",
+      "size": 1948335
     }
   }
 }

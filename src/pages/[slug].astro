@@ -65,6 +65,7 @@ const schema = [
   <section>
     <div class="wrap">
       {s.antwort && <div class="callout"><strong>Kurze Antwort</strong>{s.antwort}</div>}
+      {s.referenz && <p class="note">Aktuelle Referenz: <a href={s.referenz[0]}>{s.referenz[1]}</a></p>}
       <span class="eyebrow">Auf einen Blick</span>
       <h2>Das Wichtigste zu {s.name}</h2>
       <div class="table-scroll" tabindex="0" role="group" aria-label="Tabelle (seitlich scrollbar)">
