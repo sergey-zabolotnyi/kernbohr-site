@@ -1,4 +1,4 @@
-// Preisfaktoren, Beispiel-Anwendungen und FAQ für /preise/. Zahlen kommen aus preisliste.js (Preisliste 2026).
+// Preisfaktoren, Beispiel-Anwendungen und FAQ für /preise/. Zahlen kommen aus preisliste.js (Preisliste __PREISJAHR__).
 import { regeln, satz, eur } from './preisliste.js';
 
 export const faktoren = [

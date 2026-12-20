@@ -14,7 +14,7 @@ const durchmesser = [68, 82, 100, 125, 150, 200];
 const zeilen = durchmesser.map((mm) => ({ mm, s: satz(mm, 'beton'), b30: berechne({ d: mm, tiefe: 30, material: 'beton' }).posten[0].v + regeln.pilotbohrung, b50: berechne({ d: mm, tiefe: 50, material: 'beton' }).posten[0].v + regeln.pilotbohrung }));
 const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Hallo, ich brauche eine Kernbohrung in Beton/Stahlbeton. Foto der Baustelle sende ich gleich mit.')}`;
 const faqs = [
-  ['Was kostet eine Kernbohrung in Beton?', `Die Preise richten sich nach Durchmesser und Bohrtiefe. Ø 150 mm kostet in Beton oder Stahlbeton ${eur(satz(150, 'beton'))} je cm Bohrtiefe (Preisliste 2026, brutto). Dazu kommen Anfahrt (${eur(regeln.anfahrt)} im Umkreis bis ca. 30 km um Dresden) und Pilotbohrung. Der Mindestauftragswert beträgt ${eur(regeln.mindestpreis)}.`],
+  ['Was kostet eine Kernbohrung in Beton?', `Die Preise richten sich nach Durchmesser und Bohrtiefe. Ø 150 mm kostet in Beton oder Stahlbeton ${eur(satz(150, 'beton'))} je cm Bohrtiefe (Preisliste __PREISJAHR__, brutto). Dazu kommen Anfahrt (${eur(regeln.anfahrt)} im Umkreis bis ca. 30 km um Dresden) und Pilotbohrung. Der Mindestauftragswert beträgt ${eur(regeln.mindestpreis)}.`],
   ['Kostet Stahlbeton mehr als Beton?', `Beton und Stahlbeton haben bei uns denselben Preis je cm Bohrtiefe. Trifft die Bohrkrone Bewehrungsstahl ab Ø 10 mm, berechnen wir ${eur(regeln.stahlProCm)} je cm Stahl (Einzelschnitt) zusätzlich.`],
   ['Wie tief können Sie in Beton bohren?', 'Wir bohren bis zu 2 m tief (bis Ø 250 mm). Bei großen Durchmessern und großen Tiefen planen wir Bohrständer, Wasser und Strom vorab mit Ihnen ab.'],
   ['Wie groß kann eine Kernbohrung in Beton sein?', 'Unsere Preisliste deckt Durchmesser von 20 bis 500 mm ab. Typische Größen sind Ø 68 mm für Dosen, Ø 82 bis 125 mm für Leitungen und Abwasser sowie Ø 150 bis 200 mm für Lüftung und Wärmepumpen.'],
@@ -63,7 +63,7 @@ const schema = [
             </tbody>
           </table>
         </div>
-        <p>Preisliste 2026, brutto. Angegeben ist der reine Bohrpreis einer Bohrung (Preis je cm × Bohrtiefe) zuzüglich 0,75 € Pilotbohrung. Die Anfahrt ({eur(regeln.anfahrt)} im Umkreis bis ca. 30 km um Dresden) fällt nur einmal pro Einsatz an, nicht je Bohrung. Der Mindestauftragswert von {eur(regeln.mindestpreis)} gilt je Auftrag, nicht je Bohrung. Tiefe und Anzahl sind Beispiele, Ihren Richtwert für das ganze Vorhaben berechnet der <a href="/kernbohrung-rechner/">Kernbohr-Rechner</a>.</p>
+        <p>Preisliste __PREISJAHR__, brutto. Angegeben ist der reine Bohrpreis einer Bohrung (Preis je cm × Bohrtiefe) zuzüglich 0,75 € Pilotbohrung. Die Anfahrt ({eur(regeln.anfahrt)} im Umkreis bis ca. 30 km um Dresden) fällt nur einmal pro Einsatz an, nicht je Bohrung. Der Mindestauftragswert von {eur(regeln.mindestpreis)} gilt je Auftrag, nicht je Bohrung. Tiefe und Anzahl sind Beispiele, Ihren Richtwert für das ganze Vorhaben berechnet der <a href="/kernbohrung-rechner/">Kernbohr-Rechner</a>.</p>
 
         <h2>Was ist im Preis enthalten, was kostet extra?</h2>
         <ul class="checks">
@@ -85,7 +85,7 @@ const schema = [
 
         <h2>Weiterführend</h2>
         <ul class="chips">
-          <li><a href="/preise/">Komplette Preisliste 2026</a></li>
+          <li><a href="/preise/">Komplette Preisliste __PREISJAHR__</a></li>
           <li><a href="/kernbohrung-rechner/">Kernbohr-Rechner</a></li>
           <li><a href="/bohrdurchmesser/">Bohrdurchmesser und Richtwerte</a></li>
           <li><a href="/ratgeber/kernbohrung-kosten-dresden/">Ratgeber: Kosten einer Kernbohrung</a></li>
