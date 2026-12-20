@@ -12,7 +12,7 @@ import { regeln, eur } from '../data/preisliste.js';
 import { site } from '../data/site.js';
 
 const faqs = [
-  ['Wie funktioniert der Kernbohr-Rechner?', 'Sie wählen Material, Durchmesser, Bohrtiefe und Anzahl der Bohrungen. Der Rechner nutzt unsere Preisliste 2026 und zeigt alle Posten einzeln: Bohrpreis, Pilotbohrung, Anfahrt und mögliche Zuschläge. Auf Wunsch laden Sie das Ergebnis als PDF-Angebot herunter. Das PDF entsteht in Ihrem Browser, es werden keine Daten übertragen.'],
+  ['Wie funktioniert der Kernbohr-Rechner?', 'Sie wählen Material, Durchmesser, Bohrtiefe und Anzahl der Bohrungen. Der Rechner nutzt unsere Preisliste __PREISJAHR__ und zeigt alle Posten einzeln: Bohrpreis, Pilotbohrung, Anfahrt und mögliche Zuschläge. Auf Wunsch laden Sie das Ergebnis als PDF-Angebot herunter. Das PDF entsteht in Ihrem Browser, es werden keine Daten übertragen.'],
   ['Ist das Ergebnis verbindlich?', 'Nein. Der Rechner liefert eine unverbindliche Schätzung brutto. Verbindlich wird der Preis erst mit unserem Angebot nach Ihrem Foto oder Ihren Maßen.'],
   ['Wie kann ich einen Termin buchen?', `Rufen Sie uns an (${site.phoneDisplay}, ${site.phoneHours}), schreiben Sie per WhatsApp mit einem Foto der Baustelle oder senden Sie die Anfrage über unser Formular. Wir melden uns mit Preis und Terminvorschlag. Einsätze nachts oder am Wochenende vereinbaren wir nach Absprache.`],
   ['Was kostet eine Kernbohrung mindestens?', `Der Mindestauftragswert beträgt ${eur(regeln.mindestpreis)} je Auftrag. Darin sind Anfahrt und Baustelleneinrichtung (${eur(regeln.anfahrt)} im Umkreis bis ca. 30 km um Dresden) bereits berücksichtigt. Mehrere Bohrungen im selben Termin bündeln Sie am günstigsten.`],
@@ -29,7 +29,7 @@ const schema = [
     applicationCategory: 'BusinessApplication',
     operatingSystem: 'Alle',
     inLanguage: 'de-DE',
-    description: 'Richtpreis für Kernbohrungen in Beton und Mauerwerk nach Durchmesser, Tiefe und Anzahl, basierend auf der Preisliste 2026.',
+    description: 'Richtpreis für Kernbohrungen in Beton und Mauerwerk nach Durchmesser, Tiefe und Anzahl, basierend auf der Preisliste __PREISJAHR__.',
     provider: { '@id': site.url + '/#business' },
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
   },
@@ -37,7 +37,7 @@ const schema = [
 ---
 <Base
   title="Kernbohrung Kosten Rechner: Richtpreis berechnen"
-  description="Kernbohrung Kosten Rechner mit Preisliste 2026: Richtpreis nach Durchmesser und Tiefe, PDF-Angebot, Termin anfragen. Dresden und Sachsen."
+  description="Kernbohrung Kosten Rechner mit Preisliste __PREISJAHR__: Richtpreis nach Durchmesser und Tiefe, PDF-Angebot, Termin anfragen. Dresden und Sachsen."
   path="/kernbohrung-rechner/"
   schema={schema}
 >
@@ -48,7 +48,7 @@ const schema = [
       <div>
         <span class="eyebrow">Kosten-Rechner</span>
         <h1>Kernbohrung Kosten Rechner: Ihren Richtpreis berechnen</h1>
-        <p class="lead">Material, Durchmesser, Tiefe und Anzahl eingeben, und Sie sehen sofort alle Posten nach unserer Preisliste 2026. Mit PDF-Angebot zum Mitnehmen und direkter Terminanfrage.</p>
+        <p class="lead">Material, Durchmesser, Tiefe und Anzahl eingeben, und Sie sehen sofort alle Posten nach unserer Preisliste __PREISJAHR__. Mit PDF-Angebot zum Mitnehmen und direkter Terminanfrage.</p>
       </div>
     </div>
   </section>
@@ -65,7 +65,7 @@ const schema = [
       <ul class="chips">
         {durchmesserSeiten.map((x) => <li><a href={`/kernbohrung-${x.mm}-mm/`}>Ø {x.mm} mm: {x.kurz}</a></li>)}
         <li><a href="/bohrdurchmesser/">Welcher Durchmesser passt?</a></li>
-        <li><a href="/preise/">Komplette Preisliste 2026</a></li>
+        <li><a href="/preise/">Komplette Preisliste __PREISJAHR__</a></li>
       </ul>
     </div>
   </section>

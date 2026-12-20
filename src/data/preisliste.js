@@ -1,4 +1,4 @@
-// Preisliste 2026 (Stand 05.01.2026) von Ion Salcutan. Einzige Quelle für Rechner und /preise/.
+// Preisliste __PREISJAHR__ (Stand 05.01.2026) von Ion Salcutan. Einzige Quelle für Rechner und /preise/.
 // Preise in € je cm Bohrtiefe. [lo mm, hi mm, Beton/Stahlbeton]. Mauerwerk: keine veröffentlichten Preise (Inhaber, 24.11.2026), Angebot individuell.
 export const stand = '05.01.2026';
 

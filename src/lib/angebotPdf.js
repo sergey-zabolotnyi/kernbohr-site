@@ -69,7 +69,7 @@ export async function erstelleAngebotPdf({ eingabe, ergebnis }) {
   doc.text(`Datum: ${datum}`, W - M, y - 5, { align: 'right' });
   doc.text(`Nr.: ${nr}`, W - M, y, { align: 'right' });
   y += 6;
-  doc.text('Unverbindliche Preisindikation auf Basis der Preisliste 2026. Alle Preise sind Endpreise (brutto).', M, y);
+  doc.text('Unverbindliche Preisindikation auf Basis der Preisliste __PREISJAHR__. Alle Preise sind Endpreise (brutto).', M, y);
 
   // Ihre Angaben
   y += 11;

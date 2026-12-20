@@ -20,7 +20,7 @@ const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(`Hallo, ich
 const path = `/kernbohrung-in-${o.slug}/`;
 const fern = Boolean(o.km); // km ab Dresden (orte.js): außerhalb des 85-€-Umkreises
 const faqs = [
-  [`Was kostet eine Kernbohrung in ${o.name}?`, o.preisantwort ?? `Wir rechnen nach Preisliste 2026 je cm Bohrtiefe ab: in Beton und Stahlbeton 1,20 € bis 11,00 € je cm, je nach Durchmesser. Für Mauerwerk erstellen wir ein individuelles Angebot. ${fern ? `${o.name} liegt rund ${o.km} km von Dresden entfernt: Die Anfahrt berechnen wir nach Entfernung und nennen sie vorab im Angebot.` : 'Dazu kommen Anfahrt und Baustelleneinrichtung (85 € im Umkreis bis ca. 30 km um Dresden).'} Der Mindestauftragswert liegt bei 250 €.`],
+  [`Was kostet eine Kernbohrung in ${o.name}?`, o.preisantwort ?? `Wir rechnen nach Preisliste __PREISJAHR__ je cm Bohrtiefe ab: in Beton und Stahlbeton 1,20 € bis 11,00 € je cm, je nach Durchmesser. Für Mauerwerk erstellen wir ein individuelles Angebot. ${fern ? `${o.name} liegt rund ${o.km} km von Dresden entfernt: Die Anfahrt berechnen wir nach Entfernung und nennen sie vorab im Angebot.` : 'Dazu kommen Anfahrt und Baustelleneinrichtung (85 € im Umkreis bis ca. 30 km um Dresden).'} Der Mindestauftragswert liegt bei 250 €.`],
   ...o.faq,
 ];
 const schema = [
@@ -32,7 +32,7 @@ const schema = [
     url: site.url + path,
     serviceType: 'Kernbohrung',
     name: `Kernbohrung in ${o.name}`,
-    offers: cmAngebot(undefined, undefined, fern ? `Preisliste 2026, Beton und Stahlbeton, brutto. Anfahrt nach ${o.name} nach Entfernung, Mindestauftragswert 250 €.` : undefined),
+    offers: cmAngebot(undefined, undefined, fern ? `Preisliste __PREISJAHR__, Beton und Stahlbeton, brutto. Anfahrt nach ${o.name} nach Entfernung, Mindestauftragswert 250 €.` : undefined),
     provider: { '@id': site.url + '/#business' },
     areaServed: { '@type': 'City', name: o.name, containedInPlace: { '@type': 'AdministrativeArea', name: o.name === 'Berlin' ? 'Berlin' : o.name === 'Cottbus' ? 'Brandenburg' : 'Sachsen' } },
     description: o.kurz,

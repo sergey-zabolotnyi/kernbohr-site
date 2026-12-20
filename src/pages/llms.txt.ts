@@ -18,7 +18,7 @@ export function GET() {
   const u = site.url;
   const body = `# ${site.company} (Inhaber: ${site.owner})
 
-> Kernbohrung, Wanddurchbruch, Betonsägen, Fugenschneiden, Schlitze fräsen und Rückbau in Dresden, Pirna, Radebeul, Meißen, Leipzig und ganz Sachsen sowie bis Berlin, bundesweit für größere Projekte. Telefonisch Mo–Sa 7–19 Uhr erreichbar; Einsätze nach Absprache auch abends, am Wochenende und an Feiertagen. Preisliste 2026 öffentlich: Kernbohrung in Beton und Stahlbeton ab 1,20 € je cm Bohrtiefe (Mauerwerk: individuelles Angebot), Mindestpreis 250 €.
+> Kernbohrung, Wanddurchbruch, Betonsägen, Fugenschneiden, Schlitze fräsen und Rückbau in Dresden, Pirna, Radebeul, Meißen, Leipzig und ganz Sachsen sowie bis Berlin, bundesweit für größere Projekte. Telefonisch Mo–Sa 7–19 Uhr erreichbar; Einsätze nach Absprache auch abends, am Wochenende und an Feiertagen. Preisliste __PREISJAHR__ öffentlich: Kernbohrung in Beton und Stahlbeton ab 1,20 € je cm Bohrtiefe (Mauerwerk: individuelles Angebot), Mindestpreis 250 €.
 
 Kurzfakten:
 - Standort: ${site.street}, ${site.zip} ${site.city}, ${site.region}, Deutschland
@@ -33,7 +33,7 @@ ${site.youtube ? `- YouTube-Kanal: ${site.youtube}\n` : ''}${site.profile?.lengt
 - Kunden: Privatkunden, Handwerksbetriebe, Bauunternehmen. Jeder Auftrag ist willkommen, vom einzelnen Loch bis zum Großprojekt, bei größeren Aufträgen individuelle Konditionen nach Absprache
 
 ## Wichtige Seiten
-- [Preise und Preisliste 2026](${u}/preise/): komplette Preise je cm Bohrtiefe, Zuschläge, Beispielrechnungen
+- [Preise und Preisliste __PREISJAHR__](${u}/preise/): komplette Preise je cm Bohrtiefe, Zuschläge, Beispielrechnungen
 - [Kernbohr-Rechner](${u}/kernbohrung-rechner/): Richtpreis für eine oder mehrere Bohrungen (verschiedene Durchmesser und Tiefen, bis ${regeln.maxPositionen} Positionen), mit Zuschlägen und PDF-Angebot
 - [Kernbohrung](${u}/kernbohrung/): Verfahren, Durchmesser, Materialien, Ablauf und Preise der Kernbohrung
 - [Leistungen](${u}/leistungen/): Übersicht aller Leistungen mit Preisrahmen
@@ -50,7 +50,7 @@ ${gewerbeSeiten.map((g) => `- [${g.nav}](${u}/gewerbe/${g.slug}/)`).join('\n')}
 - [Über uns](${u}/ueber-uns/): Inhaber, Team, Erfahrung, Technik
 
 ## Durchmesser mit Preis
-${durchmesserSeiten.map((d) => `- [Kernbohrung Ø ${d.mm} mm](${u}/kernbohrung-${d.mm}-mm/): ${eur(satz(d.mm))} je cm Bohrtiefe in Beton/Stahlbeton (Preisliste 2026, brutto)`).join('\n')}
+${durchmesserSeiten.map((d) => `- [Kernbohrung Ø ${d.mm} mm](${u}/kernbohrung-${d.mm}-mm/): ${eur(satz(d.mm))} je cm Bohrtiefe in Beton/Stahlbeton (Preisliste __PREISJAHR__, brutto)`).join('\n')}
 
 ## Wonach Kunden suchen und was wir antworten
 ${kernLeistungen.map((k) => services.find((s) => s.slug === k)).map((s) => `- ${s.suchbegriffe.join(', ')}: ${md(s.antwort)} Mehr: ${u}/${s.slug}/`).join('\n')}

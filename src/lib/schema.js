@@ -3,7 +3,7 @@ import { staffel, regeln, satz } from '../data/preisliste.js';
 import fs from 'node:fs';
 import { projekte } from '../data/projekte.js';
 
-// Preisspanne je cm aus der Preisliste 2026 (eine Quelle, nichts von Hand eintragen).
+// Preisspanne je cm aus der Preisliste __PREISJAHR__ (eine Quelle, nichts von Hand eintragen).
 export const preisMin = Math.min(...staffel.map((z) => z[2]));
 export const preisMax = Math.max(...staffel.map((z) => z[2]));
 
@@ -44,7 +44,7 @@ export const articleSchema = (a, bild) => ({
   mainEntityOfPage: `${site.url}/ratgeber/${a.slug}/`,
 });
 
-// Kernbohr-Leistungen mit Preis (Preisliste 2026): Angebot als Spanne je cm Bohrtiefe.
+// Kernbohr-Leistungen mit Preis (Preisliste __PREISJAHR__): Angebot als Spanne je cm Bohrtiefe.
 const MIT_PREIS = ['kernbohrung', 'kernbohrung-waermepumpe-klimaanlage', 'wanddurchbruch-dunstabzugshaube', 'kamin-sanitaer-anschluesse', 'kernbohrung-notdienst-wochenende'];
 // Angebot mit Preisspanne je cm (für Leistungs-, Orts- und Durchmesserseiten).
 export const cmAngebot = (min = preisMin, max = preisMax, text) => ({
@@ -56,7 +56,7 @@ export const cmAngebot = (min = preisMin, max = preisMax, text) => ({
     minPrice: min,
     maxPrice: max,
     unitText: 'cm Bohrtiefe',
-    description: text || `Preisliste 2026, Beton und Stahlbeton, brutto. Mindestauftragswert ${regeln.mindestpreis} €.`,
+    description: text || `Preisliste __PREISJAHR__, Beton und Stahlbeton, brutto. Mindestauftragswert ${regeln.mindestpreis} €.`,
   },
   seller: { '@id': site.url + '/#business' },
 });
@@ -74,7 +74,7 @@ export const durchmesserService = (mm, beschreibung) => {
     description: beschreibung,
     provider: { '@id': site.url + '/#business' },
     areaServed: [{ '@type': 'City', name: 'Dresden' }, { '@type': 'AdministrativeArea', name: 'Sachsen' }],
-    ...(p ? { offers: cmAngebot(p, p, `Preisliste 2026: Ø ${mm} mm in Beton/Stahlbeton ${String(p.toFixed(2)).replace('.', ',')} € je cm Bohrtiefe, brutto. Anfahrt ${regeln.anfahrt} € im Umkreis bis ca. 30 km um Dresden, Mindestauftragswert ${regeln.mindestpreis} €.`) } : {}),
+    ...(p ? { offers: cmAngebot(p, p, `Preisliste __PREISJAHR__: Ø ${mm} mm in Beton/Stahlbeton ${String(p.toFixed(2)).replace('.', ',')} € je cm Bohrtiefe, brutto. Anfahrt ${regeln.anfahrt} € im Umkreis bis ca. 30 km um Dresden, Mindestauftragswert ${regeln.mindestpreis} €.`) } : {}),
   };
 };
 
@@ -89,7 +89,7 @@ export const preisAngebot = (slug) =>
           minPrice: preisMin,
           maxPrice: preisMax,
           unitText: 'cm Bohrtiefe',
-          description: `Preisliste 2026: je nach Durchmesser (${regeln.minDurchmesser}–${regeln.maxDurchmesser} mm) und Material. Mindestauftragswert ${regeln.mindestpreis} €, Anfahrt ${regeln.anfahrt} € im Umkreis bis ca. 30 km um Dresden.`,
+          description: `Preisliste __PREISJAHR__: je nach Durchmesser (${regeln.minDurchmesser}–${regeln.maxDurchmesser} mm) und Material. Mindestauftragswert ${regeln.mindestpreis} €, Anfahrt ${regeln.anfahrt} € im Umkreis bis ca. 30 km um Dresden.`,
         },
         seller: { '@id': site.url + '/#business' },
       }
