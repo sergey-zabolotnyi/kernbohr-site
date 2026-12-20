@@ -33,7 +33,7 @@ export const projekte = [
     ],
     warumTitel: 'Warum Fugen schneiden?',
     warum: [
-      'Beton schwindet beim Aushärten und dehnt sich bei Wärme aus. Geschnittene Fugen geben ihm dafür eine Sollbruchstelle, so entstehen keine wilden Risse. Mehr dazu auf der Seite <a href="/fugenschneiden/">Fugenschneiden in Dresden und Sachsen</a>.',
+      'Beton schwindet beim Aushärten und dehnt sich bei Wärme aus. Geschnittene Fugen geben ihm dafür eine Sollbruchstelle, so entstehen keine wilden Risse. Mehr dazu auf der Seite <a href="/fugenschneiden/">Fugenschneiden in Dresden und Sachsen</a>. Unser Einsatzgebiet um Wilsdruff: <a href="/kernbohrung-in-wilsdruff/">Kernbohrung und Betonarbeiten in Wilsdruff</a>.',
       'Ein Angebot erhalten Sie nach Maßen oder Foto der Fläche: <a href="/kontakt/">Anfrage senden</a>.',
     ],
     faq: [
