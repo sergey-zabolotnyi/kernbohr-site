@@ -67,6 +67,23 @@ export const orte = [
     ],
   },
   {
+    slug: 'wilsdruff',
+    referenz: ['/referenzen/fugenschneiden-beton-hiw/', 'Fugenschneiden in einer Betonfläche in Wilsdruff für die HIW Hoch- und Ingenieurbau Wilsdruff GmbH'],
+    name: 'Wilsdruff',
+    lage: 'Wilsdruff, Kesselsdorf, Grumbach, Mohorn, Helbigsdorf und Umgebung',
+    intro: 'Betonarbeiten westlich von Dresden: Fugenschneiden, Kernbohrung und Betonsägen in Wilsdruff, zuletzt am 18. Dezember 2026 für die HIW Hoch- und Ingenieurbau Wilsdruff GmbH.',
+    kurz: 'Wilsdruff liegt rund 15 km westlich von Dresden und damit in unserem üblichen Anfahrtsbereich (85 € je Einsatz). Hier schneiden wir Fugen in Betonflächen und bohren Durchführungen für Leitungen und Lüftung. Kernbohrung nach Preisliste 2026 ab 1,20 € je cm Bohrtiefe in Beton, Mindestauftragswert 250 €.',
+    typisch: [
+      ['Baufirmen und Betonflächen', 'Fugenschneiden im Außenbereich, wie zuletzt für HIW: Schnittlinien werden vorher angezeichnet, dann Fuge für Fuge geschnitten. Termine stimmen wir direkt mit der Bauleitung ab.'],
+      ['Betriebe und Gewerbe', 'Durchführungen für Leitungen, Lüftung und Anlagentechnik in Wänden und Decken von Hallen und Werkstätten.'],
+      ['Häuser in den Ortsteilen', 'In Kesselsdorf, Grumbach oder Mohorn bohren wir Mauerdurchführungen für Wärmepumpe, Klimagerät und Hausanschlüsse.'],
+    ],
+    faq: [
+      ['Schneiden Sie in Wilsdruff auch Fugen in Beton?', 'Ja. Neben Kernbohrungen schneiden wir Fugen in Betonflächen, zuletzt am 18. Dezember 2026 im Auftrag der HIW. Für ein Angebot genügen Maße oder ein Foto der Fläche.'],
+      ['Gilt der Anfahrtssatz auch für die Ortsteile?', 'Der Satz von 85 € gilt im Umkreis bis ca. 30 km um Dresden. Bei weiter entfernten Ortsteilen nennen wir die Anfahrt vorab im Angebot.'],
+    ],
+  },
+  {
     slug: 'radeberg',
     name: 'Radeberg',
     lage: 'Radeberg, Liegau-Augustusbad, Wachau, Umgebung',
