@@ -9,7 +9,7 @@ const svg = Buffer.from(`<svg width="${w}" height="${h}" xmlns="http://www.w3.or
 <text x="64" y="250" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="84" fill="#fff">Kernbohr-Expert</text>
 <text x="64" y="330" font-family="Arial, Helvetica, sans-serif" font-size="44" fill="#fff">Kernbohrung &amp; Wanddurchbruch</text>
 <text x="64" y="390" font-family="Arial, Helvetica, sans-serif" font-size="44" fill="#fff">Dresden und Sachsen</text>
-<text x="64" y="500" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="40" fill="#e8590c">24/7 erreichbar · +49 177 190 90 49</text>
+<text x="64" y="500" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="40" fill="#e8590c">Mo–Sa 7–19 Uhr · +49 177 190 90 49</text>
 </svg>`);
 await sharp(base).composite([{ input: svg }]).jpeg({ quality: 82 }).toFile('public/og-default.jpg');
 console.log('og-default.jpg erstellt');

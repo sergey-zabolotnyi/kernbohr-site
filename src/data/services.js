@@ -293,15 +293,15 @@ faqs.push(
 );
 
 const extra = {
-  kernbohrung: { icon: 'drill', media: ['werk-bohrstaender', 'video-bohrkern-80', 'video-kernbohr-schiene', 'werk-wand-gross'] },
+  kernbohrung: { icon: 'drill', media: ['werk-bohrstaender', 'video-bohrkern-80', 'video-kernbohr-schiene', 'werk-wand-gross'], guide: 'leitungen-bewehrung-orten-kernbohrung' },
   wanddurchbruch: { icon: 'opening', media: ['werk-oeffnung-schiene', 'werk-oeffnung-geruest', 'video-wandsaege', 'werk-bohrkrone-152'], guide: 'wanddurchbruch-tragende-wand' },
   betonsaegen: { icon: 'saw', media: ['video-wandsaege', 'hiw-video-schnitt', 'video-fugenschneider'] },
-  fugenschneiden: { icon: 'joint', media: ['hiw-video-schnitt', 'video-fugenschneider', 'hiw-fuge-05', 'hiw-fuge-01'] },
+  fugenschneiden: { icon: 'joint', media: ['hiw-video-schnitt', 'video-fugenschneider', 'hiw-fuge-05', 'hiw-fuge-01'], guide: 'fugenschneiden-beton-ratgeber' },
   schlitzfraesen: { icon: 'slot', media: ['schlitz-01', 'video-schlitze-trasse', 'werk-schlitz-bogen', 'werk-schlitz-gewoelbe', 'werk-schlitz-gewoelbe-2', 'werk-schlitz-wand', 'werk-schlitz-deckenbogen'] },
-  'rueckbau-teilabbruch': { icon: 'hammer', media: ['video-markierung', 'video-wandsaege'] },
+  'rueckbau-teilabbruch': { icon: 'hammer', media: ['video-markierung', 'video-wandsaege'], guide: 'entkernung-altbau-dresden' },
   'kernbohrung-waermepumpe-klimaanlage': { icon: 'fan', media: ['werk-fassade', 'werk-durchfuehrung-decke', 'werk-bohrstaender'], guide: 'waermepumpe-kernbohrung' },
-  'wanddurchbruch-dunstabzugshaube': { icon: 'hood', media: ['werk-wand-125', 'werk-unterzug', 'video-kernbohr-schiene'] },
-  'kamin-sanitaer-anschluesse': { icon: 'flame', media: [] },
+  'wanddurchbruch-dunstabzugshaube': { icon: 'hood', media: ['werk-wand-125', 'werk-unterzug', 'video-kernbohr-schiene'], guide: 'kernbohrung-dunstabzugshaube-durchmesser' },
+  'kamin-sanitaer-anschluesse': { icon: 'flame', media: [], guide: 'kernbohrung-kaminofen-ofenrohr' },
   'kernbohrung-notdienst-wochenende': { icon: 'clock', media: ['werk-bohrstaender', 'video-kernbohr-schiene'] },
 };
 services.forEach((s) => Object.assign(s, extra[s.slug] ?? { icon: 'drill', media: [] }));
