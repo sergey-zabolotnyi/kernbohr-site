@@ -5,6 +5,7 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import ArtikelCta from '../../components/ArtikelCta.astro';
 import { articles } from '../../data/articles.js';
+import { verwandt } from '../../data/ratgeberVerwandt.js';
 import { site } from '../../data/site.js';
 import { artikelBild } from '../../data/kartenbild.js';
 import HeroPreload from '../../components/HeroPreload.astro';
@@ -18,7 +19,12 @@ export function getStaticPaths() {
 const zeigePruefvermerk = true; // Inhaber hat zugestimmt (04.12.2026): Name als Autor/Prüfer sichtbar, passend zum Article-Schema
 const { a } = Astro.props;
 const date = new Date(a.date).toLocaleDateString('de-DE', { day: '2-digit', month: 'long', year: 'numeric' });
-const more = articles.filter((x) => x.slug !== a.slug).slice(0, 3);
+const more = (verwandt[a.slug] ?? []).map((slug) => {
+  const ziel = articles.find((x) => x.slug === slug);
+  if (!ziel) throw new Error(`ratgeberVerwandt.js: unbekannter Artikel "${slug}"`);
+  return ziel;
+});
+if (!more.length) more.push(...articles.filter((x) => x.slug !== a.slug).slice(0, 3));
 ---
 <Base
   title={a.title}
