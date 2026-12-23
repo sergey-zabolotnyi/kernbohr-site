@@ -46,9 +46,16 @@ const endpoint = url ? url.replace(/\/+$/, '') + '/lead' : '';
     <label for="af-text">Ihre Nachricht (optional: Ø, Tiefe, Material)</label>
     <textarea id="af-text" name="text" rows="3" maxlength="400" placeholder="z. B. 2 Bohrungen Ø 82 mm, Außenwand Beton, 24 cm"></textarea>
   </div>
+  {url && (
+    <div data-direkt>
+      <label for="af-foto">Fotos der Bohrstelle (optional, bis zu 3)</label>
+      <input id="af-foto" type="file" accept="image/*" multiple>
+      <p class="note" id="af-foto-info" role="status" aria-live="polite">Am besten mit Maßband oder Zollstock im Bild.</p>
+    </div>
+  )}
   {url && (<>
     <input name="hp" class="visually-hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <label class="kb-ok" data-direkt><input type="checkbox" name="einwilligung"> <span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage an Herrn Salcutan übermittelt werden (<a href="/datenschutzerklaerung/#rueckruf">Datenschutz</a>).</span></label>
+    <label class="kb-ok" data-direkt><input type="checkbox" name="einwilligung"> <span>Ich bin einverstanden, dass meine Angaben und Fotos zur Bearbeitung der Anfrage an Herrn Salcutan übermittelt werden (<a href="/datenschutzerklaerung/#rueckruf">Datenschutz</a>).</span></label>
   </>)}
   <p class="note">Bei „WhatsApp“ und „E-Mail“ öffnet sich Ihre App mit der fertigen Nachricht. Mehr in der <a href="/datenschutzerklaerung/">Datenschutzerklärung</a>.</p>
   <div class="btns">
@@ -65,9 +72,28 @@ const endpoint = url ? url.replace(/\/+$/, '') + '/lead' : '';
   const zeige = () => {
     const weg = new FormData(f).get('weg');
     txt.textContent = TXT[weg];
-    const ok = f.querySelector('[data-direkt]');
-    if (ok) ok.hidden = weg !== 'rueckruf';
+    f.querySelectorAll('[data-direkt]').forEach((x) => { x.hidden = weg !== 'rueckruf'; });
   };
+  // Fotos vor dem Versand verkleinern (max. 1280 px, JPEG): entfernt auch EXIF-Daten wie den Aufnahmeort.
+  const klein = (file) => new Promise((res, rej) => {
+    const u = URL.createObjectURL(file), img = new Image();
+    img.onload = () => {
+      const k = Math.min(1, 1280 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+      c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(u);
+      let q = 0.8, d = c.toDataURL('image/jpeg', q);
+      while (d.length > 900000 && q > 0.3) { q -= 0.15; d = c.toDataURL('image/jpeg', q); }
+      res(d);
+    };
+    img.onerror = () => { URL.revokeObjectURL(u); rej(new Error('foto')); };
+    img.src = u;
+  });
+  const foto = document.getElementById('af-foto'), fotoInfo = document.getElementById('af-foto-info');
+  const fotoStart = fotoInfo ? fotoInfo.textContent : '';
+  if (foto) foto.addEventListener('change', () => {
+    const n = foto.files.length;
+    fotoInfo.textContent = n > 3 ? 'Es werden die ersten 3 Fotos gesendet.' : n ? `${n} ${n === 1 ? 'Foto' : 'Fotos'} ausgewählt.` : fotoStart;
+  });
   f.addEventListener('change', zeige);
   zeige();
   f.addEventListener('submit', async (e) => {
@@ -91,11 +117,17 @@ const endpoint = url ? url.replace(/\/+$/, '') + '/lead' : '';
     if (!d.einwilligung) { hint.textContent = 'Bitte der Übermittlung Ihrer Angaben zustimmen.'; return; }
     btn.disabled = true; hint.textContent = 'Wird gesendet …';
     try {
+      const fotos = [];
+      for (const x of [...(foto ? foto.files : [])].slice(0, 3)) {
+        try { fotos.push(await klein(x)); } catch (err) { fotoInfo.textContent = 'Ein Foto konnte nicht gelesen werden und fehlt in der Anfrage.'; }
+      }
+      const fehlend = Math.min(foto ? foto.files.length : 0, 3) - fotos.length;
       const anliegen = `Kontaktformular, Rückruf ${d.wann}: ${d.was}${d.text ? '. ' + d.text : ''}`;
-      const r = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: d.name, telefon: d.tel.replace(/[^+\d\s()/.-]/g, '').trim(), ort: d.ort.trim().length > 1 ? d.ort : 'nicht angegeben', anliegen, sprache: 'de', einwilligung: true, hp: d.hp }) });
+      const r = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: d.name, telefon: d.tel.replace(/[^+\d\s()/.-]/g, '').trim(), ort: d.ort.trim().length > 1 ? d.ort : 'nicht angegeben', anliegen, sprache: 'de', einwilligung: true, hp: d.hp, fotos }) });
       const j = await r.json().catch(() => ({}));
       if (!r.ok || !j.ok) throw new Error('send');
       f.reset(); zeige();
+      if (fotoInfo) fotoInfo.textContent = fehlend ? 'Ein Foto konnte nicht gelesen werden. Bitte senden Sie es per WhatsApp.' : fotoStart;
       hint.textContent = 'Danke, Ihre Anfrage ist bei uns angekommen. Wir rufen Sie zurück.';
       if (window.kbTrack) window.kbTrack('Formular');
     } catch (err) {
