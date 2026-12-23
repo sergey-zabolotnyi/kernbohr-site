@@ -112,14 +112,14 @@ import { site } from '../data/site.js';
       <div class="kb-result-top">Ihr Richtpreis · brutto, unverbindlich</div>
       <div class="kb-price"><span id="kb-total">–</span></div>
       <details class="kb-details" open>
-        <summary>Berechnung anzeigen</summary>
+        <summary>Berechnung<span class="kb-lang"> anzeigen</span></summary>
         <ul class="kb-break" id="kb-break"></ul>
         <div class="kb-min" id="kb-min" hidden>Mindestauftragswert {regeln.mindestpreis} € angewendet.</div>
       </details>
       <div class="kb-actions">
-        <a id="kb-wa" class="kb-btn kb-btn-wa" href="#" rel="noopener">Per WhatsApp anfragen</a>
-        <a id="kb-mail" class="kb-btn kb-btn-mail" href="#">Per E-Mail anfragen</a>
-        <button type="button" id="kb-pdf" class="kb-btn kb-btn-pdf">PDF-Angebot herunterladen</button>
+        <a id="kb-wa" class="kb-btn kb-btn-wa" href="#" rel="noopener"><span class="kb-lang">Per </span>WhatsApp<span class="kb-lang"> anfragen</span></a>
+        <a id="kb-mail" class="kb-btn kb-btn-mail" href="#"><span class="kb-lang">Per </span>E-Mail<span class="kb-lang"> anfragen</span></a>
+        <button type="button" id="kb-pdf" class="kb-btn kb-btn-pdf">PDF-Angebot<span class="kb-lang"> herunterladen</span></button>
       </div>
       <p class="kb-note">Richtwert, unverbindlich. Alle Preise sind Endpreise (brutto) laut Preisliste __PREISJAHR__. Die Pilotbohrung (Dübel für den Bohrständer, {eur(regeln.pilotbohrung)} je Bohrung) ist enthalten. Bewehrungsstahl ab Ø 10 mm (1 €/cm) und Wartezeit werden bei Bedarf gesondert berechnet. Die Bohrtiefe beträgt bis 2 m bei Durchmessern bis 250 mm. Anfahrt gilt im Umkreis bis ca. 30 km um Dresden, darüber hinaus nach Vereinbarung. Das PDF wird in Ihrem Browser erstellt, es werden keine Daten übertragen. Tipp: Ein Foto der Baustelle per WhatsApp beschleunigt das Angebot.</p>
     </div>
@@ -271,8 +271,18 @@ import { site } from '../data/site.js';
     .kb-price{display:flex;align-items:baseline;gap:.5rem}
     .kb-price::after{content:"brutto, unverbindlich";font-size:.7rem;font-weight:500;color:#f8a66e}
     .kb-details:not([open])>.kb-break,.kb-details:not([open])>.kb-min{display:none}
-    .kb-actions{grid-template-columns:1fr 1fr;margin:.6rem 0 .3rem;gap:.5rem}
-    .kb-btn{padding:.6rem .4rem;font-size:.85rem;min-height:44px}
+    /* Kompakte Leiste: Preis und eine Hauptaktion in einer Zeile, der Rest als Textlinks, damit die Regler sichtbar bleiben */
+    .kb-result{display:flex;flex-wrap:wrap;align-items:center;gap:0 1.1rem;overflow:visible;padding:.7rem .9rem .75rem}
+    .kb-price{flex:1 1 40%;flex-direction:column;align-items:flex-start;gap:0;font-size:1.5rem;line-height:1.2;white-space:nowrap}
+    .kb-actions{display:contents}
+    .kb-btn{padding:.6rem .9rem;font-size:.95rem;min-height:44px}
+    .kb-details{order:2}
+    .kb-details[open]{flex:1 0 100%}
+    .kb-details>summary{padding:.7rem 0}
+    .kb-btn-mail,.kb-btn-pdf{order:3;background:none;border:0;padding:.7rem 0;font-weight:600;font-size:.85rem;color:#fff;text-decoration:underline;text-underline-offset:3px}
+    .kb-note{order:4}
+    .kb-result.kb-minimum .kb-price::after{content:"Mindestpreis je Auftrag"}
+    .kb-lang{display:none}
     .kb-note{display:none}
     .kb-details[open]~.kb-actions~.kb-note{display:block}
     .kb-toggles{grid-template-columns:1fr}
@@ -422,6 +432,7 @@ import { site } from '../data/site.js';
       el.list.append(li);
     });
     el.min.hidden = !r.mindestpreisGreift;
+    el.min.closest('.kb-result').classList.toggle('kb-minimum', !!r.mindestpreisGreift);
 
     let text;
     if (multi && pos.length > 1) {

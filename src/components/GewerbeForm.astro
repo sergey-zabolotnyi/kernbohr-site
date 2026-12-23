@@ -1,6 +1,9 @@
 ---
 import Icon from './Icon.astro';
 import { site } from '../data/site.js';
+// Direktversand über den Chat-Worker (/lead). Ohne PUBLIC_CHAT_URL öffnet sich wie früher die E-Mail-App.
+const url = import.meta.env.PUBLIC_CHAT_URL;
+const endpoint = url ? url.replace(/\/+$/, '') + '/lead' : '';
 ---
 <form class="kb-form" id="gewerbe-form" novalidate>
   <div class="row2">
@@ -23,8 +26,8 @@ import { site } from '../data/site.js';
     </div>
   </fieldset>
   <div class="row2">
-    <div><label for="gw-objekt">Objekt und Ort</label><input id="gw-objekt" name="objekt" placeholder="z. B. Bürogebäude, Dresden-Altstadt"></div>
-    <div><label for="gw-zeit">Zeitraum</label><input id="gw-zeit" name="zeit" placeholder="z. B. KW 49 bis 51"></div>
+    <div><label for="gw-objekt">Objekt und Ort</label><input id="gw-objekt" name="objekt" maxlength="80" placeholder="z. B. Bürogebäude, Dresden-Altstadt"></div>
+    <div><label for="gw-zeit">Zeitraum</label><input id="gw-zeit" name="zeit" maxlength="40" placeholder="z. B. KW 49 bis 51"></div>
   </div>
   <div>
     <label for="gw-einsatz">Einsatzzeit</label>
@@ -38,19 +41,23 @@ import { site } from '../data/site.js';
   </div>
   <div>
     <label for="gw-text">Umfang (Bohrliste, Meter, Leistungsverzeichnis)</label>
-    <textarea id="gw-text" name="text" rows="5" placeholder="z. B. 40 Bohrungen Ø 100 bis 200 mm in Stahlbetondecke, Bohrliste und Plan folgen per E-Mail"></textarea>
+    <textarea id="gw-text" name="text" rows="4" maxlength="280" placeholder="z. B. 40 Bohrungen Ø 100 bis 200 mm in Stahlbetondecke, Bohrliste und Plan folgen per E-Mail"></textarea>
   </div>
-  <p class="note">Pläne, Bohrliste oder Leistungsverzeichnis senden Sie bitte als Anhang an <a href={`mailto:${site.email}`}>{site.email}</a>. Ihre Angaben werden nicht auf dieser Website gespeichert, sondern über Ihre E-Mail-App an uns gesendet. Mehr in der <a href="/datenschutzerklaerung/">Datenschutzerklärung</a>.</p>
+  {url && (<>
+    <input name="hp" class="visually-hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label class="kb-ok" ><input type="checkbox" name="einwilligung"> <span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage an Herrn Salcutan übermittelt werden (<a href="/datenschutzerklaerung/#rueckruf">Datenschutz</a>).</span></label>
+  </>)}
+  <p class="note">Pläne, Bohrliste oder Leistungsverzeichnis senden Sie bitte als Anhang an <a href={`mailto:${site.email}`}>{site.email}</a>. Mehr in der <a href="/datenschutzerklaerung/">Datenschutzerklärung</a>.</p>
   <div class="btns">
-    <button class="btn btn-main" type="submit"><Icon name="mail" size={20} /> Anfrage per E-Mail senden</button>
+    <button class="btn btn-main" type="submit"><Icon name="mail" size={20} /> {url ? 'Projekt anfragen' : 'Anfrage per E-Mail senden'}</button>
     <a class="btn btn-wa" href={`https://wa.me/${site.whatsapp}`} rel="noopener"><Icon name="whatsapp" size={20} /> WhatsApp</a>
   </div>
   <p id="gw-hint" class="note" role="status" aria-live="polite"></p>
 </form>
 
-<script define:vars={{ mail: site.email }}>
+<script define:vars={{ mail: site.email, telLink: site.phoneTel, telText: site.phoneDisplay, endpoint }}>
   const f = document.getElementById('gewerbe-form');
-  f.addEventListener('submit', (e) => {
+  f.addEventListener('submit', async (e) => {
     e.preventDefault();
     const fd = new FormData(f);
     const d = Object.fromEntries(fd);
@@ -63,6 +70,23 @@ import { site } from '../data/site.js';
       `Arbeiten: ${art}`, d.objekt ? `Objekt/Ort: ${d.objekt}` : '', d.zeit ? `Zeitraum: ${d.zeit}` : '', `Einsatzzeit: ${d.einsatz}`,
       d.text ? `Umfang: ${d.text}` : '',
     ].filter(Boolean).join('\n');
+    if (endpoint) {
+      const btn = f.querySelector('button[type=submit]');
+      if (!d.einwilligung) { hint.textContent = 'Bitte der Übermittlung Ihrer Angaben zustimmen.'; return; }
+      btn.disabled = true; hint.textContent = 'Wird gesendet …';
+      try {
+        const anliegen = ['Gewerbe: ' + art, d.mail ? 'E-Mail: ' + d.mail : '', d.zeit ? 'Zeitraum: ' + d.zeit : '', 'Einsatz: ' + d.einsatz, d.text ? 'Umfang: ' + d.text : ''].filter(Boolean).join(' | ');
+        const r = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: `${d.name} (${d.firma})`, telefon: d.tel.replace(/[^+\d\s()/.-]/g, '').trim(), ort: d.objekt.trim().length > 1 ? d.objekt : 'nicht angegeben', anliegen, sprache: 'de', einwilligung: true, hp: d.hp }) });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok || !j.ok) throw new Error('send');
+        f.reset(); hint.textContent = `Danke, Ihre Projektanfrage ist bei uns angekommen. Pläne und Bohrliste senden Sie bitte an ${mail}.`;
+        if (window.kbTrack) window.kbTrack('Formular Gewerbe');
+      } catch (err) {
+        hint.innerHTML = `Das hat leider nicht geklappt. Bitte rufen Sie uns an: <a href="tel:${telLink}">${telText}</a>.`;
+      }
+      btn.disabled = false;
+      return;
+    }
     location.href = `mailto:${mail}?subject=${encodeURIComponent('Anfrage Gewerbe: ' + art)}&body=${encodeURIComponent(lines)}`;
     hint.textContent = 'Ihre E-Mail-App öffnet sich. Bitte Anhänge (Plan, Bohrliste) dort hinzufügen und absenden.';
     if (window.kbTrack) window.kbTrack('Formular Gewerbe');
