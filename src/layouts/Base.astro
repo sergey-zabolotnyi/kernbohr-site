@@ -226,7 +226,7 @@ const nav = [
       <a class="s-offer" href="/kernbohrung-rechner/"><Icon name="euro" size={18} /> Preis</a>
     </nav>
     {umamiId && !noindex && (
-      <script is:inline>{`
+      <script is:inline>
         // Cookielose Ereigniszählung (Umami): nur Art des Klicks und Seitenpfad, keine Personendaten.
         window.kbTrack = function (name) { try { if (window.umami) window.umami.track(name, { seite: location.pathname }); } catch (e) {} };
         document.addEventListener('click', function (e) {
@@ -238,7 +238,7 @@ const nav = [
           else if (h.indexOf('wa.me') > -1) window.kbTrack('WhatsApp');
           else if (h.indexOf('mailto:') === 0) window.kbTrack('E-Mail');
         });
-      `}</script>
+      </script>
     )}
   </body>
 </html>
