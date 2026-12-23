@@ -472,3 +472,20 @@ a.card:not(.has-img):hover{border-top-color:var(--accent)}
 .seg-row a:hover{border-color:var(--accent)}
 .seg-row small{display:block;font-weight:400;font-size:.82rem;opacity:.75}
 @media (max-width:700px){.seg-row{grid-template-columns:1fr}}
+
+/* ===== Mobil: kürzere Wege (23.12.2026) ===== */
+.gallery-mehr{display:none}
+.kb-ok{display:flex;gap:.6rem;align-items:flex-start;font-weight:400;font-size:.92rem;margin:.4rem 0 .8rem}
+.kb-ok[hidden]{display:none}
+.kb-form .kb-ok{display:flex;font-weight:400}
+.kb-form .kb-ok[hidden]{display:none}
+.kb-form .kb-ok input{flex:none;width:22px;height:22px;min-height:0;margin:.1rem 0 0;padding:0}
+.kb-form input.visually-hidden{width:1px;padding:0;border:0}
+.byline{display:block}
+@media (max-width:768px){
+  .hero .btn{white-space:nowrap;flex:1 1 auto;padding:.7rem .7rem;gap:.4rem}
+  .gallery-lang{grid-template-columns:1fr 1fr}
+  .gallery-lang figure:nth-child(n+13){display:none}
+  .gallery-lang figcaption{font-size:.8rem;padding:.5rem .6rem}
+  .gallery-lang+.gallery-mehr{display:block;width:100%;margin-top:1rem}
+}

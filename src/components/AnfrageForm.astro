@@ -1,6 +1,9 @@
 ---
 import Icon from './Icon.astro';
 import { site } from '../data/site.js';
+// Rückruf-Wünsche gehen direkt über den Chat-Worker (/lead) per E-Mail an den Inhaber. Ohne PUBLIC_CHAT_URL öffnet sich wie früher WhatsApp.
+const url = import.meta.env.PUBLIC_CHAT_URL;
+const endpoint = url ? url.replace(/\/+$/, '') + '/lead' : '';
 ---
 <form class="kb-form" id="anfrage" novalidate>
   <div class="row2">
@@ -30,6 +33,7 @@ import { site } from '../data/site.js';
       </select>
     </div>
   </div>
+  <div><label for="af-ort">Ort der Baustelle</label><input id="af-ort" name="ort" autocomplete="address-level2" placeholder="z. B. Dresden-Plauen" maxlength="80"></div>
   <fieldset>
     <legend>Wie sollen wir antworten?</legend>
     <div class="kb-radio">
@@ -39,35 +43,64 @@ import { site } from '../data/site.js';
     </div>
   </fieldset>
   <div>
-    <label for="af-text">Ihre Nachricht (Ø, Tiefe, Material, Ort)</label>
-    <textarea id="af-text" name="text" rows="4" placeholder="z. B. 2 Bohrungen Ø 82 mm, Außenwand, Dresden-Plauen"></textarea>
+    <label for="af-text">Ihre Nachricht (optional: Ø, Tiefe, Material)</label>
+    <textarea id="af-text" name="text" rows="3" maxlength="400" placeholder="z. B. 2 Bohrungen Ø 82 mm, Außenwand Beton, 24 cm"></textarea>
   </div>
-  <p class="note">Foto der Baustelle? Senden Sie es nach dem Absenden direkt per WhatsApp. Ihre Angaben werden nicht auf dieser Website gespeichert, sondern über Ihre WhatsApp- oder E-Mail-App an uns gesendet. Mehr in der <a href="/datenschutzerklaerung/">Datenschutzerklärung</a>.</p>
+  {url && (<>
+    <input name="hp" class="visually-hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label class="kb-ok" data-direkt><input type="checkbox" name="einwilligung"> <span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage an Herrn Salcutan übermittelt werden (<a href="/datenschutzerklaerung/#rueckruf">Datenschutz</a>).</span></label>
+  </>)}
+  <p class="note">Bei „WhatsApp“ und „E-Mail“ öffnet sich Ihre App mit der fertigen Nachricht. Mehr in der <a href="/datenschutzerklaerung/">Datenschutzerklärung</a>.</p>
   <div class="btns">
-    <button class="btn btn-main" type="submit"><Icon name="phone" size={20} /> Rückruf anfordern</button>
+    <button class="btn btn-main" type="submit"><Icon name="phone" size={20} /> <span id="af-btn">Rückruf anfordern</span></button>
     <a class="btn btn-wa" href={`https://wa.me/${site.whatsapp}`} rel="noopener"><Icon name="whatsapp" size={20} /> Foto per WhatsApp</a>
   </div>
   <p id="af-hint" class="note" role="status" aria-live="polite"></p>
 </form>
 
-<script define:vars={{ wa: site.whatsapp, mail: site.email }}>
+<script define:vars={{ wa: site.whatsapp, mail: site.email, telLink: site.phoneTel, telText: site.phoneDisplay, endpoint }}>
   const f = document.getElementById('anfrage');
-  f.addEventListener('submit', (e) => {
+  const hint = document.getElementById('af-hint'), btn = f.querySelector('button[type=submit]'), txt = document.getElementById('af-btn');
+  const TXT = { rueckruf: 'Rückruf anfordern', whatsapp: 'Weiter in WhatsApp', mail: 'Weiter zur E-Mail' };
+  const zeige = () => {
+    const weg = new FormData(f).get('weg');
+    txt.textContent = TXT[weg];
+    const ok = f.querySelector('[data-direkt]');
+    if (ok) ok.hidden = weg !== 'rueckruf';
+  };
+  f.addEventListener('change', zeige);
+  zeige();
+  f.addEventListener('submit', async (e) => {
     e.preventDefault();
     const d = Object.fromEntries(new FormData(f));
-    const hint = document.getElementById('af-hint');
-    if (!d.name?.trim() || !d.tel?.trim()) { hint.textContent = 'Bitte Name und Telefonnummer angeben.'; return; }
+    const fehlt = (id, t) => { hint.textContent = t; document.getElementById(id).focus(); };
+    if ((d.name || '').trim().length < 2) return fehlt('af-name', 'Bitte Ihren Namen angeben.');
+    if ((d.tel.match(/\d/g) || []).length < 6) return fehlt('af-tel', 'Bitte eine gültige Telefonnummer angeben.');
     const lines = [
       d.weg === 'rueckruf' ? 'Bitte um Rückruf.' : 'Anfrage',
-      `Name: ${d.name}`, `Telefon: ${d.tel}`, `Anliegen: ${d.was}`, `Erreichbar: ${d.wann}`,
+      `Name: ${d.name}`, `Telefon: ${d.tel}`, `Anliegen: ${d.was}`, d.ort ? `Ort: ${d.ort}` : '', `Erreichbar: ${d.wann}`,
       d.text ? `Nachricht: ${d.text}` : '',
     ].filter(Boolean).join('\n');
-    if (d.weg === 'mail') {
-      location.href = `mailto:${mail}?subject=${encodeURIComponent('Anfrage: ' + d.was)}&body=${encodeURIComponent(lines)}`;
-    } else {
-      window.open(`https://wa.me/${wa}?text=${encodeURIComponent(lines)}`, '_blank', 'noopener');
+    if (d.weg === 'mail' || d.weg === 'whatsapp' || !endpoint) {
+      if (d.weg === 'mail') location.href = `mailto:${mail}?subject=${encodeURIComponent('Anfrage: ' + d.was)}&body=${encodeURIComponent(lines)}`;
+      else window.open(`https://wa.me/${wa}?text=${encodeURIComponent(lines)}`, '_blank', 'noopener');
+      if (window.kbTrack) window.kbTrack('Formular App geöffnet');
+      hint.textContent = 'Fast fertig: Bitte senden Sie die vorbereitete Nachricht in der geöffneten App ab.';
+      return;
     }
-    if (window.kbTrack) window.kbTrack('Formular');
-    hint.textContent = 'Danke! Bitte senden Sie die vorbereitete Nachricht in der geöffneten App ab. Wir melden uns schnellstmöglich.';
+    if (!d.einwilligung) { hint.textContent = 'Bitte der Übermittlung Ihrer Angaben zustimmen.'; return; }
+    btn.disabled = true; hint.textContent = 'Wird gesendet …';
+    try {
+      const anliegen = `Kontaktformular, Rückruf ${d.wann}: ${d.was}${d.text ? '. ' + d.text : ''}`;
+      const r = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: d.name, telefon: d.tel.replace(/[^+\d\s()/.-]/g, '').trim(), ort: d.ort.trim().length > 1 ? d.ort : 'nicht angegeben', anliegen, sprache: 'de', einwilligung: true, hp: d.hp }) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || !j.ok) throw new Error('send');
+      f.reset(); zeige();
+      hint.textContent = 'Danke, Ihre Anfrage ist bei uns angekommen. Wir rufen Sie zurück.';
+      if (window.kbTrack) window.kbTrack('Formular');
+    } catch (err) {
+      hint.innerHTML = `Das hat leider nicht geklappt. Bitte rufen Sie uns an: <a href="tel:${telLink}">${telText}</a>.`;
+    }
+    btn.disabled = false;
   });
 </script>

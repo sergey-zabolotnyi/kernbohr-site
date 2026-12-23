@@ -9,7 +9,7 @@ const list = items(ids);
     <div class="wrap">
       {eyebrow && <span class="eyebrow">{eyebrow}</span>}
       {title && <h2>{title}</h2>}
-      <div class="gallery">
+      <div class={`gallery${list.length > 12 ? ' gallery-lang' : ''}`}>
         {list.map((m) => (
           <figure>
             {m.type === 'image' ? (
@@ -21,6 +21,10 @@ const list = items(ids);
           </figure>
         ))}
       </div>
+      {list.length > 12 && <button type="button" class="btn btn-line gallery-mehr" data-gallery-mehr>Alle {list.length} Fotos und Videos zeigen</button>}
     </div>
   </section>
 )}
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-gallery-mehr]').forEach((b) => b.addEventListener('click', () => { b.previousElementSibling?.classList.remove('gallery-lang'); b.remove(); }));
+</script>
