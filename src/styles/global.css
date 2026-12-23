@@ -375,6 +375,11 @@ a.card:not(.has-img):hover{border-top-color:var(--accent)}
   .card:not(.has-img):has(> .ico){display:grid;grid-template-columns:44px 1fr;gap:.1rem .8rem;padding:.8rem .9rem;align-items:center}
   .card:not(.has-img):not(:has(> .ico)){padding:1rem 1.1rem}
   .card:not(.has-img) .ico{grid-row:1 / span 3;width:44px;height:44px;border-radius:12px}
+  /* Text neben dem Symbol bleibt in der rechten Spalte, Listen mit Orten und alles danach nutzen die volle Breite */
+  .card:not(.has-img):has(> .ico)>:not(.ico){grid-column:2}
+  .card:not(.has-img):has(> .ico)>.chips,.card:not(.has-img):has(> .ico)>.chips~*{grid-column:1/-1}
+  .card:has(> .chips)>.ico{grid-row:1 / span 2}
+  .card>.chips{margin:.7rem 0}
   .card:not(.has-img) h3{margin:0;font-size:1.02rem}
   .card:not(.has-img) p{margin:0;font-size:.88rem}
 }

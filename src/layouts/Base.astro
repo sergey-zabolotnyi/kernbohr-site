@@ -227,6 +227,11 @@ const nav = [
     </nav>
     {umamiId && !noindex && (
       <script is:inline>
+        // Eigene Geräte nicht mitzählen: einmal /?nicht-zaehlen öffnen (rückgängig mit /?zaehlen). Umami prüft den Eintrag umami.disabled selbst.
+        try {
+          if (location.search === '?nicht-zaehlen') { localStorage.setItem('umami.disabled', '1'); alert('Dieses Gerät wird in der Statistik nicht mehr gezählt.'); }
+          if (location.search === '?zaehlen') { localStorage.removeItem('umami.disabled'); alert('Dieses Gerät wird wieder gezählt.'); }
+        } catch (e) {}
         // Cookielose Ereigniszählung (Umami): nur Art des Klicks und Seitenpfad, keine Personendaten.
         window.kbTrack = function (name) { try { if (window.umami) window.umami.track(name, { seite: location.pathname }); } catch (e) {} };
         document.addEventListener('click', function (e) {
