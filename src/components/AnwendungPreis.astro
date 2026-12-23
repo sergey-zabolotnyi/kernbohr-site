@@ -1,0 +1,40 @@
+---
+// Beispielpreis für typische Einzelaufträge (Dunstabzug, Klima, Kamin). Gerechnet mit berechne() aus preisliste.js, keine eigenen Preise.
+import Icon from './Icon.astro';
+import { site } from '../data/site.js';
+import { berechne, regeln, eur } from '../data/preisliste.js';
+const { slug } = Astro.props;
+const BEISPIELE = {
+  'wanddurchbruch-dunstabzugshaube': { titel: 'Was kostet die Bohrung für die Dunstabzugshaube?', faelle: [['Abluftrohr DN 125', 131, 24], ['Abluftrohr DN 150', 162, 24]], extra: 'Mauerkasten und Rohrmontage sind nicht enthalten.' },
+  'kernbohrung-waermepumpe-klimaanlage': { titel: 'Was kostet die Bohrung für Klimagerät oder Wärmepumpe?', faelle: [['Klimagerät (Split)', 82, 36], ['Wärmepumpe', 152, 36]], extra: 'Leitungen, Abdichtung und Anschluss sind nicht enthalten.' },
+  'kamin-sanitaer-anschluesse': { titel: 'Was kostet die Bohrung für Ofenrohr oder Abwasser?', faelle: [['Ofenrohr', 152, 24], ['Abwasser / Sanitär', 112, 24]], extra: 'Anschluss und Abdichtung sind nicht enthalten.' },
+};
+const b = BEISPIELE[slug];
+const zeilen = (b?.faelle ?? []).map(([name, d, tiefe]) => {
+  let n = 1;
+  while (berechne({ d, tiefe, anzahl: n + 1 }).summe <= regeln.mindestpreis) n++;
+  return { name, d, tiefe, n, eins: berechne({ d, tiefe }).total, sauger: berechne({ d, tiefe, wasser: true }).total };
+});
+const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Hallo, ich brauche eine Bohrung. Foto, Wandstärke und Ort sende ich gleich mit.')}`;
+---
+{b && (
+  <section class="soft">
+    <div class="wrap">
+      <span class="eyebrow">Preis</span>
+      <h2>{b.titel}</h2>
+      <p class="lead">Als Richtpreis in Beton oder Stahlbeton, brutto und inklusive Anfahrt im Umkreis bis ca. 30 km um Dresden:</p>
+      <div class="table-scroll" tabindex="0" role="group" aria-label="Tabelle (seitlich scrollbar)">
+        <table class="facts">
+          <thead><tr><th>Beispiel</th><th>1 Bohrung</th><th>Zum selben Preis</th></tr></thead>
+          <tbody>{zeilen.map((z) => <tr><th scope="row">{z.name}<br /><small>Ø {z.d} mm, {z.tiefe} cm Wand</small></th><td>{eur(z.eins)}</td><td>bis zu {z.n} Bohrungen</td></tr>)}</tbody>
+        </table>
+      </div>
+      <p><strong>Gut zu wissen:</strong>{' '}{eur(regeln.mindestpreis)} ist unser Mindestauftragswert. Planen Sie weitere Bohrungen für denselben Termin ein, das kostet oft nichts extra.{zeilen.every((z) => z.sauger === z.eins) && ' Bei einer einzelnen Bohrung ist auch der Wassersauger mit Bediener in diesem Betrag enthalten.'}</p>
+      <p class="note">Die Werte gelten für waagerechte Bohrungen an Werktagen tagsüber. Bewehrungsstahl ab Ø 10 mm kostet {eur(regeln.stahlProCm)} je cm. Für Mauerwerk nennen wir den Preis nach einem Foto. {b.extra}</p>
+      <div class="btns">
+        <a class="btn btn-wa" href={wa} rel="noopener"><Icon name="whatsapp" size={20} /> Foto senden, Preis erhalten</a>
+        <a class="btn btn-line" href="#kb-rechner"><Icon name="euro" size={20} /> Selbst berechnen</a>
+      </div>
+    </div>
+  </section>
+)}

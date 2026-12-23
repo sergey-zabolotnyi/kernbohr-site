@@ -3,6 +3,7 @@ import YouTubeVideos from '../components/YouTubeVideos.astro';
 import Base from '../layouts/Base.astro';
 import Rechner from '../components/Rechner.astro';
 import RueckrufKurz from '../components/RueckrufKurz.astro';
+import AnwendungPreis from '../components/AnwendungPreis.astro';
 import Icon from '../components/Icon.astro';
 import Gallery from '../components/Gallery.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
@@ -84,6 +85,8 @@ const schema = [
       )}
     </div>
   </section>
+
+  <AnwendungPreis slug={s.slug} />
 
   {sections.length > 0 && (
     <section>
