@@ -24,6 +24,8 @@ const kw = {};
 let placeholders = 0;
 
 for (const { url, html } of pages) {
+  // Skripte, die als Text statt als Code ausgegeben werden (Astro: is:inline mit {`...`}), laufen nie.
+  if (/<script[^>]*>\s*\{`/.test(html)) err(url, 'Inline-Skript wird als Text ausgegeben und läuft nicht');
   const title = (html.match(/<title>([\s\S]*?)<\/title>/) || [])[1]?.trim();
   const desc = (html.match(/<meta name="description" content="([^"]*)"/) || [])[1];
   const canon = (html.match(/<link rel="canonical" href="([^"]*)"/) || [])[1];
