@@ -1,10 +1,10 @@
-// Preisliste __PREISJAHR__ (Stand 05.01.2027) von Ion Salcutan. Einzige Quelle für Rechner und /preise/.
+// Preisliste __PREISJAHR__ (Stand 01.01.2027) von Ion Salcutan. Einzige Quelle für Rechner und /preise/.
 // Preise in € je cm Bohrtiefe. [lo mm, hi mm, Beton/Stahlbeton]. Mauerwerk kostet dasselbe (Inhaber, 29.12.2026).
-// Die gedruckte Liste beginnt bei Ø 14 mm und nennt Stahl ab 1,5 cm; auf der Website gilt weiter die frühere Angabe des Inhabers (ab Ø 20 mm, Stahl ab Ø 10 mm).
-export const stand = '05.01.2027';
+// Die gedruckte Liste nennt Stahl ab 1,5 cm; laut Inhaber (29.12.2026) gilt Bewehrung ab Ø 10 mm.
+export const stand = '01.01.2027';
 
 export const staffel = [
-  [20, 31, 1.3],
+  [14, 31, 1.3],
   [32, 51, 1.3],
   [52, 81, 1.3],
   [82, 101, 1.3],
@@ -30,11 +30,11 @@ export const staffelKompakt = staffel.reduce((acc, [lo, hi, b]) => {
 }, []);
 
 export const regeln = {
-  minDurchmesser: 20, // Inhaber: ab Ø 20 mm (darunter trifft man auf Bewehrung, normales Bohren)
+  minDurchmesser: 14, // Inhaber 29.12.2026: ab Ø 14 mm
   maxDurchmesser: 500,
   maxTiefeCm: 200, // Inhaber: bis 2 m Tiefe bei Durchmessern bis 250 mm
   maxTiefeBisDurchmesser: 250,
-  mindestpreis: 250, // vom Inhaber bestätigt: Mindestauftragswert
+  mindestpreis: 300, // Inhaber 29.12.2026: Mindestauftragswert (vorher 250)
   anfahrt: 90, // Preisliste 2027, gilt im Umkreis bis ca. 30 km um Dresden
   zuschlagUeberkopf: 0.5,
   zuschlagSchraeg: 0.5,

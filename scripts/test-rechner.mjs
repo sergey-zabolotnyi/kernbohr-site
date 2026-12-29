@@ -69,7 +69,7 @@ for (const [name, o] of [['Desktop', { viewport: { width: 1280, height: 900 } }]
   // Mindestauftragswert
   await p.fill('.kb-row:nth-child(1) .kb-r-c', '1'); await p.fill('.kb-row:nth-child(1) .kb-r-d', '30'); await p.fill('.kb-row:nth-child(1) .kb-r-t', '5');
   await p.fill('.kb-row:nth-child(2) .kb-r-c', '1'); await p.fill('.kb-row:nth-child(2) .kb-r-d', '30'); await p.fill('.kb-row:nth-child(2) .kb-r-t', '5');
-  ok((await total()) === 'ca. 250,00 €' && !(await p.$eval('#kb-min', (e) => e.hidden)), 'Mindestauftragswert 250 € greift, Hinweis sichtbar');
+  ok((await total()) === 'ca. 300,00 €' && !(await p.$eval('#kb-min', (e) => e.hidden)), 'Mindestauftragswert 300 € greift, Hinweis sichtbar');
   await p.fill('.kb-row:nth-child(1) .kb-r-d', '100'); await p.fill('.kb-row:nth-child(1) .kb-r-t', '30'); await p.fill('.kb-row:nth-child(1) .kb-r-c', '4');
   await p.fill('.kb-row:nth-child(2) .kb-r-d', '150'); await p.fill('.kb-row:nth-child(2) .kb-r-t', '24'); await p.fill('.kb-row:nth-child(2) .kb-r-c', '2');
 

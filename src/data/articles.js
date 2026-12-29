@@ -127,7 +127,7 @@ export const articles = [
       { h: 'Statik und Nachweis', p: [
         'Für Durchbrüche in tragenden Wänden berechnet ein Statiker, ob und wie die Öffnung abgefangen werden muss. Üblich sind Stahlträger oder Stürze, teils mit temporärer Abstützung. Die Ausführung erfolgt nach dieser Planung.' ] },
       { h: 'Verfahren: Bohren, Sägen oder Stemmen', ul: [
-        '<strong>Kernbohren:</strong> für runde Öffnungen, Ø 20–500 mm, präzise und erschütterungsarm',
+        '<strong>Kernbohren:</strong> für runde Öffnungen, Ø 14–500 mm, präzise und erschütterungsarm',
         '<strong>Wand- und Betonsägen:</strong> für rechteckige Öffnungen wie Türen oder Fenster, mit sauberen Kanten',
         '<strong>Stemmen:</strong> erzeugt deutlich mehr Erschütterung, Staub und Lärm und wird bei empfindlichem Bestand eher vermieden' ] },
       { h: 'Ablauf eines Durchbruchs', ol: [
@@ -218,9 +218,9 @@ export const articles = [
     date: '2026-11-11',
     title: 'Was kostet eine Kernbohrung? Preise ab 1,30 € je cm __PREISJAHR__',
     h1: 'Was kostet eine Kernbohrung? Preise und Beispiele für Dresden',
-    description: 'Kernbohrung Kosten __PREISJAHR__ im Überblick: ab 1,30 € je cm, Preis nach Durchmesser, Mindestauftrag 250 €, Anfahrt und Zuschläge. Mit Rechenbeispielen aus Dresden.',
+    description: 'Kernbohrung Kosten __PREISJAHR__ im Überblick: ab 1,30 € je cm, Preis nach Durchmesser, Mindestauftrag 300 €, Anfahrt und Zuschläge. Mit Rechenbeispielen aus Dresden.',
     short: 'Preis je cm, Mindestauftragswert, Zuschläge und Rechenbeispiele nach Preisliste __PREISJAHR__.',
-    answer: `Eine Kernbohrung wird nach Durchmesser und Bohrtiefe berechnet: Bei Ø 20 bis 101 mm in Beton kostet sie ${eur(staffelKompakt[0][2])} je cm Bohrtiefe (brutto). Hinzu kommen die Anfahrt mit ${eur(regeln.anfahrt)} und eine Pilotbohrung mit ${eur(regeln.pilotbohrung)}. Der Mindestauftragswert liegt bei ${eur(regeln.mindestpreis)}, sodass auch eine einzelne kleine Bohrung dort beginnt.`,
+    answer: `Eine Kernbohrung wird nach Durchmesser und Bohrtiefe berechnet: Bei Ø 14 bis 101 mm in Beton kostet sie ${eur(staffelKompakt[0][2])} je cm Bohrtiefe (brutto). Hinzu kommen die Anfahrt mit ${eur(regeln.anfahrt)} und eine Pilotbohrung mit ${eur(regeln.pilotbohrung)}. Der Mindestauftragswert liegt bei ${eur(regeln.mindestpreis)}, sodass auch eine einzelne kleine Bohrung dort beginnt.`,
     sections: [
       { h: 'So setzt sich der Preis zusammen', p: [
         `Der Bohrpreis ergibt sich aus dem Preis je cm Bohrtiefe (abhängig vom Durchmesser) mal Bohrtiefe mal Anzahl der Bohrungen. Dazu kommen die Anfahrt und Baustelleneinrichtung für ${eur(regeln.anfahrt)} (Umkreis bis ca. 30 km um Dresden) sowie je Bohrung ${eur(regeln.pilotbohrung)} für die Pilotbohrung, mit der der Bohrständer an der Wand befestigt wird.`,
@@ -393,13 +393,13 @@ export const articles = [
     h1: 'Betonbohrung in Dresden: Welches Verfahren passt?',
     description: 'Betonbohrung in Dresden: Wann reicht der Bohrhammer, wann braucht es eine Kernbohrung oder Wandsäge? Durchmesser, Staub, Kosten und Auswahlhilfe vom Fachbetrieb.',
     short: 'Bohrhammer, Kernbohrung oder Wandsäge: Das passende Verfahren für Ihre Öffnung.',
-    answer: `Für kleine Dübellöcher genügt bei einer Betonbohrung ein Bohrhammer. Sobald eine saubere, runde Öffnung für Rohre, Kabel oder Lüftung nötig ist, ist die Kernbohrung mit diamantbesetzter Krone das passende Verfahren: Ø 20 bis 500 mm, bis 2 m Tiefe (bis Ø 250 mm), staubarm und erschütterungsarm. Für große, eckige Öffnungen setzt man die Wandsäge ein.`,
+    answer: `Für kleine Dübellöcher genügt bei einer Betonbohrung ein Bohrhammer. Sobald eine saubere, runde Öffnung für Rohre, Kabel oder Lüftung nötig ist, ist die Kernbohrung mit diamantbesetzter Krone das passende Verfahren: Ø 14 bis 500 mm, bis 2 m Tiefe (bis Ø 250 mm), staubarm und erschütterungsarm. Für große, eckige Öffnungen setzt man die Wandsäge ein.`,
     sections: [
       { h: 'Drei Verfahren im Überblick', table: {
         head: ['Verfahren', 'Typischer Einsatz', 'Ergebnis'],
         rows: [
           ['Bohrhammer', 'Dübel, Schrauben, kleine Löcher', 'kleines Loch, bei Stahlbeton begrenzt'],
-          ['Kernbohrung', 'Rohre, Leitungen, Lüftung, Wärmepumpe (Ø 20–500 mm)', 'rundes, sauberes Bohrloch, Bohrkern'],
+          ['Kernbohrung', 'Rohre, Leitungen, Lüftung, Wärmepumpe (Ø 14–500 mm)', 'rundes, sauberes Bohrloch, Bohrkern'],
           ['Wandsäge / Betonschneiden', 'Türen, Fenster, große Durchbrüche, Treppenöffnungen', 'gerade Schnitte, exakte Kanten'],
         ],
       } },
@@ -407,7 +407,7 @@ export const articles = [
         'Bei der Kernbohrung schneidet eine rotierende Diamantkrone einen runden Zylinder aus dem Beton und lässt ihn als Bohrkern stehen. Das ist präziser und erschütterungsärmer als Schlagbohren oder Stemmen und schont angrenzende Bauteile. Die Bohrung wird in der Regel nass ausgeführt, mit Abdeckung und auf Wunsch Wassersauger bleibt es sauber.',
       ] },
       { h: 'Welcher Durchmesser für welchen Zweck?', p: ['Die Wahl des Durchmessers hängt vom Rohr oder der Leitung ab, plus Platz für Dämmung oder Dichtung. Eine Übersicht finden Sie in unserem Ratgeber zur Wahl des Bohrdurchmessers.'] },
-      { h: 'Was kostet eine Betonbohrung?', p: ['Der Preis richtet sich nach Durchmesser und Bohrtiefe, ab 1,30 € je cm Bohrtiefe (brutto, Ø 20–101 mm in Beton). Dazu kommen Anfahrt und Pilotbohrung, der Mindestauftragswert beträgt 250 €. Details und Beispiele stehen im Kostenratgeber und im Kernbohr-Rechner.'] },
+      { h: 'Was kostet eine Betonbohrung?', p: ['Der Preis richtet sich nach Durchmesser und Bohrtiefe, ab 1,30 € je cm Bohrtiefe (brutto, Ø 14–101 mm in Beton). Dazu kommen Anfahrt und Pilotbohrung, der Mindestauftragswert beträgt 300 €. Details und Beispiele stehen im Kostenratgeber und im Kernbohr-Rechner.'] },
       { h: 'Vorher klären', ul: [
         'Leitungen, Rohre und Bewehrung an der Bohrstelle klären und freigeben.',
         'Bei tragenden Bauteilen den Statiker einbeziehen.',
@@ -418,7 +418,7 @@ export const articles = [
     faqs: [
       ['Ist Betonbohrung dasselbe wie Kernbohrung?', 'Betonbohrung ist der Oberbegriff für Bohrungen in Beton. Die Kernbohrung ist das Verfahren mit Diamantkrone für runde, saubere Öffnungen größerer Durchmesser.'],
       ['Wann reicht ein Bohrhammer nicht aus?', 'Bei größeren Durchmessern, Stahlbeton mit Bewehrung und überall dort, wo Erschütterungen und Ausbrüche vermieden werden sollen, ist eine Kernbohrung die bessere Wahl.'],
-      ['Wie groß kann eine Betonbohrung werden?', 'Wir bohren Ø 20 bis 500 mm, bis zu 2 m tief (bis Ø 250 mm). Größere Durchmesser auf Anfrage.'],
+      ['Wie groß kann eine Betonbohrung werden?', 'Wir bohren Ø 14 bis 500 mm, bis zu 2 m tief (bis Ø 250 mm). Größere Durchmesser auf Anfrage.'],
       ['Machen Sie auch Betonbohrungen über Kopf und in Wohnungen?', 'Ja, horizontal, vertikal und über Kopf, in bewohnten Gebäuden staubarm im Nassverfahren, auf Wunsch mit Wassersauger.'],
     ],
   },
@@ -450,7 +450,7 @@ export const articles = [
         'Bei einer einzelnen kleinen Bohrung in einfachem Mauerwerk, ohne Bewehrung und ohne tragende Funktion, ist Selbermachen denkbar, wenn Sie Gerät, Wasser und Schutz organisiert haben. Sobald Stahlbeton, große Durchmesser, Überkopfbohrungen oder mehrere Bohrungen anstehen, spricht fast alles für den Fachbetrieb.',
       ] },
       { h: 'Kosten im Vergleich', p: [
-        'Bei uns gilt die Preisliste: ab ' + eur(staffelKompakt[0][2]) + ' je cm Bohrtiefe in Beton (Ø 20–101 mm), für Mauerwerk gilt derselbe Preis, dazu Anfahrt (' + eur(regeln.anfahrt) + ' im Umkreis bis ca. 30 km um Dresden) und Pilotbohrung. Der Mindestauftragswert beträgt ' + eur(regeln.mindestpreis) + '. Beispiel: Eine Bohrung Ø 82 mm, 30 cm Beton kostet bei uns ' + eur(berechne({ d: 82, tiefe: 30 }).total) + ' brutto. Die Mietkosten eines Geräts, Krone, Wasserversorgung und Ihre eigene Zeit sollten Sie dagegen rechnen, außerdem das Risiko eines Fehlers.',
+        'Bei uns gilt die Preisliste: ab ' + eur(staffelKompakt[0][2]) + ' je cm Bohrtiefe in Beton (Ø 14–101 mm), für Mauerwerk gilt derselbe Preis, dazu Anfahrt (' + eur(regeln.anfahrt) + ' im Umkreis bis ca. 30 km um Dresden) und Pilotbohrung. Der Mindestauftragswert beträgt ' + eur(regeln.mindestpreis) + '. Beispiel: Eine Bohrung Ø 82 mm, 30 cm Beton kostet bei uns ' + eur(berechne({ d: 82, tiefe: 30 }).total) + ' brutto. Die Mietkosten eines Geräts, Krone, Wasserversorgung und Ihre eigene Zeit sollten Sie dagegen rechnen, außerdem das Risiko eines Fehlers.',
         'Mehrere Bohrungen in einem Termin sind am günstigsten, weil Anfahrt und Einrichtung nur einmal anfallen. Probieren Sie den <a href="/kernbohrung-rechner/">Kernbohr-Rechner</a> aus.',
       ] },
       { h: 'Checkliste: Das sollten Sie vor der Entscheidung wissen', checks: [

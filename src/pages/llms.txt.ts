@@ -18,13 +18,13 @@ export function GET() {
   const u = site.url;
   const body = `# ${site.company} (Inhaber: ${site.owner})
 
-> Kernbohrung, Wanddurchbruch, Betonsägen, Fugenschneiden, Schlitze fräsen und Rückbau in Dresden, Pirna, Radebeul, Meißen, Leipzig und ganz Sachsen sowie bis Berlin, bundesweit für größere Projekte. Telefonisch Mo–Sa 7–19 Uhr erreichbar; Einsätze nach Absprache auch abends, am Wochenende und an Feiertagen. Preisliste __PREISJAHR__ öffentlich: Kernbohrung in Beton und Stahlbeton ab 1,30 € je cm Bohrtiefe (Mauerwerk zum gleichen Preis), Mindestpreis 250 €.
+> Kernbohrung, Wanddurchbruch, Betonsägen, Fugenschneiden, Schlitze fräsen und Rückbau in Dresden, Pirna, Radebeul, Meißen, Leipzig und ganz Sachsen sowie bis Berlin, bundesweit für größere Projekte. Telefonisch Mo–Sa 7–19 Uhr erreichbar; Einsätze nach Absprache auch abends, am Wochenende und an Feiertagen. Preisliste __PREISJAHR__ öffentlich: Kernbohrung in Beton und Stahlbeton ab 1,30 € je cm Bohrtiefe (Mauerwerk zum gleichen Preis), Mindestpreis 300 €.
 
 Kurzfakten:
 - Standort: ${site.street}, ${site.zip} ${site.city}, ${site.region}, Deutschland
 - Telefon/WhatsApp: ${site.phoneDisplay}
 - E-Mail: ${site.email}
-${site.youtube ? `- YouTube-Kanal: ${site.youtube}\n` : ''}${site.profile?.length ? `- Profile: ${site.profile.join(', ')}\n` : ''}- Kernbohrung: Ø 20–500 mm, Bohrtiefe bis 2 m (bis Ø 250 mm), Beton, Stahlbeton, Mauerwerk
+${site.youtube ? `- YouTube-Kanal: ${site.youtube}\n` : ''}${site.profile?.length ? `- Profile: ${site.profile.join(', ')}\n` : ''}- Kernbohrung: Ø 14–500 mm, Bohrtiefe bis 2 m (bis Ø 250 mm), Beton, Stahlbeton, Mauerwerk
 - Technik: Hilti-Kernbohrtechnik, außerdem Wandsäge und Fugenschneider
 - Erfahrung: Inhaber seit 2006 in der Baubranche, Firma seit ${site.founded}, Team von ${site.employees} Mitarbeitern (bei Großprojekten erweiterbar)
 - Versicherung: Betriebshaftpflichtversicherung vorhanden, Versicherungsnachweis auf Anfrage
