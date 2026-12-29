@@ -74,7 +74,7 @@ export const youtubeVideos = [
   {
     id: 'ES4IhS0rsr8',
     titel: 'Kernbohrung über Kopf in Dresden',
-    beschreibung: 'Bohren an der Decke: genau nach Markierung. Kernbohrung Ø 20–500 mm, bis 2 m Tiefe. Einsatz in Dresden und Sachsen.',
+    beschreibung: 'Bohren an der Decke: genau nach Markierung. Kernbohrung Ø 14–500 mm, bis 2 m Tiefe. Einsatz in Dresden und Sachsen.',
     datum: '2026-12-03',
     dauer: 'PT22S',
     format: 'hoch',
@@ -84,7 +84,7 @@ export const youtubeVideos = [
   {
     id: 'C0JwmGTmjKI',
     titel: 'Kernbohren an der Wand: Hilti-Kernbohrgerät',
-    beschreibung: 'Kernbohrung an der Wand mit Hilti-Kernbohrgerät auf Bohrständer. Ø 20 bis 500 mm, bis 2 m Tiefe, in Beton, Stahlbeton und Mauerwerk.',
+    beschreibung: 'Kernbohrung an der Wand mit Hilti-Kernbohrgerät auf Bohrständer. Ø 14 bis 500 mm, bis 2 m Tiefe, in Beton, Stahlbeton und Mauerwerk.',
     datum: '2026-12-03',
     dauer: 'PT20S',
     format: 'hoch',

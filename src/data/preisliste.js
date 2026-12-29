@@ -1,22 +1,23 @@
-// Preisliste __PREISJAHR__ (Stand 05.01.2026) von Ion Salcutan. Einzige Quelle für Rechner und /preise/.
-// Preise in € je cm Bohrtiefe. [lo mm, hi mm, Beton/Stahlbeton]. Mauerwerk: keine veröffentlichten Preise (Inhaber, 24.11.2026), Angebot individuell.
-export const stand = '05.01.2026';
+// Preisliste __PREISJAHR__ (Stand 01.01.2027) von Ion Salcutan. Einzige Quelle für Rechner und /preise/.
+// Preise in € je cm Bohrtiefe. [lo mm, hi mm, Beton/Stahlbeton]. Mauerwerk kostet dasselbe (Inhaber, 29.12.2026).
+// Die gedruckte Liste nennt Stahl ab 1,5 cm; laut Inhaber (29.12.2026) gilt Bewehrung ab Ø 10 mm.
+export const stand = '01.01.2027';
 
 export const staffel = [
-  [20, 31, 1.2],
-  [32, 51, 1.2],
-  [52, 81, 1.2],
-  [82, 101, 1.2],
-  [102, 131, 1.3],
+  [14, 31, 1.3],
+  [32, 51, 1.3],
+  [52, 81, 1.3],
+  [82, 101, 1.3],
+  [102, 131, 1.35],
   [132, 151, 1.45],
   [152, 181, 1.65],
   [182, 201, 2.2],
   [202, 251, 3.0],
-  [252, 275, 3.5],
-  [276, 301, 4.25],
-  [302, 351, 4.85],
-  [352, 401, 6.0],
-  [402, 451, 6.5],
+  [252, 275, 3.75],
+  [276, 301, 4.35],
+  [302, 351, 4.95],
+  [352, 401, 6.9],
+  [402, 451, 8.25],
   [452, 500, 11.0],
 ];
 
@@ -29,35 +30,35 @@ export const staffelKompakt = staffel.reduce((acc, [lo, hi, b]) => {
 }, []);
 
 export const regeln = {
-  minDurchmesser: 20, // Inhaber: ab Ø 20 mm (darunter trifft man auf Bewehrung, normales Bohren)
+  minDurchmesser: 14, // Inhaber 29.12.2026: ab Ø 14 mm
   maxDurchmesser: 500,
   maxTiefeCm: 200, // Inhaber: bis 2 m Tiefe bei Durchmessern bis 250 mm
   maxTiefeBisDurchmesser: 250,
-  mindestpreis: 250, // vom Inhaber bestätigt: Mindestauftragswert
-  anfahrt: 85, // vom Inhaber bestätigt (gestiegen, gedruckte Liste nennt noch 80 €): gilt im Umkreis bis ca. 30 km um Dresden
+  mindestpreis: 300, // Inhaber 29.12.2026: Mindestauftragswert (vorher 250)
+  anfahrt: 90, // Preisliste 2027, gilt im Umkreis bis ca. 30 km um Dresden
   zuschlagUeberkopf: 0.5,
   zuschlagSchraeg: 0.5,
-  wassersaugerTag: 100, // Inhaber 24.11.2026: neues Rahmensystem, 100 € pro Tag
-  gerueststellungTag: 65,
+  wassersaugerTag: 150, // Preisliste 2027, mit Bediener
+  gerueststellungTag: 150,
   stahlProCm: 1.0, // Bewehrungsstahl, Einzelschnitt, € je cm (Schwelle: Ø 10 mm laut Inhaber, siehe zuschlagTabelle)
-  pilotbohrung: 0.75,
+  pilotbohrung: 1.5,
   maxPositionen: 20, // Inhaber: je Bohrung 1 Stück (Dübel zur Befestigung des Bohrständers an der Wand)
   zuschlagNacht: 0.75, // Inhaber: nachts +75 % (Nachtzeit wie ArbZG §2: 23–6 Uhr)
   zuschlagWochenende: 1.0, // Inhaber: Samstag/Sonntag/Feiertag +100 % (auf den Bohrpreis)
-  wartezeitStunde: 55,
+  wartezeitStunde: 65,
 };
 
 export const zuschlagTabelle = [
   ['Schrägbohrung', '+ 50 %'],
   ['Überkopfbohrung', '+ 50 %'],
-  ['Pilotbohrung (Dübel für den Bohrständer), je Bohrung', '0,75 €'],
+  ['Pilotbohrung (Dübel für den Bohrständer), je Bohrung', '1,50 €'],
   ['Einsatz nachts (23 bis 6 Uhr)', '+ 75 % auf den Bohrpreis'],
   ['Einsatz am Samstag, Sonntag oder Feiertag', '+ 100 % auf den Bohrpreis'],
-  ['Wassersauger mit Bediener', '100,00 € pro Tag'],
+  ['Wassersauger mit Bediener', '150,00 € pro Tag'],
   ['Bewehrungsstahl ab Ø 10 mm (Einzelschnitt)', '1,00 € pro cm'],
-  ['Gerüststellung', '65,00 € pro Tag'],
-  ['Anfahrt / Baustelleneinrichtung (Umkreis bis ca. 30 km um Dresden)', '85,00 €'],
-  ['Wartezeit', '55,00 € pro Stunde'],
+  ['Gerüststellung', '150,00 € pro Tag'],
+  ['Anfahrt / Baustelleneinrichtung (Umkreis bis ca. 30 km um Dresden)', '90,00 €'],
+  ['Wartezeit', '65,00 € pro Stunde'],
 ];
 
 export const eur = (v) =>

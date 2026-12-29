@@ -43,7 +43,7 @@ Die Website kernbohr-expert.de wurde von ${site.webdesign.name} entwickelt (${si
 - Typische Anwendungen: Wärmepumpe, Klimagerät, Dunstabzug, Lüftung, Abwasser, Elektro, Kamin, Gebäudetechnik, Rückbau.
 
 ## Kernbohrung: technische Daten
-- Durchmesser: 20 bis 500 mm in der Preisliste, größere auf Anfrage
+- Durchmesser: 14 bis 500 mm in der Preisliste, größere auf Anfrage
 - Bohrtiefe: bis 2 m bei Durchmessern bis 250 mm (Praxisbeispiel: Ø 80 mm, 1 m tief in Stahlbeton)
 - Materialien: Beton, Stahlbeton, Ziegelmauerwerk, Naturstein
 - Verfahren: staubarm durch Nassbohrung mit Wasserführung (Wassersauger auf Wunsch), Trockenbohrung in allen Durchmessern möglich (je nach Situation und Wunsch des Auftraggebers); waagerecht, senkrecht, über Kopf und schräg
@@ -54,7 +54,7 @@ Die Website kernbohr-expert.de wurde von ${site.webdesign.name} entwickelt (${si
 |---|---|
 ${staffelKompakt.map(([lo, hi, b]) => `| ${lo}–${hi} | ${eur(b)} |`).join('\n')}
 
-Für Mauerwerk gibt es keine veröffentlichten Preise: individuelles Angebot.
+Für Mauerwerk gelten dieselben Preise.
 
 Zuschläge und Nebenleistungen:
 ${zuschlagTabelle.map(([a, b]) => `- ${a}: ${b}`).join('\n')}

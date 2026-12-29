@@ -12,7 +12,7 @@ export const artikel = [
         h2: 'Aus diesen Bausteinen besteht der Preis',
         list: [
           'Bohrleistung: abhängig von Durchmesser und Bohrtiefe (Wand- oder Deckenstärke). Je größer der Durchmesser und je tiefer, desto mehr Zeit und Verschleiß.',
-          'Material: Stahlbeton ist aufwändiger als Mauerwerk, weil die Bewehrung (Stahl) die Diamantsegmente stärker abnutzt und die Bohrung länger dauert.',
+          'Material: Beton, Stahlbeton und Mauerwerk kosten bei uns je cm dasselbe. Durchtrennter Bewehrungsstahl wird gesondert berechnet.',
           'Lage und Zugang: Überkopfbohrungen, Bohren von Leiter oder Gerüst und schräge Bohrungen kosten in der Regel Zuschläge.',
           'Einrichtung und Anfahrt: Aufbau von Bohrständer und Absaugung sowie die Anfahrt werden meist einmal pro Einsatz berechnet.',
           'Zusatzleistungen: zum Beispiel Wasserabsaugung, Entsorgung der Bohrkerne oder Schutzmaßnahmen im Innenraum.',
@@ -40,8 +40,8 @@ export const artikel = [
     ],
     faqs: [
       ['Gibt es einen Festpreis pro Bohrung?', 'Ein pauschaler Preis pro Loch ist selten, weil Durchmesser, Tiefe, Material und Zugang den Aufwand bestimmen. Für Standardfälle wie Dunstabzugshaube oder Klimagerät nennen wir gern einen Festpreis nach Foto.'],
-      ['Warum ist Stahlbeton teurer als Mauerwerk?', 'Die Bewehrung im Stahlbeton nutzt die Diamantsegmente der Bohrkrone stärker ab, und die Bohrung dauert länger.'],
-      ['Was kostet die Anfahrt?', 'Im Raum Dresden (bis ca. 30 km) berechnen wir eine Anfahrtspauschale von 85 €. Bei größeren Entfernungen nennen wir den Betrag vorab im Angebot.'],
+      ['Ist eine Bohrung in Mauerwerk günstiger als in Beton?', 'Nein. Bei uns gilt für Beton, Stahlbeton und Mauerwerk derselbe Preis je cm Bohrtiefe.'],
+      ['Was kostet die Anfahrt?', 'Im Raum Dresden (bis ca. 30 km) berechnen wir eine Anfahrtspauschale von 90 €. Bei größeren Entfernungen nennen wir den Betrag vorab im Angebot.'],
     ],
     cta: 'Richtpreis im Rechner berechnen',
   },
@@ -101,7 +101,7 @@ export const artikel = [
         h2: 'Die Verfahren im Überblick',
         table: [
           ['Verfahren', 'Ergebnis', 'Typische Anwendung'],
-          ['Kernbohren', 'Runde Öffnung (Ø 20–500 mm)', 'Leitungen, Lüftung, Wärmepumpe, Klimagerät, Dunstabzug, Abwasser'],
+          ['Kernbohren', 'Runde Öffnung (Ø 14–500 mm)', 'Leitungen, Lüftung, Wärmepumpe, Klimagerät, Dunstabzug, Abwasser'],
           ['Betonsägen', 'Gerade Schnitte, rechteckige Öffnungen', 'Türdurchbrüche, Wand- und Deckenöffnungen, Teilrückbau'],
           ['Fugenschneiden', 'Schmale Trennfugen in Flächen', 'Dehn- und Scheinfugen in Bodenplatten'],
           ['Schlitzfräsen', 'Längliche Rinne in der Wand', 'Kabel und Rohre unter Putz in Beton und Mauerwerk'],

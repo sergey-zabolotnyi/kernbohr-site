@@ -92,7 +92,7 @@ export const projekte = [
       ['Kann man in Granit kernbohren?', 'Ja. Mit einer Diamant-Bohrkrone lassen sich auch Granit und andere Natursteine bohren. Das Material ist härter als normaler Beton, das Bohren dauert länger und die Krone nutzt sich stärker ab. Gebohrt wird nass, damit Krone und Material gekühlt werden und wenig Staub entsteht.'],
       ['Wie tief kann man mit Ø 200 mm bohren?', 'Wir bohren bis 2 m Tiefe (bei Durchmessern bis 250 mm). Die 90 cm in diesem Auftrag sind für dicke Kellerwände aus Naturstein ein typischer Wert.'],
       ['Fahren Sie auch nach Freital?', 'Ja. Freital liegt im Anfahrtsbereich um unseren Sitz in Dresden. Innerhalb von ca. 30 km gilt unsere Anfahrtspauschale laut Preisliste, bei größerer Entfernung nennen wir die Anfahrt im Angebot.'],
-      ['Was kostet eine Kernbohrung für die Wärmepumpe?', 'Der Preis richtet sich nach Durchmesser, Bohrtiefe und Material. Granit und Naturstein sind aufwendiger als Beton. Einen ersten Richtwert zeigen die <a href="/kernbohrung-rechner/">Preisliste und der Kernbohr-Rechner</a>, der Mindestauftragswert beträgt 250 € je Auftrag. Für ein verbindliches Angebot genügen uns Fotos der Wand und die Angabe von Durchmesser und Wandstärke.'],
+      ['Was kostet eine Kernbohrung für die Wärmepumpe?', 'Der Preis richtet sich nach Durchmesser, Bohrtiefe und Material. Granit und Naturstein sind aufwendiger als Beton. Einen ersten Richtwert zeigen die <a href="/kernbohrung-rechner/">Preisliste und der Kernbohr-Rechner</a>, der Mindestauftragswert beträgt 300 € je Auftrag. Für ein verbindliches Angebot genügen uns Fotos der Wand und die Angabe von Durchmesser und Wandstärke.'],
     ],
     galerien: [
       { ids: ['freital-bohrgeraet-wand', 'freital-video-aufbau', 'freital-bohrgeraet-eimer'], eyebrow: 'Auf der Baustelle', titel: 'Bohren im Heizungskeller' },
@@ -143,7 +143,7 @@ export const projekte = [
       ['Fahren Sie auch nach Leipzig?', 'Ja. Unser Sitz ist Dresden. Im Umkreis von ca. 30 km gilt unsere Anfahrtspauschale laut Preisliste. Darüber hinaus, wie hier nach Leipzig, fahren wir nach Absprache und nennen Ihnen die Anfahrt im Angebot.'],
       ['Kann man über Kopf und dicht an Kabeltrassen bohren?', 'Ja. Mit Schiene oder Bohrständer und Leiter oder Gerüst bohren wir auch unter der Decke und in Raumecken, wie in diesem Objekt. Für Überkopfbohrungen gilt laut Preisliste ein Zuschlag von 50 %. Die Lage von Leitungen und Bewehrung klärt der Auftraggeber vorab.'],
       ['Wie lassen sich Staub und Lärm im Gewerbeobjekt begrenzen?', 'Wir bohren nass: Die Wasserkühlung bindet den Bohrstaub, ein Wasserauffangring hält Wasser und Schlamm an der Bohrstelle zurück. Der Arbeitsbereich wird abgesperrt, und weil ohne Schlagwirkung gebohrt wird, bleiben Erschütterungen gering.'],
-      ['Was kostet eine Serie von Kernbohrungen?', 'Für Beton und Stahlbeton zeigen Preisliste und Kernbohr-Rechner die Preise je cm Bohrtiefe. Der Mindestauftragswert beträgt 250 € je Auftrag. Für mehrere Bohrungen erstellen wir ein Angebot nach Bohrliste oder Foto.'],
+      ['Was kostet eine Serie von Kernbohrungen?', 'Für Beton und Stahlbeton zeigen Preisliste und Kernbohr-Rechner die Preise je cm Bohrtiefe. Der Mindestauftragswert beträgt 300 € je Auftrag. Für mehrere Bohrungen erstellen wir ein Angebot nach Bohrliste oder Foto.'],
     ],
     galerien: [
       { ids: ['nh-leipzig-bohrgeraet-decke', 'nh-video-garage', 'nh-leipzig-ecke'], eyebrow: 'Auf der Baustelle', titel: 'Bohrarbeiten unter der Decke' },
@@ -195,7 +195,7 @@ export const projekte = [
       ['Was wurde bei IKEA Dresden gebohrt?', 'Wir haben am 17.11.2026 insgesamt 11 Kernbohrungen mit Ø 150 mm in Stahlbeton ausgeführt, im Innenbereich und auf dem Parkdeck. Die Öffnungen dienen als Vorbereitung für künftige Ladestationen für Elektrofahrzeuge.'],
       ['Wofür braucht man Kernbohrungen bei Ladeinfrastruktur?', 'Für Ladestationen müssen Kabel und Leerrohre durch Wände, Decken oder Bodenplatten geführt werden. Kernbohrungen liefern saubere, maßhaltige Öffnungen ohne Schlagwirkung auf das Bauteil.'],
       ['Brauchen Sie auf der Baustelle Wasser und Strom?', 'Zum Nassbohren braucht es Wasser und Strom. Bei diesem Auftrag hat unser Team das Wasser in Kanistern selbst mitgebracht, der Strom war vor Ort vorhanden. Wo beides fehlt, planen wir das vorab mit Ihnen ab, zum Beispiel mit Wassersauger und Bediener (siehe Preisliste).'],
-      ['Was kostet eine Kernbohrung mit Ø 150 mm?', 'Der Preis richtet sich nach Material und Bohrtiefe. Die Preise je cm sehen Sie auf unserer Seite zu Ø 150 mm, den Gesamtpreis berechnet der Kernbohr-Rechner. Der Mindestauftragswert beträgt 250 € je Auftrag.'],
+      ['Was kostet eine Kernbohrung mit Ø 150 mm?', 'Der Preis richtet sich nach Material und Bohrtiefe. Die Preise je cm sehen Sie auf unserer Seite zu Ø 150 mm, den Gesamtpreis berechnet der Kernbohr-Rechner. Der Mindestauftragswert beträgt 300 € je Auftrag.'],
       ['Führen Sie Kernbohrungen auch für Gewerbe und Bauunternehmen aus?', 'Ja. Wir arbeiten für Bauunternehmen, Elektrobetriebe, Planungsbüros und Betreiber von Gewerbeobjekten in Dresden und Sachsen. Senden Sie uns Bohrliste oder Plan, wir erstellen ein Angebot.'],
     ],
     galerien: [
@@ -239,7 +239,7 @@ export const projekte = [
     faq: [
       ['Was wurde in Neustadt in Sachsen gebohrt?', 'Wir haben eine Kernbohrung mit Ø 200 mm durch Ziegelmauerwerk ausgeführt, für die Leitungsdurchführung einer Wärmepumpe in einem Wohnhaus.'],
       ['Welcher Durchmesser ist für eine Wärmepumpe üblich?', 'Je nach Hersteller und Mauerkasten sind Ø 100 bis 200 mm üblich. Maßgeblich sind die Herstellerangabe und die Leitungen samt Dämmung. Schicken Sie uns ein Foto, wir beraten.'],
-      ['Was kostet eine Kernbohrung mit Ø 200 mm?', 'Der Preis richtet sich nach Material und Bohrtiefe. Die Preise je cm sehen Sie auf unserer Seite zu Ø 200 mm, den Gesamtpreis berechnet der Kernbohr-Rechner. Der Mindestauftragswert beträgt 250 € je Auftrag.'],
+      ['Was kostet eine Kernbohrung mit Ø 200 mm?', 'Der Preis richtet sich nach Material und Bohrtiefe. Die Preise je cm sehen Sie auf unserer Seite zu Ø 200 mm, den Gesamtpreis berechnet der Kernbohr-Rechner. Der Mindestauftragswert beträgt 300 € je Auftrag.'],
       ['Arbeiten Sie auch außerhalb von Dresden?', 'Ja. Unser Sitz ist Dresden, die Anfahrt ist im Umkreis von ca. 30 km im Preis enthalten. Darüber hinaus fahren wir nach Absprache, wie hier nach Neustadt in Sachsen.'],
     ],
     galerien: [
@@ -282,13 +282,13 @@ export const projekte = [
     warumTitel: 'Warum Kernbohrung für Elektroinstallationen im Altbau?',
     warum: [
       'Bei der Sanierung im Altbau ist Schonung gefragt: Beim Kernbohren schneidet eine diamantbesetzte Bohrkrone einen runden Kern aus der Wand. Das ist erschütterungsarm, der Putz bricht nicht großflächig aus und der Durchmesser stimmt. Weil mit Wasser gebohrt wird, bleiben Staub und Lärm gering.',
-      'Welcher Durchmesser zu welcher Leitung passt, zeigt die Übersicht <a href="/bohrdurchmesser/">Bohrdurchmesser</a>. Mehr zu den Größen: <a href="/kernbohrung-100-mm/">Kernbohrung Ø 100 mm</a> und <a href="/kernbohrung-200-mm/">Kernbohrung Ø 200 mm</a>. Für Elektrobetriebe und Bauunternehmen: <a href="/gewerbe/kernbohrung-haustechnik/">Kernbohrung für Elektro und Haustechnik</a>. Ihr Angebot erstellen wir nach Bohrliste, bei Mauerwerk individuell.',
+      'Welcher Durchmesser zu welcher Leitung passt, zeigt die Übersicht <a href="/bohrdurchmesser/">Bohrdurchmesser</a>. Mehr zu den Größen: <a href="/kernbohrung-100-mm/">Kernbohrung Ø 100 mm</a> und <a href="/kernbohrung-200-mm/">Kernbohrung Ø 200 mm</a>. Für Elektrobetriebe und Bauunternehmen: <a href="/gewerbe/kernbohrung-haustechnik/">Kernbohrung für Elektro und Haustechnik</a>. Ihr Angebot erstellen wir nach Bohrliste.',
     ],
     faq: [
       ['Was wurde in Dresden-Pieschen gebohrt?', 'Am 24.11.2026 haben wir bei der Sanierung eines Mehrfamilienhauses 22 Kernbohrungen mit Ø 100 mm und 6 Kernbohrungen mit Ø 200 mm in Ziegelmauerwerk ausgeführt, als Durchführungen für die Elektroinstallation.'],
       ['Wer markiert die Bohrstellen?', 'Die Lage der Bohrungen legen Auftraggeber, Planer oder Elektriker fest. Auch die Prüfung auf Leitungen und Bewehrung klärt der Auftraggeber, zum Beispiel mit Statiker oder Bauleiter. Wir bohren nach den Markierungen.'],
       ['Kann man auch über Kopf und in Ecken bohren?', 'Ja. Mit Bohrständer, Schiene und Rollgerüst bohren wir auch unter der Decke und in Raumecken, wie in diesem Objekt.'],
-      ['Was kostet eine Serie von Kernbohrungen?', 'Für Beton und Stahlbeton zeigen Preisliste und Kernbohr-Rechner die Preise je cm Bohrtiefe. Bei Mauerwerk erstellen wir ein individuelles Angebot nach Bohrliste. Die Anfahrt wird nur einmal je Einsatz berechnet, der Mindestauftragswert beträgt 250 € je Auftrag.'],
+      ['Was kostet eine Serie von Kernbohrungen?', 'Für Beton und Stahlbeton zeigen Preisliste und Kernbohr-Rechner die Preise je cm Bohrtiefe. Für Mauerwerk gelten dieselben Preise. Die Anfahrt wird nur einmal je Einsatz berechnet, der Mindestauftragswert beträgt 300 € je Auftrag.'],
       ['Brauchen Sie Strom und Wasser vor Ort?', 'Ja, zum Nassbohren. Strom geht mit 230 V, Kabeltrommel (16 A) oder 400 V, wir sind da universell. Fehlt Wasser, bringen wir es in Kanistern mit.'],
     ],
     galerien: [
