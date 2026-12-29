@@ -18,8 +18,8 @@ const beispiele = [
 ].map(([t, p]) => ({ t, r: berechne(p), desc: `${p.anzahl}× Ø ${p.d} mm, ${p.tiefe} cm ${p.material === 'mauerwerk' ? 'Mauerwerk' : 'Beton'}${p.richtung ? ', Überkopf' : ''}` }));
 ---
 <Base
-  title="Kernbohrung Preisliste __PREISJAHR__: ab 1,20 € je cm | Dresden"
-  description="Kernbohrung Preisliste __PREISJAHR__ mit Preisen je cm nach Durchmesser: ab 1,20 € je cm, Anfahrt 85 € einmal je Auftrag, Mindestpreis 250 €. Mit Rechner und Beispielen."
+  title="Kernbohrung Preisliste __PREISJAHR__: ab 1,30 € je cm | Dresden"
+  description="Kernbohrung Preisliste __PREISJAHR__ mit Preisen je cm nach Durchmesser: ab 1,30 € je cm, Anfahrt 90 € einmal je Auftrag, Mindestpreis 250 €. Mit Rechner und Beispielen."
   path="/preise/"
   schema={[crumbSchema([['Kosten & Preise', '/preise/']]), faqSchema(preisFaqs), { '@context': 'https://schema.org', '@type': 'Service', name: 'Kernbohrung', serviceType: 'Kernbohrung', provider: { '@id': 'https://kernbohr-expert.de/#business' }, areaServed: { '@type': 'City', name: 'Dresden' }, offers: preisAngebot('kernbohrung') }]}
 >
@@ -41,7 +41,7 @@ const beispiele = [
     <div class="wrap">
       <span class="eyebrow">Preisliste __PREISJAHR__</span>
       <h2>Kernbohrung: Preis je cm Bohrtiefe</h2>
-      <div class="callout"><strong>Kurze Antwort</strong> Eine Kernbohrung kostet in Beton und Stahlbeton 1,20 € bis 11,00 € je cm Bohrtiefe, je nach Durchmesser (20–500 mm). Für Mauerwerk erstellen wir ein individuelles Angebot. Dazu kommen Anfahrt (85 €), Mindestpreis 250 € je Auftrag, Bohrtiefe bis 2 m (bis Ø 250 mm).</div>
+      <div class="callout"><strong>Kurze Antwort</strong> Eine Kernbohrung kostet in Beton und Stahlbeton 1,30 € bis 11,00 € je cm Bohrtiefe, je nach Durchmesser (20–500 mm). Für Mauerwerk gilt derselbe Preis. Dazu kommen Anfahrt (90 €), Mindestpreis 250 € je Auftrag, Bohrtiefe bis 2 m (bis Ø 250 mm).</div>
       <div class="table-scroll" tabindex="0" role="group" aria-label="Tabelle (seitlich scrollbar)">
         <table class="facts">
           <thead><tr><th>Durchmesser (mm)</th><th>Beton / Stahlbeton</th></tr></thead>
@@ -122,7 +122,7 @@ const beispiele = [
           </tbody>
         </table>
       </div>
-      <p class="note">Beispielrechnung nach Preisliste __PREISJAHR__, ohne Anfahrt (85 €) und Mindestpreis (250 € je Auftrag). Ein verbindliches Angebot erhalten Sie nach Foto und kurzer Rücksprache.</p>
+      <p class="note">Beispielrechnung nach Preisliste __PREISJAHR__, ohne Anfahrt (90 €) und Mindestpreis (250 € je Auftrag). Ein verbindliches Angebot erhalten Sie nach Foto und kurzer Rücksprache.</p>
     </div>
   </section>
 

@@ -46,7 +46,7 @@ export const durchmesserSeiten = [
     ],
     tipp: 'Wer zwischen 100 und 125 mm schwankt: Beide liegen im Preis nah beieinander. Messen Sie lieber großzügig, denn eine spätere Vergrößerung kostet einen zweiten Einsatz.',
     faq: [
-      ['Was kostet eine Kernbohrung mit 100 mm?', 'Die Preise sehen Sie in der Tabelle oben: je cm Bohrtiefe, abhängig vom Material. Dazu kommen Anfahrt und Pilotbohrung. Der Mindestauftragswert beträgt 250 €.'],
+      ['Was kostet eine Kernbohrung mit 100 mm?', 'Die Preise sehen Sie in der Tabelle oben: je cm Bohrtiefe, für Beton, Stahlbeton und Mauerwerk gleich. Dazu kommen Anfahrt und Pilotbohrung. Der Mindestauftragswert beträgt 250 €.'],
       ['Reicht 100 mm für ein Abluftrohr?', 'Ein Rohr mit 100 mm Außendurchmesser braucht mit Luft und Dämmung meist mehr als 100 mm Bohrung. Prüfen Sie den Außendurchmesser samt Dämmung, in der Regel ist ein größerer Durchmesser nötig.'],
     ],
   },

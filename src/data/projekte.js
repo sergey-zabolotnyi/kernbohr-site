@@ -282,13 +282,13 @@ export const projekte = [
     warumTitel: 'Warum Kernbohrung für Elektroinstallationen im Altbau?',
     warum: [
       'Bei der Sanierung im Altbau ist Schonung gefragt: Beim Kernbohren schneidet eine diamantbesetzte Bohrkrone einen runden Kern aus der Wand. Das ist erschütterungsarm, der Putz bricht nicht großflächig aus und der Durchmesser stimmt. Weil mit Wasser gebohrt wird, bleiben Staub und Lärm gering.',
-      'Welcher Durchmesser zu welcher Leitung passt, zeigt die Übersicht <a href="/bohrdurchmesser/">Bohrdurchmesser</a>. Mehr zu den Größen: <a href="/kernbohrung-100-mm/">Kernbohrung Ø 100 mm</a> und <a href="/kernbohrung-200-mm/">Kernbohrung Ø 200 mm</a>. Für Elektrobetriebe und Bauunternehmen: <a href="/gewerbe/kernbohrung-haustechnik/">Kernbohrung für Elektro und Haustechnik</a>. Ihr Angebot erstellen wir nach Bohrliste, bei Mauerwerk individuell.',
+      'Welcher Durchmesser zu welcher Leitung passt, zeigt die Übersicht <a href="/bohrdurchmesser/">Bohrdurchmesser</a>. Mehr zu den Größen: <a href="/kernbohrung-100-mm/">Kernbohrung Ø 100 mm</a> und <a href="/kernbohrung-200-mm/">Kernbohrung Ø 200 mm</a>. Für Elektrobetriebe und Bauunternehmen: <a href="/gewerbe/kernbohrung-haustechnik/">Kernbohrung für Elektro und Haustechnik</a>. Ihr Angebot erstellen wir nach Bohrliste.',
     ],
     faq: [
       ['Was wurde in Dresden-Pieschen gebohrt?', 'Am 24.11.2026 haben wir bei der Sanierung eines Mehrfamilienhauses 22 Kernbohrungen mit Ø 100 mm und 6 Kernbohrungen mit Ø 200 mm in Ziegelmauerwerk ausgeführt, als Durchführungen für die Elektroinstallation.'],
       ['Wer markiert die Bohrstellen?', 'Die Lage der Bohrungen legen Auftraggeber, Planer oder Elektriker fest. Auch die Prüfung auf Leitungen und Bewehrung klärt der Auftraggeber, zum Beispiel mit Statiker oder Bauleiter. Wir bohren nach den Markierungen.'],
       ['Kann man auch über Kopf und in Ecken bohren?', 'Ja. Mit Bohrständer, Schiene und Rollgerüst bohren wir auch unter der Decke und in Raumecken, wie in diesem Objekt.'],
-      ['Was kostet eine Serie von Kernbohrungen?', 'Für Beton und Stahlbeton zeigen Preisliste und Kernbohr-Rechner die Preise je cm Bohrtiefe. Bei Mauerwerk erstellen wir ein individuelles Angebot nach Bohrliste. Die Anfahrt wird nur einmal je Einsatz berechnet, der Mindestauftragswert beträgt 250 € je Auftrag.'],
+      ['Was kostet eine Serie von Kernbohrungen?', 'Für Beton und Stahlbeton zeigen Preisliste und Kernbohr-Rechner die Preise je cm Bohrtiefe. Für Mauerwerk gelten dieselben Preise. Die Anfahrt wird nur einmal je Einsatz berechnet, der Mindestauftragswert beträgt 250 € je Auftrag.'],
       ['Brauchen Sie Strom und Wasser vor Ort?', 'Ja, zum Nassbohren. Strom geht mit 230 V, Kabeltrommel (16 A) oder 400 V, wir sind da universell. Fehlt Wasser, bringen wir es in Kanistern mit.'],
     ],
     galerien: [

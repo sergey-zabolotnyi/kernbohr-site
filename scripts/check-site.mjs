@@ -69,6 +69,7 @@ for (const { url, html } of pages) {
   // Konsistenz
   const t = text(html);
   if (/\b80,00 ?€|\b80 ?€ (?:Anfahrt|für)/.test(t)) err(url, 'alter Anfahrtspreis 80 €');
+  if (/\b1,20 (?:€|bis)|\b85(?:,00)? ?€|\b0,75 ?€|\b(?:100|65)(?:,00)? ?€ (?:pro|je) Tag|Preisliste 2026/.test(t)) err(url, 'Preis aus der Preisliste 2026');
   if (/Ø ?20\s?(?:–|-|bis)\s?600|600 mm/.test(t)) err(url, 'alter Durchmesser 20–600');
   if (/ausschließlich Hilti|nur Hilti|Lorem ipsum/i.test(t)) err(url, 'unzulässige Formulierung');
   if (/Mo–Fr 08|Mo–Fr: 08/.test(t)) err(url, 'alte Öffnungszeiten');
@@ -105,7 +106,7 @@ for (const l of red.split('\n')) { const m = l.trim().match(/^\S+\s+(\/\S*)\s+30
 // Preis-Konsistenz: Preisliste vs. firmendaten.json
 if (fs.existsSync(path.join(dist, 'firmendaten.json'))) {
   const j = JSON.parse(fs.readFileSync(path.join(dist, 'firmendaten.json'), 'utf8'));
-  if (j.preisliste?.mindestpreisJeAuftrag !== 250 || j.preisliste?.anfahrt !== 85) err('firmendaten.json', 'Mindestpreis/Anfahrt weichen ab');
+  if (j.preisliste?.mindestpreisJeAuftrag !== 250 || j.preisliste?.anfahrt !== 90) err('firmendaten.json', 'Mindestpreis/Anfahrt weichen ab');
   if (j.preisliste?.staffel?.length !== 15) err('firmendaten.json', 'Staffel unvollständig');
 }
 // YouTube-Einträge (src/data/youtube.js): Pflichtfelder, lokales Vorschaubild, Zielseiten vorhanden

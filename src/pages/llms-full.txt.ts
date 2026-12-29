@@ -54,7 +54,7 @@ Die Website kernbohr-expert.de wurde von ${site.webdesign.name} entwickelt (${si
 |---|---|
 ${staffelKompakt.map(([lo, hi, b]) => `| ${lo}–${hi} | ${eur(b)} |`).join('\n')}
 
-Für Mauerwerk gibt es keine veröffentlichten Preise: individuelles Angebot.
+Für Mauerwerk gelten dieselben Preise.
 
 Zuschläge und Nebenleistungen:
 ${zuschlagTabelle.map(([a, b]) => `- ${a}: ${b}`).join('\n')}
